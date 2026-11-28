@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-05-10T13:14:47.0697565Z",
+  "sourceDir": ".cache/g-helper-source/src/UI",
+  "windows": [
+    {
+      "id": "ConfirmDialog",
+      "status": "rendered",
+      "width": 420,
+      "height": 600,
+      "imagePath": "/ui-screenshots/ConfirmDialog.png",
+      "error": null,
+      "elements": []
+    },
+    {
+      "id": "BatteryInfoWindow",
+      "status": "rendered",
+      "width": 380,
+      "height": 420,
+      "imagePath": "/ui-screenshots/BatteryInfoWindow.png",
+      "error": null,
+      "elements": []
+    },
+    {
+      "id": "ExtraWindow",
+      "status": "rendered",
+      "width": 520,
+      "height": 700,
+      "imagePath": "/ui-screenshots/ExtraWindow.png",
+      "error": null,
+      "elements": []
+    },
+    {
+      "id": "FansWindow",
+      "status": "rendered",
+      "width": 700,
+      "height": 840,
+      "imagePath": "/ui-screenshots/FansWindow.png",
+      "error": null,
+      "elements": []
+    },
+    {
+      "id": "FnLockWindow",
+      "status": "rendered",
+      "width": 560,
+      "height": 720,
+      "imagePath": "/ui-screenshots/FnLockWindow.png",
+      "error": null,
+      "elements": []
+    },
+    {
+      "id": "HandheldWindow",
+      "status": "rendered",
+      "width": 640,
+      "height": 780,
+      "imagePath": "/ui-screenshots/HandheldWindow.png",
+      "error": null,
+      "elements": []
+    },
+    {
+      "id": "MainWindow",
+      "status": "rendered",
+      "width": 462,
+      "height": 510,
+      "imagePath": "/ui-screenshots/MainWindow.png",
+      "error": null,
+      "elements": []
+    },
+    {
+      "id": "MonitorWindow",
+      "status": "rendered",
+      "width": 820,
+      "height": 820,
+      "imagePath": "/ui-screenshots/MonitorWindow.png",
+      "error": null,
+      "elements": []
+    },
+    {
+      "id": "SystemInfoWindow",
+      "status": "rendered",
+      "width": 560,
+      "height": 700,
+      "imagePath": "/ui-screenshots/SystemInfoWindow.png",
+      "error": null,
+      "elements": []
+    },
+    {
+      "id": "UpdatesWindow",
+      "status": "rendered",
+      "width": 700,
+      "height": 600,
+      "imagePath": "/ui-screenshots/UpdatesWindow.png",
+      "error": null,
+      "elements": []
+    }
+  ]
+}

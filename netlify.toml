@@ -1,7 +1,17 @@
 [build]
   base = "."
-  command = "pnpm install --frozen-lockfile=false && pnpm build"
+  # UI data and gallery images are committed; Netlify has no app source or .NET.
+  command = "pnpm install --frozen-lockfile && pnpm --filter site exec astro check && pnpm --filter site exec astro build"
   publish = "apps/site/dist"
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Static files. The SSR landing sets the same headers in index.astro.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

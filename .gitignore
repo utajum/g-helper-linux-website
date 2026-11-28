@@ -6,9 +6,6 @@ apps/*/dist/
 .astro/
 apps/*/.astro/
 
-# generated docs data
-apps/site/src/data/ui-elements.json
-
 # dependencies
 node_modules/
 apps/*/node_modules/
@@ -36,7 +33,3 @@ pnpm-debug.log*
 
 # cloned upstream source for headless render pipeline
 .cache/
-
-# generated screenshot output
-apps/site/public/ui-screenshots/
-apps/site/src/data/ui-screenshots-manifest.json

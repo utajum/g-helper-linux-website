@@ -226,7 +226,11 @@ export default defineIntegration({
           addVirtualImports(args, {
             name,
             imports: {
-              "virtual:starlight-site-graph/config": `export default ${JSON.stringify(settings)}`,
+              // Vendored fix: keep the absolute build path out of the client bundle.
+              "virtual:starlight-site-graph/config": `export default ${JSON.stringify({
+                ...settings,
+                sitemapConfig: { ...settings.sitemapConfig, contentRoot: undefined },
+              })}`,
               "virtual:starlight-site-graph/astro-config": `export default ${JSON.stringify(config)}`,
             },
           });

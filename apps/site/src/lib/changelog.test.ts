@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { stripUnreleased } from "./changelog";
+import { sanitizeMarkdown, stripUnreleased } from "./changelog";
 import { formatNumber } from "./format";
 
 test("drops the title and the Unreleased section", () => {
@@ -17,4 +17,23 @@ test("formatNumber", () => {
   assert.equal(formatNumber(18500), "18.5k");
   assert.equal(formatNumber(2000), "2k");
   assert.equal(formatNumber(1_500_000), "1.5M");
+});
+
+test("sanitizeMarkdown keeps safe HTML and drops script", () => {
+  const img = '<img width="10" height="20" alt="a" src="https://x.test/a.png" />';
+  assert.match(sanitizeMarkdown(img), /^<img [^>]*src="https:\/\/x.test\/a.png"/);
+  assert.equal(sanitizeMarkdown("a <script>alert(1)</script> b"), "a alert(1) b");
+  assert.equal(sanitizeMarkdown("<script>\nalert(1)\n</script>"), "");
+  assert.equal(sanitizeMarkdown('<img src="x" onerror="alert(1)">'), '<img src="x">');
+  assert.equal(sanitizeMarkdown("`<script>` stays"), "`<script>` stays");
+});
+
+test("sanitizeMarkdown drops script links", () => {
+  assert.equal(sanitizeMarkdown("[a](javascript:alert(1)) b"), " b");
+  assert.equal(sanitizeMarkdown("[a](<java\tscript:x>)"), "");
+  assert.equal(sanitizeMarkdown("[a](https://x.test) [b](#c)"), "[a](https://x.test) [b](#c)");
+  assert.equal(
+    sanitizeMarkdown("<custom>\n[a](javascript:x)\n</custom>").includes("javascript"),
+    false
+  );
 });

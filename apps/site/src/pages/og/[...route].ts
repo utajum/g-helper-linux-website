@@ -4,7 +4,8 @@ import { OGImageRoute } from "astro-og-canvas";
 // One social preview image per docs page, made at build time: /og/<id>.png
 export const prerender = true;
 
-const entries = await getCollection("docs");
+// The 404 page keeps the main og-image.png.
+const entries = (await getCollection("docs")).filter((e) => e.id !== "404");
 const pages = Object.fromEntries(entries.map(({ id, data }) => [id, data]));
 
 export const { getStaticPaths, GET } = await OGImageRoute({

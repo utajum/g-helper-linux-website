@@ -14,6 +14,7 @@ const route = Astro.locals.starlightRoute as any;
 const entry = route?.entry;
 // Docs pages use their own card from src/pages/og/; other pages the site card.
 const docIds = new Set((await getCollection("docs")).map((e) => e.id));
+docIds.delete("404");
 const OG_IMAGE = docIds.has(entry?.id) ? `${SITE_URL}/og/${entry.id}.png` : `${SITE_URL}/og-image.png`;
 const title: string = entry?.data?.title ?? "G-Helper for Linux";
 // Same fallback as the og:description from Starlight.

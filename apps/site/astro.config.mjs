@@ -199,6 +199,8 @@ export default defineConfig({
         }),
 
         starlightLinksValidator({
+          // The landing page at / is SSR, not a Starlight page.
+          exclude: ["/"],
           errorOnRelativeLinks: false,
           errorOnInvalidHashes: true,
           errorOnLocalLinks: false,

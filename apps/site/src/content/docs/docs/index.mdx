@@ -1,0 +1,123 @@
+---
+title: G-Helper for Linux
+description: Lightweight Armoury Crate alternative for ASUS laptops on Linux, also for Lenovo and others. Performance modes, fan curves, GPU modes, lighting, battery care.
+template: doc
+hero:
+  title: G-Helper for Linux
+  tagline: One binary. Full control of your ASUS laptop.
+  actions:
+    - text: Install
+      link: /docs/getting-started/install/
+      icon: right-arrow
+      variant: primary
+    - text: Star on GitHub
+      link: https://github.com/utajum/g-helper-linux
+      icon: external
+      variant: minimal
+    - text: Support G-Helper Linux
+      link: https://buymeacoffee.com/utajum
+      icon: heart
+      variant: secondary
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+## Welcome
+
+You bought an ASUS laptop. Then you booted Linux. Then you found out that
+Armoury Crate is Windows only.
+
+**G-Helper Linux** is a Linux port of the original
+[Windows G-Helper](https://github.com/seerge/g-helper) by seerge. It is a
+single native binary. It talks to the kernel through standard sysfs, ACPI
+and HID interfaces, and gives you the control panel your laptop deserves.
+
+It is not only for ASUS. Lenovo IdeaPad, Legion, LOQ and Yoga laptops get
+modes, battery care, fans, power limits and GPU switching. Laptops from
+other brands get performance modes, the battery charge limit, GPU
+switching, the refresh rate and the virtual microphone, when the kernel
+supports them. See [Supported devices](/docs/devices/overview/).
+
+It runs on Ubuntu, Debian, Fedora, Arch, NixOS, SteamOS and more, on
+KDE Plasma, GNOME, COSMIC, Hyprland and other desktops. See
+[Distributions](/docs/linux/distros/) and
+[Desktop environments](/docs/linux/desktops/).
+
+<div class="hero-card">
+
+**No Armoury Crate. No telemetry. Just controls that work.**
+
+Performance modes, fan curves, CPU and GPU power limits, GPU mode
+switching, keyboard and lid lighting, refresh rate and MiniLED, battery
+charge limit, key bindings, a virtual microphone with noise suppression,
+mouse settings, app profiles and a system tray.
+
+No install needed. Download one file and run it. The app sets up its
+system files for you at the first start.
+
+</div>
+
+## Where to next
+
+<CardGrid>
+  <LinkCard
+    title="Install"
+    href="/docs/getting-started/install/"
+    description="Download and run, no installer needed. Also a one command install, NixOS and source builds."
+  />
+  <LinkCard
+    title="Find your laptop"
+    href="/docs/devices/overview/"
+    description="How support works: ASUS series, Lenovo, and other laptops."
+  />
+  <LinkCard
+    title="Window gallery"
+    href="/docs/preview/"
+    description="Screenshots of the main windows, rendered from the app source."
+  />
+  <LinkCard
+    title="Push your hardware"
+    href="/docs/features/performance-modes/"
+    description="Performance modes, fan curves, power limits, GPU switching, undervolting."
+  />
+  <LinkCard
+    title="Fix it when it breaks"
+    href="/docs/troubleshooting/common-issues/"
+    description="Common problems, GPU mode issues, diagnostics and bug reports."
+  />
+  <LinkCard
+    title="Support the project"
+    href="/docs/support/"
+    description="G-Helper Linux is maintained by one developer. Any amount helps."
+  />
+</CardGrid>
+
+## What G-Helper Linux does
+
+| Feature                 | What it controls                                                       |
+| ----------------------- | ---------------------------------------------------------------------- |
+| Performance modes       | Silent, Balanced, Turbo. Firmware profile plus your fans and limits     |
+| GPU mode switching      | Eco and Standard, plus Optimized (eBPF) or Ultimate (ASUS MUX). eBPF, PCI or ASUS firmware backend |
+| Fan curves              | 8 point curves per fan and per mode. CPU, GPU, mid fan, XG Mobile      |
+| Power limits            | PL1, PL2, fPPT, AMD SMU limits, NVIDIA TGP, Dynamic Boost, temp target |
+| Undervolting            | AMD Curve Optimizer, Intel MSR undervolt                               |
+| Screen                  | Refresh rate, auto rate on battery, overdrive, MiniLED, gamma          |
+| Lighting                | Keyboard RGB and per-key, ambient mode, lid logo, light bar, Slash, AniMe Matrix |
+| Battery                 | Charge limit, battery info, Lenovo conservation and rapid charge       |
+| Keys                    | ROG, Fn+F4 and Fn+F5 actions, FN-Lock remap, M-keys, NumberPad          |
+| Microphone              | Virtual microphone with noise suppression, EQ, delay, reverb, vocoder  |
+| Peripherals             | ASUS mice, Logitech mice, keyboards and receivers                      |
+| App profiles            | A mode per game or program, used while it runs                        |
+| Handhelds               | ROG Ally controller modes, bindings, on-screen keyboard, Steam         |
+| Updates and diagnostics | BIOS and driver updates, app updates, system files, bug reports        |
+| Tray                    | Mode and GPU switching, CPU, GPU and dGPU status icons                 |
+
+## Project links
+
+- **Source code:** [github.com/utajum/g-helper-linux](https://github.com/utajum/g-helper-linux)
+- **Releases:** [latest binary and AppImage](https://github.com/utajum/g-helper-linux/releases)
+- **Changelog:** [CHANGELOG.md](https://github.com/utajum/g-helper-linux/blob/master/CHANGELOG.md)
+- **Bug tracker:** [open an issue](https://github.com/utajum/g-helper-linux/issues)
+- **Discussion:** [GitHub discussions](https://github.com/utajum/g-helper-linux/discussions)
+- **Original Windows project:** [seerge/g-helper](https://github.com/seerge/g-helper)
+- **For AI assistants:** [llms.txt](https://g-helper-linux.elevatech.xyz/llms.txt), with the full docs in [llms-full.txt](https://g-helper-linux.elevatech.xyz/llms-full.txt)

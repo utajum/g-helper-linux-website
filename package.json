@@ -1,38 +1,39 @@
 {
-  "name": "g-helper-linux",
-  "type": "module",
+  "name": "g-helper-linux-website-monorepo",
   "version": "1.0.0",
-  "description": "Linux port of G-Helper - ASUS laptop control application",
-  "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
-  },
-  "dependencies": {
-    "@astrojs/markdown-remark": "7.1.1",
-    "@astrojs/netlify": "7.0.8",
-    "astro": "6.1.9",
-    "zustand": "5.0.12"
-  },
-  "devDependencies": {
-    "@astrojs/sitemap": "3.7.2",
-    "prettier": "3.8.3",
-    "typescript": "6.0.3"
-  },
-  "overrides": {
-    "uuid": "14.0.0"
-  },
+  "private": true,
+  "type": "module",
+  "description": "G-Helper for Linux website monorepo: single Astro site with marketing landing at / and Starlight documentation at /docs/.",
   "author": {
     "name": "utajum",
     "url": "https://github.com/utajum"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/utajum/g-helper-linux"
+    "url": "git+https://github.com/utajum/g-helper-linux-website.git"
   },
   "license": "MIT",
+  "homepage": "https://g-helper-linux.elevatech.xyz",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter site dev",
+    "dev:netlify": "pnpm dlx netlify-cli@21 dev --filter site",
+    "start": "pnpm --filter site start",
+    "build": "pnpm --filter site build",
+    "serve": "pnpm dlx serve@14.2.4 apps/site/dist -l 3000",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,astro,md,mdx,json,css,html}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,astro,md,mdx,json,css,html}\"",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r exec rm -rf dist .astro node_modules/.cache && rm -rf node_modules",
+    "test": "pnpm --filter site test"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3"
+  },
   "keywords": [
     "g-helper",
     "asus",
@@ -40,8 +41,9 @@
     "laptop",
     "fan-curve",
     "performance",
-    "gpu",
     "rog",
-    "tuf"
+    "tuf",
+    "starlight",
+    "astro"
   ]
 }

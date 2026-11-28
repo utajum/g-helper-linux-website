@@ -1,0 +1,103 @@
+---
+title: Fan curves
+description: Edit 8 point fan curves for each fan and each mode. CPU, GPU, mid fan and XG Mobile. Manual fan control for models without firmware curves.
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import fanCurvesImg from "../../../../assets/ui/fan-curves.png";
+
+A fan curve sets the fan speed for each temperature. G-Helper Linux keeps
+one curve for each fan and each performance mode, and writes it to the
+firmware.
+
+<Shot src={fanCurvesImg} alt="The Fan Curves editor with the CPU fan curve" />
+
+## Edit a curve
+
+<Steps>
+
+1. Click **Fans + Power** in the main window
+
+2. Pick the mode in the **Mode** list. This also switches the laptop to
+   that mode.
+
+3. Drag the points of a chart. Hold **Shift** to move the whole curve.
+
+4. Click **Apply** to write the curves and save them for this mode
+
+</Steps>
+
+Each chart has 8 points. The charts show only for the fans your laptop
+has:
+
+- **CPU** fan
+- **GPU** fan
+- **Mid** fan, on laptops with a third fan
+- **XG Mobile** dock fan, when a dock is connected
+
+The points always go up from left to right. Kernel 7.4 and newer reject
+a curve that goes down, so the app does not write one.
+
+## Buttons
+
+| Control         | What it does                                                      |
+| --------------- | ----------------------------------------------------------------- |
+| Apply           | Writes the curves to the firmware and saves them for this mode    |
+| Reset           | Loads the factory curves of this mode into the charts             |
+| Disable         | Turns off the custom curves. The firmware controls the fans again |
+| Auto-apply      | Writes your curves at every mode switch and at startup            |
+| Monitor         | Opens live charts of temperatures, fan speeds and power           |
+
+<Aside type="caution">
+Keep **Auto-apply** on. Without it, the firmware uses the BIOS curves
+after each reboot.
+</Aside>
+
+## Fan reaction speed
+
+The **hysteresis** sliders set how fast the fans speed up when the
+temperature rises, and how fast they slow down when it falls. They need
+**Raw WMI mode** in **Extra > GPU**.
+
+## Manual fan control :badge[Experimental]{variant=caution}
+
+Some TUF models (for example FA506, FA507, FX506, FX507) have no fan curve
+support in the firmware. For these, turn on
+**Extra > Power > Manual fan control (experimental)**.
+
+G-Helper Linux then sets the fan speed every second along your curves,
+through the embedded controller. It finds the controller like MyASUS
+does. A watchdog and an overheat guard give control back to the firmware
+if the app stops or the laptop gets too hot.
+
+## Lenovo and other laptops
+
+The curve editor needs the ASUS fan curve interface
+(`asus_custom_fan_curve`). On Lenovo and other laptops, **Fans + Power**
+shows the sensors and the power limits, without the curves.
+
+On Lenovo laptops with kernel 7.0 or newer, the window has a target speed
+slider (RPM) for each fan instead. See [Lenovo](/docs/devices/lenovo/).
+
+## What gets written
+
+On ASUS laptops the curves go to the `asus_custom_fan_curve` hwmon device:
+
+```
+/sys/class/hwmon/hwmon*/
+  pwm1_auto_point1_temp ... pwm1_auto_point8_temp   # CPU fan
+  pwm1_auto_point1_pwm  ... pwm1_auto_point8_pwm
+  pwm2_auto_point*_temp, pwm2_auto_point*_pwm        # GPU fan
+  pwm3_auto_point*_temp, pwm3_auto_point*_pwm        # mid fan
+```
+
+The curves are saved in the config as `fan_profile_cpu_<mode>`,
+`fan_profile_gpu_<mode>` and `fan_profile_mid_<mode>`.
+
+## See also
+
+- [Performance modes](/docs/features/performance-modes/)
+- [Power limits](/docs/features/power-limits/)

@@ -1,0 +1,180 @@
+---
+title: Special keys
+description: Actions for the ROG, Fn+F4 and Fn+F5 keys, FN-Lock, the function key remap, custom shortcuts, M-keys, NumberPad and the on-screen keyboard.
+sidebar:
+  order: 8
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import keyBindingsImg from "../../../../assets/ui/key-bindings.png";
+import fnlockMappingImg from "../../../../assets/ui/fnlock-mapping.png";
+import fnlockBehaviorImg from "../../../../assets/ui/fnlock-behavior.png";
+import fnlockDevicesImg from "../../../../assets/ui/fnlock-devices.png";
+import keyboardFnlockOnImg from "../../../../assets/ui/keyboard-fnlock-on.png";
+import { Kbd } from "starlight-kbd/components";
+
+G-Helper Linux reads the ASUS special keys and runs an action for each
+one. These bindings work only while the app runs.
+
+## Key actions
+
+Set the actions in **Extra > Input**:
+
+<Shot src={keyBindingsImg} alt="Extra > Input > Key Bindings" />
+
+| Key               | Default action          |
+| ----------------- | ----------------------- |
+| <Kbd linux="ROG" /> / M5 | Toggle G-Helper         |
+| <Kbd linux="Fn+F4" /> (Aura) | Cycle Aura Mode         |
+| <Kbd linux="Fn+F5" /> / M4 | Cycle Performance Mode  |
+
+Each key can run one of these actions:
+
+- None
+- Toggle G-Helper (show or hide the main window)
+- Cycle Performance Mode
+- Cycle Aura Mode
+- Keyboard Brightness Up, Keyboard Brightness Down
+- Toggle Microphone Mute, Toggle Speaker Mute
+- Cycle Screen Refresh Rate
+- Toggle Panel Overdrive
+- Toggle MiniLED
+- Toggle Camera
+- Toggle Touchpad
+- Audio: toggle the virtual microphone, denoise, vocoder, EQ, delay,
+  reverb or monitor playback
+
+On the ROG Ally, the Command Center button and the back paddles have
+their own bindings. On the ProArt key, the ROG key action runs.
+
+## FN-Lock
+
+The **FN-Lock** button is in the **Laptop Keyboard** panel of the main
+window. It switches the F1 to F12 keys:
+
+<Shot src={keyboardFnlockOnImg} alt="The Laptop Keyboard panel with FN-Lock on" />
+
+- **On** (blue): the keys send the media actions printed on them
+- **Off**: the keys work as normal F-keys
+
+The tray menu has the same **FN-Lock** item, with a check mark when it is
+on. The state is saved across restarts.
+
+G-Helper Linux remaps the keys in software. It captures the keyboard and
+sends the keys again through a virtual keyboard (`uinput`). The remap
+works only while the app runs.
+
+On Lenovo laptops, **Extra > Input** also has the firmware Fn lock.
+
+## Function Key Remap
+
+Click **Details...** under **Function Key Remap** in **Extra > Input** to
+open the **Function Key Remap** window.
+
+### Toggle hotkey
+
+<Shot src={fnlockBehaviorImg} alt="Function Key Remap: the toggle hotkey" />
+
+While FN-Lock is on, the hotkey switches between media keys and F-keys.
+A notification shows the new mode. The default is <Kbd linux="Super+F2" />.
+Pick Super, Ctrl or Alt and a key from F1 to F12. Apps do not get the
+hotkey, so pick a combination that your desktop does not use.
+
+### Devices to capture
+
+<Shot src={fnlockDevicesImg} alt="Function Key Remap: the devices to capture" />
+
+The list shows each input device with keys, with its bus and device ID.
+`F1-F12` marks devices with F-keys. Built-in devices are ticked by
+default: `i8042`, I2C and ASUS or Lenovo devices, for example the ASUS
+N-KEY keyboard. External keyboards are not ticked.
+
+- `own` is the virtual keyboard of G-Helper. You cannot tick it.
+- `keyd` is a virtual keyboard of keyd.
+
+Click **Rescan** after you connect a keyboard.
+
+### Per-key mapping
+
+<Shot src={fnlockMappingImg} alt="Function Key Remap: the per-key mapping" />
+
+Each F-key has a list. Pick what the key sends while FN-Lock is on:
+
+- Mute, Volume Down, Volume Up
+- Play/Pause, Previous Track, Next Track
+- Display Brightness Down, Display Brightness Up, Display Switch
+- Keyboard Backlight Toggle, Keyboard Brightness Down, Keyboard Brightness Up
+- Toggle Camera, Toggle Touchpad, Airplane / RFkill, Sleep, Print Screen
+- F13, F14, F15, F16
+- The G-Helper [key actions](#key-actions), for example Cycle
+  Performance Mode or Audio: Toggle Denoise
+
+A change applies at once. The default map:
+
+| Key | Default                  | Key | Default                 |
+| --- | ------------------------ | --- | ----------------------- |
+| F1  | Mute                     | F7  | Display Brightness Down |
+| F2  | Keyboard Brightness Down | F8  | Display Brightness Up   |
+| F3  | Keyboard Brightness Up   | F9  | Display Switch          |
+| F4  | Cycle Aura Mode          | F10 | Toggle Touchpad         |
+| F5  | Cycle Performance Mode   | F11 | Sleep                   |
+| F6  | Print Screen             | F12 | Toggle G-Helper         |
+
+Some models get other defaults that match their printed keys, for
+example ProArt, Zephyrus G14 GA401I, Flow Z13 and Duo models. **Reset to
+defaults** sets the defaults for your model again.
+
+### Custom shortcuts
+
+Set an F-key to F13, F14, F15 or F16. Then bind that key to your own
+command in the keyboard shortcut settings of your desktop. Your desktop
+can show the key with another name.
+
+### Advanced
+
+**Debug logging** writes the F-keys and the hotkey to the log. See
+[FN-Lock debug](/docs/troubleshooting/logs/#fn-lock-debug).
+
+### If FN-Lock does not turn on
+
+A notification gives the cause:
+
+- `uinput kernel module not loaded`: run `sudo modprobe uinput`. See
+  [Kernel modules](/docs/troubleshooting/kernel-modules/).
+- `/dev/uinput not writable`: add your user to the `input` group, then
+  log out and in again.
+
+Another remapper, for example keyd, can hold the keyboard. Then G-Helper
+cannot capture it.
+
+## M-keys :badge[Strix]{variant=note}
+
+On Strix models with M1, M2, M3 and M5 keys, **Extra > Input** sets the
+hardware function of each key. It is written to the keyboard controller,
+so it works on any desktop and when the app is closed. **Reset** sets the
+factory functions again.
+
+## NumberPad
+
+On laptops with a NumberPad, **Extra > Devices > NumberPad...** turns it
+on and picks the layout. Hold a finger in the top right corner of the
+touchpad for one second to turn it on or off.
+
+## On-screen keyboard
+
+The on-screen keyboard is for handhelds and tablet mode. Open it from the
+main window, the tray menu, or:
+
+```bash
+ghelper --osk
+```
+
+## If a key does nothing
+
+<Aside type="tip">
+Check that the app runs (tray icon). Then check that your user can read
+the input devices. The one command installer adds your user to the `input` group;
+log out and in again after the install. See
+[Common issues](/docs/troubleshooting/common-issues/).
+</Aside>

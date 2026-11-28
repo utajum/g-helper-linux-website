@@ -1,0 +1,68 @@
+---
+title: Kernel modules
+description: The kernel modules G-Helper Linux uses, how to check that they are loaded, and what to do when one is missing.
+sidebar:
+  order: 5
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+G-Helper Linux uses the kernel modules of your distribution. Only
+`ryzen_smu` is an extra install, and only for AMD undervolting.
+
+## The modules
+
+| Module                     | Used for                                        | Loaded by        |
+| -------------------------- | ----------------------------------------------- | ---------------- |
+| `asus_nb_wmi`, `asus_wmi`  | ASUS modes, fans, GPU, battery, panel            | The kernel, on ASUS laptops |
+| `asus_armoury`             | ASUS firmware attributes (power limits, GPU) on newer kernels | The kernel |
+| `hid_asus`                 | ASUS keyboards and special keys                  | The kernel       |
+| `ideapad_laptop`, `lenovo_wmi_*` | Lenovo modes, battery, keyboard, power limits | `/etc/modules-load.d/ghelper.conf` on Lenovo |
+| `uinput`                   | FN-Lock remap, on-screen keyboard, NumberPad     | `/etc/modules-load.d/ghelper.conf` |
+| `i2c_dev`                  | NumberPad and some keyboards                     | `/etc/modules-load.d/ghelper.conf` |
+| `msr`                      | Intel undervolt                                  | The root helper, when needed |
+| `ryzen_smu`                | AMD Curve Optimizer                              | You (DKMS install) |
+
+## Check what is loaded
+
+```bash
+lsmod | grep -E 'asus|ideapad|lenovo|uinput|i2c_dev|ryzen_smu'
+```
+
+## `asus_nb_wmi` is not loaded
+
+```bash
+sudo modprobe asus_nb_wmi
+```
+
+If the module is not found, your kernel was built without it. Install the
+standard kernel of your distribution.
+
+## `ryzen_smu` for undervolting
+
+Install [ryzen_smu](https://github.com/amkillam/ryzen_smu) with DKMS, as
+its README describes. Then check:
+
+```bash
+ls /sys/kernel/ryzen_smu_drv/
+```
+
+<Aside type="caution">
+With Secure Boot on, an unsigned DKMS module does not load. Sign it with
+your Machine Owner Key, or the undervolt controls stay hidden.
+</Aside>
+
+## Where the features live in sysfs
+
+```bash
+ls /sys/devices/platform/asus-nb-wmi/                        # ASUS legacy attributes
+ls /sys/class/firmware-attributes/asus-armoury/attributes/   # ASUS firmware attributes
+ls /sys/class/leds/ | grep kbd                                # keyboard backlight
+ls /sys/class/power_supply/                                   # battery
+ls /sys/firmware/acpi/platform_profile*                       # performance modes
+```
+
+## See also
+
+- [Kernel feature matrix](/docs/devices/kernel-matrix/)
+- [Undervolting](/docs/features/amd-undervolting/)

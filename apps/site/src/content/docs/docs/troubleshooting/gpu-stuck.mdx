@@ -1,0 +1,103 @@
+---
+title: GPU mode stuck
+description: Fixes when the dGPU stays on in Eco, stays off in Standard, or a pending MUX change never applies.
+sidebar:
+  order: 2
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { Kbd } from "starlight-kbd/components";
+
+First check which backend you use: **Extra > GPU**. No box ticked means
+eBPF. See [GPU mode switching](/docs/features/gpu-modes/).
+
+## The dGPU stays awake in Eco (eBPF)
+
+The main window and **Extra > GPU** show a warning with the reason:
+
+| Reason                         | Fix                                                        |
+| ------------------------------ | ---------------------------------------------------------- |
+| Apps still use the dGPU        | Close them. **Fans + Power > GPU > View** lists them.      |
+| An allowed app runs            | Close it, or remove it from **dGPU apps**                  |
+| Runtime power management is off | Turn it on for the dGPU, or check TLP settings            |
+| NVIDIA runtime D3 is not set up | RTX 20 and GTX 16 need `NVreg_DynamicPowerManagement=0x02` |
+| The GPU is GTX 10 (Pascal) or older | It cannot reach D3cold. Use the [PCI backend](/docs/features/gpu-modes/#pci-backend). |
+
+Also turn off **dGPU temperature monitoring** in **Extra > GPU**. Each
+read wakes the dGPU.
+
+To read the power state yourself, see
+[D3cold: check that Eco saves power](/docs/features/gpu-modes/#d3cold-check-that-eco-saves-power).
+
+## eBPF does not start
+
+Open **Updates**. It shows the kernel `bpf` setting, `libbpf` and the
+allow list:
+
+- `bpf` is not in the LSM list: click to add it, then reboot.
+- `libbpf` is missing: run the install command that **Updates** shows.
+- Kernel lockdown is `confidentiality`: eBPF cannot run. Use the PCI or
+  ASUS firmware backend.
+
+## The dGPU is still on after Eco (PCI or firmware)
+
+An app holds the driver. Use **Switch Now** to close the apps (Wayland
+only), or pick **After Reboot**.
+
+Check the state:
+
+```bash
+cat /sys/devices/platform/asus-nb-wmi/dgpu_disable   # 1 = off, 0 = on
+lspci -nnk | grep -A3 -E 'VGA|3D'
+```
+
+## The dGPU does not come back in Standard
+
+The app rescans the PCI bus for up to 10 seconds. If the dGPU still does
+not show, a dialog advises a reboot. Some ASUS firmware is slow to power
+the card on.
+
+If the Eco block files stay after a reboot, remove them:
+
+```bash
+sudo rm -f /etc/modprobe.d/ghelper-gpu-block.conf
+sudo rm -f /etc/udev/rules.d/50-ghelper-remove-dgpu.rules
+sudo udevadm control --reload-rules
+```
+
+Then reboot.
+
+## A pending mode never applies
+
+The boot service applies pending modes before the display manager
+starts. Check it:
+
+```bash
+systemctl status ghelper-gpu-boot.service
+journalctl -t ghelper-gpu-boot -b
+```
+
+If the service is disabled or missing, click **Install / Repair** in
+**Updates > System integration files**.
+
+## Black screen after a MUX change
+
+<Aside type="caution">
+Ultimate needs a working dGPU driver. If the screen stays black after a
+switch to Ultimate, switch to a text console with <Kbd linux="Ctrl+Alt+F3" />, log in,
+and set the MUX back:
+
+```bash
+echo 1 | sudo tee /sys/devices/platform/asus-nb-wmi/gpu_mux_mode
+sudo reboot
+```
+</Aside>
+
+`gpu_mux_mode`: `0` means the dGPU drives the screen (Ultimate), `1`
+means the integrated GPU drives it.
+
+## Still stuck
+
+Send a report from **Updates > Report a Bug**. The diagnostics include
+the GPU boot service journal. See
+[Logs and diagnostics](/docs/troubleshooting/logs/).

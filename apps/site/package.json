@@ -1,0 +1,49 @@
+{
+  "name": "site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "G-Helper for Linux marketing landing + Starlight documentation. Single Astro project, SSR landing at /, static docs at /docs/*.",
+  "scripts": {
+    "extract-ui-snapshots": "bash scripts/extract-ui-snapshots.sh",
+    "predev": "pnpm run extract-ui-snapshots",
+    "dev": "astro dev",
+    "start": "astro dev",
+    "prebuild": "pnpm run extract-ui-snapshots",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "typecheck": "astro check",
+    "test": "node --import tsx --test \"src/lib/*.test.ts\""
+  },
+  "dependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/netlify": "8.2.14",
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/starlight": "0.43.1",
+    "astro": "7.4.13",
+    "astro-og-canvas": "0.13.3",
+    "astro-seo-enforcer": "1.7.0",
+    "canvaskit-wasm": "0.42.0",
+    "hast-util-from-html": "2.1.0",
+    "hast-util-sanitize": "5.0.2",
+    "hast-util-to-html": "9.0.7",
+    "mdast-util-from-markdown": "2.1.0",
+    "sharp": "0.35.5",
+    "starlight-changelogs": "0.7.2",
+    "starlight-copy-button": "workspace:*",
+    "starlight-heading-badges": "0.8.0",
+    "starlight-image-zoom": "0.16.3",
+    "starlight-kbd": "0.4.0",
+    "starlight-links-validator": "0.27.0",
+    "starlight-llms-txt": "0.12.0",
+    "starlight-scroll-to-top": "2.0.0",
+    "starlight-site-graph": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  }
+}

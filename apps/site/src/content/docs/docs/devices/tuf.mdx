@@ -1,0 +1,39 @@
+---
+title: TUF Gaming
+description: G-Helper Linux on TUF A and F series. Manual fan control, lighting and model notes.
+sidebar:
+  order: 6
+---
+
+TUF laptops have the ASUS modes, power limits, GPU modes, screen,
+keyboard lighting and battery controls. Each panel shows only when your
+model and kernel have the feature.
+
+## Manual fan control
+
+Some TUF models (for example FA506, FA507, FX506, FX507) have no fan
+curve support in the firmware. Turn on
+**Extra > Power > Manual fan control (experimental)**. The app then sets
+the fan speed along your curves, through the embedded controller. See
+[Fan curves](/docs/features/fan-curves/#manual-fan-control).
+
+## Lighting
+
+- The app sends the Dynamic Lighting start-up command to TUF keyboards,
+  so the lights respond.
+- The keyboard follows the **Shutdown** power zone in
+  **Extra > Lighting**.
+
+## Model notes
+
+These notes come from the model lists in the app:
+
+- **FA506, FX517, FX608**: the firmware forgets Eco after a reboot, so
+  the app sets Eco again at boot.
+- **FA608UM (A16)**: **Extra > Display > Optimal brightness** sets the
+  firmware dimming on dark content.
+
+## See also
+
+- [GPU mode switching](/docs/features/gpu-modes/)
+- [Keyboard and lighting](/docs/features/keyboard-rgb/)

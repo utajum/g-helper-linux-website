@@ -1,0 +1,189 @@
+---
+title: Install
+description: Install G-Helper Linux with one command. Native binary, AppImage, NixOS, or a build from source.
+sidebar:
+  order: 1
+---
+
+import { Tabs, TabItem, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import sysfilesPromptImg from "../../../../assets/ui/sysfiles-prompt.png";
+import sysfilesListImg from "../../../../assets/ui/sysfiles-list.png";
+
+## No install needed
+
+G-Helper Linux is one file. Download the binary or the AppImage and start
+it. You do not need an installer, a package or a .NET runtime.
+
+<Tabs>
+<TabItem label="Binary">
+
+```bash
+curl -sL https://github.com/utajum/g-helper-linux/releases/latest/download/ghelper -o ghelper
+chmod +x ghelper
+./ghelper
+```
+
+</TabItem>
+<TabItem label="AppImage">
+
+```bash
+curl -sL https://github.com/utajum/g-helper-linux/releases/latest/download/GHelper-x86_64.AppImage -o GHelper-x86_64.AppImage
+chmod +x GHelper-x86_64.AppImage
+./GHelper-x86_64.AppImage
+```
+
+</TabItem>
+</Tabs>
+
+### The app sets up the rest
+
+Some features need system files, for example the battery limit, fans,
+lighting and GPU switching. The binary contains all of them.
+
+<Shot src={sysfilesPromptImg} alt="The System files need attention prompt with the Install / Update button" scale={1} />
+
+At every start, the app checks these files. If a file is missing or old,
+it shows **System files need attention** with the list of files. Click
+**Install / Update**. The app asks for your password once and installs
+or repairs the files:
+
+- Hardware access rules (udev) and kernel modules
+- GPU helper, ryzenadj, the GPU scripts and the GPU boot service
+- Passwordless helper rule (sudoers)
+- Application menu entry, icon and autostart entry
+
+The app does the same check after each update. You can see the state of
+each file, and repair one file, in **Updates**.
+
+<Shot src={sysfilesListImg} alt="Updates > System integration files, with the state of each file" scale={1} />
+
+<Aside>
+The eBPF GPU backend also needs the `libbpf` library from your distro.
+If it is missing, the app shows the command that installs it.
+</Aside>
+
+## Install with one command
+
+Use this if you want the app at a fixed path and on your `PATH`:
+
+
+```bash
+curl -sL https://raw.githubusercontent.com/utajum/g-helper-linux/master/install/install.sh | sudo bash
+```
+
+The installer is safe to run again. It skips files that did not change.
+It does these steps:
+
+1. Downloads the latest release binary and the install files
+2. Puts the binary at `/opt/ghelper/ghelper` and links it to
+   `/usr/local/bin/ghelper`
+3. Installs the udev rules at `/etc/udev/rules.d/90-ghelper.rules`
+4. Installs the GPU helpers, the GPU boot service and a sudoers rule
+5. Sets the sysfs permissions for the current session
+6. Adds a desktop entry and an icon
+7. Adds an autostart entry at `~/.config/autostart/ghelper.desktop`
+
+Then start **G-Helper** from your application menu, or type `ghelper` in
+a terminal.
+
+To install only the system files for the AppImage, without the binary:
+
+```bash
+curl -sL https://raw.githubusercontent.com/utajum/g-helper-linux/master/install/install.sh | sudo bash -s -- --appimage
+```
+
+## NixOS
+
+The same install command works on NixOS. It stages a module in
+`/etc/nixos`, adds the import to `configuration.nix` and runs
+`nixos-rebuild switch`. In the app, **Update & Rebuild** runs
+`nixos-rebuild switch` too, because the binary is in the read-only Nix
+store.
+
+The flake and the module are in the
+[`nixos/`](https://github.com/utajum/g-helper-linux/tree/master/nixos)
+folder of the repository.
+
+## Build from source
+
+<Tabs>
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt install dotnet-sdk-10.0 clang zlib1g-dev libpipewire-0.3-dev libwayland-dev pkg-config
+git clone https://github.com/utajum/g-helper-linux.git
+cd g-helper-linux
+./build.sh
+sudo ./install/install-local.sh
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf install dotnet-sdk-10.0 clang zlib-devel pipewire-devel wayland-devel pkg-config
+git clone https://github.com/utajum/g-helper-linux.git
+cd g-helper-linux
+./build.sh
+sudo ./install/install-local.sh
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+sudo pacman -S dotnet-sdk clang libpipewire wayland pkg-config
+git clone https://github.com/utajum/g-helper-linux.git
+cd g-helper-linux
+./build.sh
+sudo ./install/install-local.sh
+```
+
+</TabItem>
+</Tabs>
+
+The output is a single Native AOT binary at `dist/ghelper`. It needs no
+.NET runtime. `install-local.sh` installs this local build.
+
+See [Build from source](/docs/reference/build/) for the full developer
+flow.
+
+## System requirements
+
+| Item    | Requirement                                              |
+| ------- | -------------------------------------------------------- |
+| OS      | Ubuntu 24.04+, Debian 13+, Fedora 39+, Arch, NixOS. See [Distributions](/docs/linux/distros/) |
+| libc    | glibc 2.38+ for the release binary and the AppImage      |
+| Desktop | X11 or Wayland. See [Desktop environments](/docs/linux/desktops/) |
+| Kernel  | 6.2+ recommended, 6.9+ for all ASUS features             |
+| Laptop  | ASUS, Lenovo, or other laptops. See [Supported devices](/docs/devices/overview/) |
+| Module  | `asus-nb-wmi` on ASUS, `ideapad-laptop` and `lenovo-wmi` on Lenovo (loaded by default). None on other laptops. |
+
+See the [Kernel feature matrix](/docs/devices/kernel-matrix/) for each
+feature.
+
+## What gets installed where
+
+The one command install writes all of these. When the app sets itself
+up, it writes the same files except the first two: the binary stays where
+you saved it.
+
+| Path                                          | What it is                                  |
+| --------------------------------------------- | ------------------------------------------- |
+| `/opt/ghelper/ghelper`                        | The native binary                           |
+| `/usr/local/bin/ghelper`                      | Link, so `ghelper` is on your PATH          |
+| `/usr/local/lib/ghelper/gpu-helper`, `ryzenadj` | Root helpers for GPU, EC, MSR and AMD SMU |
+| `/usr/local/lib/ghelper/*.sh`                 | GPU block and GPU boot scripts              |
+| `/etc/systemd/system/ghelper-gpu-boot.service`| Applies a pending GPU mode at boot          |
+| `/etc/sudoers.d/zz-ghelper-gpu`               | Lets the app run the root helpers           |
+| `/etc/udev/rules.d/90-ghelper.rules`          | Device and sysfs permissions                |
+| `/etc/modules-load.d/ghelper.conf`            | Loads `uinput`, `i2c-dev` and vendor modules |
+| `/usr/share/applications/ghelper.desktop`     | Application menu entry                      |
+| `~/.config/autostart/ghelper.desktop`         | Start on login                              |
+| `~/.config/ghelper/config.json`               | Your settings, written by the app           |
+
+## Next step
+
+Read [First launch](/docs/getting-started/first-launch/) to see what
+happens when you open the app for the first time.

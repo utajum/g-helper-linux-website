@@ -1,0 +1,76 @@
+---
+title: Mice and peripherals
+description: Settings for ASUS mice and Logitech mice, keyboards and receivers. DPI, polling rate, lighting, buttons, pairing.
+sidebar:
+  order: 12
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import mouseDpiImg from "../../../../assets/ui/mouse-dpi.png";
+import logitechReceiversImg from "../../../../assets/ui/logitech-receivers.png";
+import peripheralsExtraImg from "../../../../assets/ui/peripherals-extra.png";
+
+When a supported mouse or keyboard is connected, the main window shows a
+button for it in the **Peripherals** panel. Click it to open its
+settings.
+
+## ASUS mice
+
+G-Helper Linux supports more than 30 ASUS ROG and TUF mice, for example
+the Harpe, Gladius, Keris, Chakram, Pugio, Spatha, Strix Impact and TUF M
+series. The settings depend on the mouse:
+
+<Shot src={mouseDpiImg} alt="The DPI section of the mouse window" />
+
+- DPI profiles, DPI levels and their LED colors
+- Polling rate, lift-off distance, debounce, angle snapping and angle
+  tuning, acceleration, motion sync, Zone Mode
+- Lighting effects, colors, speed, and sync with the laptop keyboard
+- Button bindings, also with SpeedShift
+- Power-off time and low battery warning for wireless mice
+- Profiles stored in the mouse, and import or export as `.gmp1` files
+
+## Logitech
+
+G-Helper Linux talks to Logitech devices with the HID++ protocol, over
+USB, Bluetooth, and Unifying or Bolt receivers. Supported devices include
+G and MX series mice, keyboards and headsets.
+
+The settings come from the device itself, so each device shows only what
+it supports. Examples:
+
+- DPI, polling rate, onboard profiles
+- Scroll wheel: Hi-Res scroll, SmartShift, ratchet, thumb wheel
+- Buttons, gestures and host switching
+- Lighting effects and zones, idle and sleep timeouts
+- Keyboard G-key and M-key lights
+- Headset sidetone, microphone gain and EQ
+- Battery level and charging state
+
+Settings are saved for each device and set again when it connects, after
+resume and after the monitor wakes.
+
+### Receivers
+
+**Extra > Devices > Logitech receivers...** (or the receivers button in the
+main window) lists the connected receivers. You can pair a new device to
+a Unifying or Bolt receiver, or unpair an old one.
+
+<Shot src={logitechReceiversImg} alt="The Logitech receivers window with a paired MX Master" />
+
+## Turn it off
+
+In **Extra > Devices**:
+
+<Shot src={peripheralsExtraImg} alt="Extra > Devices > Peripherals" />
+
+- **Disable Logitech mouse/keyboard support**: stops the search for
+  Logitech devices and hides their panels
+- **Disable ASUS mouse/keyboard support**: the same for ASUS devices.
+  Needs an app restart.
+
+<Aside type="tip">
+If a device does not show, check that the udev rules are installed in
+**Updates > System integration files**. The rules give access to the device.
+</Aside>

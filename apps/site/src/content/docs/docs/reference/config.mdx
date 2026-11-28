@@ -1,0 +1,79 @@
+---
+title: Config file
+description: The G-Helper Linux config file. Location, format, per-mode keys and the most useful settings.
+sidebar:
+  order: 1
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+```
+~/.config/ghelper/config.json
+```
+
+The app writes this file. It is a flat JSON object of keys and values,
+with the same key names as Windows G-Helper. Most keys hold `0` or `1`, a
+number, or a string.
+
+## Per-mode keys
+
+Settings that belong to a performance mode end with the mode number:
+
+| Number | Mode     |
+| ------ | -------- |
+| 0      | Balanced |
+| 1      | Turbo    |
+| 2      | Silent   |
+
+Examples:
+
+| Key                     | What it holds                                  |
+| ----------------------- | ---------------------------------------------- |
+| `fan_profile_cpu_0`     | CPU fan curve of Balanced                      |
+| `fan_profile_gpu_1`     | GPU fan curve of Turbo                         |
+| `fan_profile_mid_2`     | Mid fan curve of Silent                        |
+| `auto_apply_fans_0`     | Auto-apply fan curves in Balanced              |
+| `auto_apply_power_1`    | Auto-apply power limits in Turbo               |
+| `auto_boost_2`          | CPU boost in Silent                            |
+| `platform_profile_2`    | Kernel platform profile for Silent             |
+| `mode_command_1`        | Shell command after each switch to Turbo       |
+
+## Useful keys
+
+| Key                        | Values                    | What it does                                  |
+| -------------------------- | ------------------------- | --------------------------------------------- |
+| `performance_mode`         | 0, 1, 2                   | The current mode                              |
+| `gpu_mode`                 | `eco`, `standard`, ...    | The current GPU mode                          |
+| `gpu_backend`              | `ebpf`, `pci`, `asus-wmi` | The GPU backend                               |
+| `gpu_bpf_optimized`        | 0, 1                      | Optimized button with eBPF                    |
+| `gpu_optimized_enabled`    | 0, 1                      | Manual override: Optimized with ASUS firmware |
+| `charge_limit`             | 40 to 100                 | Battery charge limit                          |
+| `screen_auto`              | 0, 1                      | Auto refresh rate                             |
+| `language`                 | empty or a code           | App language. Empty follows the system.       |
+| `hover_help`               | 0, 1                      | Help on hover                                 |
+| `silent_start`             | 0, 1                      | Start in the tray                             |
+| `render_mode`              | `software`, `egl`, `glx`  | Rendering backend                             |
+| `min_uv`, `max_uv`         | number                    | Range of the undervolt slider                 |
+| `gamepad_nav`              | 0, 1                      | Gamepad navigation on a desktop               |
+| `udev_per_machine`         | 0, 1                      | Install only the udev rules for this hardware |
+
+<Aside type="caution">
+Quit the app before you edit the file. The app writes the file while it
+runs, so it can overwrite your change. The app accepts comments and
+trailing commas.
+</Aside>
+
+## Move settings from Windows
+
+Fan curves and mode settings use the same keys as Windows G-Helper.
+Copy the Windows file from `%AppData%\GHelper\config.json` to
+`~/.config/ghelper/config.json`, then start the app. Keys for Windows
+only features are ignored.
+
+## Reset
+
+```bash
+mv ~/.config/ghelper/config.json ~/.config/ghelper/config.json.bak
+```
+
+The next start writes a new file with default values.

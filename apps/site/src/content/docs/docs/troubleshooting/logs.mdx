@@ -1,0 +1,75 @@
+---
+title: Logs and diagnostics
+description: Where the G-Helper Linux log goes, how to copy a diagnostics report, and how to send a bug report from the app.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+
+G-Helper Linux writes no log files. It writes its log to the terminal
+(stderr) and keeps the last 1000 lines in memory. The diagnostics report
+includes these lines.
+
+## Send a bug report from the app
+
+<Steps>
+
+1. Open **Updates**
+
+2. Click **Report a Bug**
+
+3. Write a short title, and what happened, what you expected and how to
+   make it happen again
+
+4. Click **Preview** to check the full text, with the system information
+
+5. Click **Send**. The report goes to GitHub as a public issue. You do not
+   need a GitHub account.
+
+</Steps>
+
+## Copy or save diagnostics
+
+**Updates > Diagnostics** has two actions:
+
+- **Copy Diagnostics**: copies the report to the clipboard
+- **Export Diagnostics**: saves it to a file
+
+The report has the hardware, the drivers, the GPU and battery state, the
+app settings, the system files state, the journals of `gpu-helper`, the GPU boot
+service and `ryzenadj`, and the
+recent log lines. Attach it to a GitHub issue.
+
+## See the log live
+
+Quit the app, then start it from a terminal:
+
+```bash
+ghelper      # or ./ghelper for the downloaded binary
+```
+
+The log shows in the terminal while you reproduce the problem.
+
+To see the root helper and the GPU boot service:
+
+```bash
+journalctl -t gpu-helper -b
+journalctl -t ghelper-gpu-boot -b
+```
+
+Kernel messages:
+
+```bash
+sudo dmesg --follow | grep -i -E 'asus|nvidia|amdgpu|lenovo'
+```
+
+## FN-Lock debug
+
+**Function Key Remap > Details...** has a debug option. It writes the
+remapped keys and the hotkey to the log. Other keys are never logged.
+
+<Aside type="note">
+The report shows your laptop model and settings. Check the preview before
+you send it.
+</Aside>

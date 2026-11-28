@@ -1,0 +1,23 @@
+/* Self-hosted JetBrains Mono pulled from system. We keep it lean: web fonts
+   would add weight, and most Linux readers already have a mono font. The
+   docs fall back gracefully through Fira Code, Cascadia, SF Mono, Consolas. */
+
+:root {
+  --sl-font-mono:
+    "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", Consolas, monospace;
+  --sl-font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+    Cantarell, sans-serif;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--sl-font-mono);
+}
+
+body {
+  font-family: var(--sl-font);
+  line-height: 1.65;
+}

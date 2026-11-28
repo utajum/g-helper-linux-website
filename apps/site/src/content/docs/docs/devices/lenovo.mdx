@@ -1,0 +1,55 @@
+---
+title: Lenovo
+description: G-Helper Linux on Lenovo IdeaPad, Legion, LOQ and Yoga through the mainline ideapad-laptop and lenovo-wmi drivers.
+sidebar:
+  order: 9
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import { Kbd } from "starlight-kbd/components";
+
+G-Helper Linux supports Lenovo IdeaPad, Legion, LOQ and Yoga laptops. It
+uses the mainline kernel drivers `ideapad-laptop` and `lenovo-wmi-*`, so
+you need no extra module. The app (or the installer) sets up the Lenovo
+modules to load at boot.
+
+## What works
+
+| Feature            | Notes                                                        |
+| ------------------ | ------------------------------------------------------------ |
+| Performance modes  | Through the kernel platform profile. <Kbd linux="Fn+Q" /> changes the mode, and the app follows it. |
+| Extreme mode       | **Extra > Power** can make Turbo use the firmware Extreme mode. Use it on AC power. |
+| Fan speeds         | Shown in the main window                                     |
+| Fan target speed   | A target speed slider (RPM) for each fan in **Fans + Power**, kernel 7.0+ |
+| Power limits       | PPT limits through `lenovo-wmi-other`, kernel 6.17+          |
+| CPU temperature    | A CPU temperature slider, kernel 7.2+                        |
+| Battery            | Conservation mode, rapid charge, always-on USB charging      |
+| Keyboard light     | Brightness. RGB on models whose firmware accepts it. Auto level from the light sensor on kernel 7.5+ (IdeaPad, Legion, LOQ). |
+| GPU switching      | Eco, Standard and Optimized with the eBPF backend. Eco and Standard with PCI. |
+| Camera             | **Extra > Devices** cuts the camera power                    |
+| Updates            | BIOS and driver updates from the Lenovo support catalog      |
+
+## Extra settings
+
+- **Dust cleaning**: runs all fans at full speed for 30 seconds
+- **Flip to Start**: turns the laptop on when you open the lid
+- **Fn lock**: the firmware Fn lock
+- **Fix internal microphone distortion**: limits the internal microphone boost to 0 dB at
+  startup and resume, for clipped recordings on some Legion laptops
+
+## Conservation limit
+
+Conservation mode stops charging at about 60% on `ideapad-laptop`. On
+`lenovo-wmi-other` (kernel 7.2+) the cap is 80%. The battery slider
+follows the cap.
+
+## Legion Go
+
+The Legion Go family (Go, Go 2, Go S) gets the handheld features that
+apply to it, for example TDP presets of 8, 15, 22 and 30 W. On the
+iGPU-only Legion Go S, the GPU panel does not show.
+
+<Aside type="tip">
+**Updates > Diagnostics** includes a Lenovo section with the driver
+attributes. Add it to bug reports.
+</Aside>

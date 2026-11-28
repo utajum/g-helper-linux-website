@@ -1,0 +1,114 @@
+---
+title: Keyboard and lighting
+description: Keyboard backlight and RGB effects, ambient lighting, power zones, lid logo, light bar, rear light, Slash and AniMe Matrix.
+sidebar:
+  order: 5
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import keyboardPanelImg from "../../../../assets/ui/keyboard-panel.png";
+import keyboardBacklightImg from "../../../../assets/ui/keyboard-backlight.png";
+import animeMatrixImg from "../../../../assets/ui/anime-matrix.png";
+import { Kbd } from "starlight-kbd/components";
+
+G-Helper Linux controls the keyboard backlight and the other lights of
+ASUS laptops. Each control shows only when your laptop has that light.
+
+## Main window
+
+The **Laptop Keyboard** panel has:
+
+<Shot src={keyboardPanelImg} alt="The Laptop Keyboard panel with mode, speed and two colors" />
+
+- **Backlight**: each click goes to the next brightness level, then back
+  to off
+- **Effect**: the lighting effect
+- **Speed**: the speed of the effect. Not used by Static.
+- **Color 1** and **Color 2**: click to pick a color. Effects that blend
+  two colors, for example Breathe, use the second color.
+
+## Effects
+
+The firmware effects depend on the keyboard. Common ones are Static,
+Breathe, Strobe, Color Cycle and Rainbow. Per-key keyboards can also
+have Star, Rain, Highlight, Laser, Ripple, Comet and Flash.
+
+G-Helper Linux also paints these effects itself:
+
+| Effect    | What it shows                                    |
+| --------- | ------------------------------------------------ |
+| Heatmap   | A color from the CPU temperature                 |
+| Battery   | A color from the battery level                   |
+| GPU Mode  | A color from the GPU mode                        |
+| Ambient   | The colors of your screen                        |
+| Gradient  | A gradient over the keyboard zones               |
+| Zone Test | Lights each zone in turn, to find the zones      |
+
+The firmware keeps its own effects when the app closes. The effects that
+the app paints stop when the app closes.
+
+### Ambient
+
+The keyboard follows the colors of the screen. It works on X11, and on
+Wayland through the screen sharing portal and PipeWire. On Wayland, your
+desktop asks once for permission to share the screen. Strix 4-zone
+keyboards and the light bar get one color for each zone.
+
+### 2024 and newer Strix and Scar
+
+The 2024+ Strix and Scar (G614, G615, G634, G635, G814, G815, G834, G835)
+need the LampArray protocol for the painted effects. G-Helper Linux uses
+it on these models. The rear light strip follows the custom effects, as
+a gradient from the four keyboard zones.
+
+## Extra > Lighting
+
+| Control                       | What it does                                              |
+| ----------------------------- | --------------------------------------------------------- |
+| Keyboard brightness           | The backlight level                                       |
+| Animation speed               | The speed of the effect                                   |
+| Keep keyboard backlight always on | Keeps the backlight on when the desktop dims or turns it off on idle |
+| Power zones                   | When each light is on: awake, boot, sleep, shutdown, battery |
+| Rear light                    | The effect and color of the rear light                    |
+| Slash                         | On or off, brightness, animation, speed, and when it shows |
+| Status LEDs                   | Turns the status LEDs on or off. Needs Raw WMI mode.      |
+
+<Shot src={keyboardBacklightImg} alt="Extra > Lighting > Keyboard Backlight with the power zones" />
+
+The power zones exist for the keyboard, the lid logo, the light bar and
+the lid lights, as your laptop has them. Turn off **Battery** to save
+power on battery.
+
+## AniMe Matrix :badge[ASUS]{variant=note}
+
+On laptops with an AniMe Matrix lid display, the main window has an
+**AniMe Matrix** panel with a mode list and a brightness list. The modes are off, built-in animations,
+your picture or GIF, a clock, and an audio visualizer. The settings
+button opens zoom, contrast, gamma, scaling and rotation for your
+picture.
+
+<Shot src={animeMatrixImg} alt="The AniMe Matrix window with a picture loaded" scale={1} />
+
+## Slash :badge[ASUS]{variant=note}
+
+The Slash LED strip on the lid has its own settings in
+**Extra > Lighting**: animation, brightness, speed, and whether it shows
+at boot, in sleep, at shutdown, on battery, on low battery and with the
+lid closed.
+
+## Lenovo
+
+Lenovo laptops have keyboard brightness, and RGB on models whose firmware
+accepts RGB writes. On kernel 7.5+, IdeaPad, Legion and LOQ keyboards
+also have an **Auto** level that follows the light sensor.
+
+## Keys
+
+By default <Kbd linux="Fn+F4" /> cycles the lighting effect. See
+[Special keys](/docs/features/special-keys/).
+
+<Aside type="tip">
+If the keyboard stays dark, check the udev rules first. See
+[Common issues](/docs/troubleshooting/common-issues/).
+</Aside>

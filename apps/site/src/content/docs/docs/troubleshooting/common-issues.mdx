@@ -1,0 +1,105 @@
+---
+title: Common issues
+description: Fixes for common G-Helper Linux problems. Missing panels, settings that do not stick, lighting, keys, refresh rate, tray and window issues.
+sidebar:
+  order: 1
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+<Aside type="tip">
+Start with **Updates > System integration files**. Many problems come from missing or
+old udev rules, sudo rules or helpers. Click **Install / Repair** to fix
+them, then log out and in again.
+</Aside>
+
+## A panel or button is missing
+
+The app shows only the features that your kernel exposes.
+
+1. Check the kernel version against the
+   [Kernel feature matrix](/docs/devices/kernel-matrix/).
+2. On ASUS laptops, check the modules: `lsmod | grep asus` should show
+   `asus_nb_wmi` and `asus_wmi`.
+3. Open **Extra > General > More...** (System Info) to see what the app
+   found.
+
+## Performance modes do nothing
+
+```bash
+cat /sys/firmware/acpi/platform_profile_choices
+cat /sys/firmware/acpi/platform_profile
+```
+
+The second command must show the profile of the mode you clicked. If
+another tool (power-profiles-daemon, TLP, tuned, asusctl) changes the
+profile, the last writer wins. Use one tool for modes.
+
+## Battery limit does not stick
+
+```bash
+cat /sys/class/power_supply/BAT*/charge_control_end_threshold
+```
+
+- A different value: another tool (TLP, power-profiles-daemon) writes
+  the limit. Use one tool.
+- Permission errors in the log: install the system files in **Updates**.
+
+## Fan curves are not used
+
+- Turn on **Auto-apply** in **Fans + Power**. Without it, the BIOS curves
+  apply after each reboot.
+- Check that the kernel exposes the curve device:
+  `grep -l asus_custom_fan_curve /sys/class/hwmon/hwmon*/name`
+- Some TUF models have no firmware curves. Use
+  [manual fan control](/docs/features/fan-curves/#manual-fan-control).
+
+## Keyboard light stays dark
+
+1. Install the system files in **Updates**. The udev rules give access to
+   the keyboard device.
+2. Check the backlight device: `ls /sys/class/leds/ | grep kbd`
+3. On 2024+ Strix and Scar, the painted effects need the LampArray
+   protocol. Update to the latest release.
+
+## Special keys do nothing
+
+1. The app must run. Check the tray icon.
+2. Your user must be in the `input` group: `groups | grep input`. The
+   installer adds you; log out and in again.
+3. Check that the key sends an event: `sudo evtest`, pick the keyboard,
+   press the key.
+
+## Refresh rate does not change
+
+- X11: `xrandr --query` must list the panel modes.
+- Wayland: the app uses the bundled `wlr-randr`, then `gdctl` (GNOME 48+)
+  or `kscreen-doctor` (KDE). See [Screen](/docs/features/screen/).
+
+## Tray icon missing on GNOME
+
+GNOME has no tray by default. Install the AppIndicator and
+KStatusNotifierItem extension, then start the app again.
+
+## Window freezes, is black or does not show
+
+Change **Extra > General > Rendering backend** and start the app again.
+Auto uses EGL on Wayland and GLX on Xorg. To start with another backend
+from a terminal, set `render_mode` in the config to `software`, `egl` or
+`glx`.
+
+## A password prompt shows again and again
+
+The sudo rules for the helpers are missing or broken. Click
+**Install / Repair** in **Updates > System integration files**.
+
+## The virtual microphone does not start
+
+Open **Updates > Diagnostics**. The log shows the exit code and the last
+error of the audio helper. See
+[Virtual microphone](/docs/features/microphone/).
+
+## Report the problem
+
+If nothing helps, send a report from **Updates > Report a Bug**. See
+[Logs and diagnostics](/docs/troubleshooting/logs/).

@@ -1,0 +1,73 @@
+---
+title: Uninstall
+description: Remove G-Helper Linux and its system files. Your settings stay unless you delete them.
+sidebar:
+  order: 4
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import sysfilesListImg from "../../../../assets/ui/sysfiles-list.png";
+
+## One command uninstall
+
+```bash
+curl -sL https://raw.githubusercontent.com/utajum/g-helper-linux/master/install/install.sh | sudo bash -s -- --uninstall
+```
+
+<Shot src={sysfilesListImg} alt="Updates > System integration files, with the Uninstall button" scale={1} />
+
+You can also click **Uninstall** in **Updates > System integration
+files**. It removes the system files that the app installed, and keeps
+the app and your settings. If you only downloaded the binary or the
+AppImage, do this, then delete the file.
+
+The script stops the app, then removes:
+
+- `/opt/ghelper` and the `/usr/local/bin/ghelper` link
+- `/usr/local/lib/ghelper` (the root helpers and scripts)
+- `/etc/udev/rules.d/90-ghelper.rules`
+- `/etc/modules-load.d/ghelper.conf`
+- `/etc/systemd/system/ghelper-gpu-boot.service` (disabled first)
+- `/etc/sudoers.d/zz-ghelper-gpu`
+- the Eco block files `/etc/modprobe.d/ghelper-gpu-block.conf` and
+  `/etc/udev/rules.d/50-ghelper-remove-dgpu.rules`
+- `/etc/ghelper`
+- the desktop entry, the autostart entry and the icons
+
+It also detaches the eBPF filter, and gives back the NVIDIA Vulkan file
+if Eco hid it. Then it reloads udev and systemd.
+
+<Aside type="caution">
+If G-Helper Linux added `bpf` to the kernel LSM list, the uninstall
+removes it too. Reboot to finish.
+</Aside>
+
+## What stays
+
+Your settings folder stays:
+
+```
+~/.config/ghelper/
+```
+
+If you install again later, your fan curves, power limits and key
+bindings come back. To delete them too:
+
+```bash
+rm -rf ~/.config/ghelper/
+```
+
+## Reset settings without uninstalling
+
+```bash
+mv ~/.config/ghelper/config.json ~/.config/ghelper/config.json.bak
+```
+
+Start the app again. It writes a new config with default values. Move the
+backup back to restore your settings.
+
+## NixOS
+
+On NixOS, the same uninstall command removes the `ghelper.nix` import
+from `configuration.nix` and runs `nixos-rebuild switch`.

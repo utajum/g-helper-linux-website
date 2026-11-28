@@ -1,7 +1,18 @@
 [build]
-  command = "npm run build"
+  # The Astro adapter writes the SSR function to <base>/.netlify/v1.
+  base = "apps/site"
+  # Gallery images are committed; Netlify has no app source or .NET.
+  command = "pnpm install --frozen-lockfile && pnpm exec astro check && pnpm exec astro build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "24"
 
+# Static files. The SSR landing sets the same headers in index.astro.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

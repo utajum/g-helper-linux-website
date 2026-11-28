@@ -84,7 +84,8 @@ export async function fetchChangelogHtml(fetchFn: typeof fetch = fetch): Promise
     // smartypants off keeps '-' literal.
     const processor = await createMarkdownProcessor({ gfm: true, smartypants: false, syntaxHighlight: false });
     const { code } = await processor.render(sanitizeMarkdown(stripUnreleased(await res.text())));
-    return code;
+    // The modal is hidden; lazy images load only when it opens.
+    return code.replaceAll("<img ", '<img loading="lazy" ');
   } catch {
     return "";
   }

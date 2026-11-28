@@ -33,7 +33,7 @@ Astro.response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
 Astro.response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 ---
 
-<Layout>
+<Layout version={latestVersion}>
   <!-- Hero -->
   <section class="hero">
     <h1>G-Helper for Linux</h1>
@@ -50,7 +50,7 @@ Astro.response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geol
         </div>
         <div class="stat-item">
           <span class="stat-value" id="statStars" data-count={stars}>{formatNumber(stars)}</span>
-          <span class="stat-label">Github Stars</span>
+          <span class="stat-label">GitHub Stars</span>
         </div>
       </div>
     )}
@@ -91,7 +91,10 @@ Astro.response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geol
 
     <div class="hero-image" style="margin-top: 2.5rem;">
       <a href="/screenshot.png" target="_blank">
-        <img src="/screenshot-main.png" alt="G-Helper for Linux interface showing performance modes, fan curves, GPU switching and battery controls" />
+        <picture>
+          <source srcset="/screenshot-main.webp" type="image/webp" />
+          <img src="/screenshot-main.png" width="695" height="973" alt="G-Helper for Linux interface showing performance modes, fan curves, GPU switching and battery controls" />
+        </picture>
       </a>
     </div>
 
@@ -777,6 +780,12 @@ Astro.response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geol
     letter-spacing: 0.1em;
     opacity: 0.5;
     font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .stat-label {
+      opacity: 0.65;
+    }
   }
 
   @media (max-width: 640px) {
@@ -1605,6 +1614,10 @@ Astro.response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geol
   }
 
   @media (prefers-color-scheme: light) {
+    .btn-primary {
+      background: #2a6cb8;
+    }
+
     .btn-secondary {
       color: #2a6cb8;
       border-color: #2a6cb8;
@@ -1893,6 +1906,12 @@ Astro.response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geol
     font-family: 'JetBrains Mono', 'Fira Code', monospace;
   }
 
+  @media (prefers-color-scheme: light) {
+    .caption {
+      opacity: 0.65;
+    }
+  }
+
   /* ── Asciinema player ── */
   .asciinema-wrapper {
     max-width: 700px;
@@ -2106,6 +2125,12 @@ Astro.response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geol
     margin: 0 auto;
     opacity: 0.7;
     line-height: 1.5;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .disclaimer {
+      opacity: 1;
+    }
   }
 
   /* ── Links ── */

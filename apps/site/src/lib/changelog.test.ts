@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sanitizeMarkdown, stripUnreleased } from "./changelog";
+import { fetchChangelogHtml, sanitizeMarkdown, stripUnreleased } from "./changelog";
 import { formatNumber } from "./format";
 
 test("drops the title and the Unreleased section", () => {
@@ -36,4 +36,10 @@ test("sanitizeMarkdown drops script links", () => {
     sanitizeMarkdown("<custom>\n[a](javascript:x)\n</custom>").includes("javascript"),
     false
   );
+});
+
+test("fetchChangelogHtml makes images lazy", async () => {
+  const md = '## v1\n\n![a](https://x.test/a.png)\n\n<img src="https://x.test/b.png">\n';
+  const html = await fetchChangelogHtml(async () => new Response(md));
+  assert.equal(html.match(/<img loading="lazy" /g)?.length, 2);
 });

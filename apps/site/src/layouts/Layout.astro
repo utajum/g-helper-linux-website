@@ -1,6 +1,12 @@
 ---
 import PostHog from "../components/posthog.astro";
 const siteUrl = 'https://g-helper-linux.elevatech.xyz';
+const title = 'G-Helper for Linux: Armoury Crate Alternative for ASUS';
+const description = 'Free, open-source Armoury Crate alternative for ASUS laptops on Linux, also Lenovo and others. Performance modes, fan curves, GPU switching, RGB, battery limit.';
+interface Props {
+  version?: string | null;
+}
+const { version } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -15,27 +21,21 @@ const siteUrl = 'https://g-helper-linux.elevatech.xyz';
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <meta name="generator" content={Astro.generator} />
-    <link rel="canonical" href={siteUrl} />
+    <link rel="canonical" href={`${siteUrl}/`} />
 
-    <title>G-Helper for Linux | Lightweight Control Tool for Asus Gaming Laptops</title>
-    <meta
-      name="description"
-      content="Lightweight, open-source Armoury Crate alternative for Asus laptops on Linux. Control performance modes, fan curves, GPU switching, keyboard RGB, battery limits and more. Works with ROG, TUF, Strix, ProArt, Vivobook and Zenbook."
-    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta
       name="keywords"
       content="g-helper, asus, linux, fan curve, laptop control, performance mode, gpu mux, rog, tuf, rgb, armoury crate, alternative, ubuntu, kde, fan speed, battery limit, keyboard backlight"
     />
 
     <!-- OpenGraph -->
-    <meta property="og:title" content="G-Helper for Linux | Lightweight Control Tool for Asus Gaming Laptops" />
-    <meta
-      property="og:description"
-      content="Lightweight, open-source Armoury Crate alternative for Asus laptops on Linux. Control performance modes, fan curves, GPU switching, keyboard RGB, battery limits and more."
-    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:url" content={`${siteUrl}/`} />
     <meta property="og:site_name" content="G-Helper for Linux" />
     <meta property="og:image" content={`${siteUrl}/og-image.png`} />
     <meta property="og:image:width" content="1200" />
@@ -44,11 +44,8 @@ const siteUrl = 'https://g-helper-linux.elevatech.xyz';
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="G-Helper for Linux | Lightweight Control Tool for Asus Gaming Laptops" />
-    <meta
-      name="twitter:description"
-      content="Lightweight, open-source Armoury Crate alternative for Asus laptops on Linux. Control performance modes, fan curves, GPU switching, keyboard RGB, battery limits and more."
-    />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${siteUrl}/og-image.png`} />
     <meta name="twitter:image:alt" content="G-Helper for Linux. Lightweight ASUS laptop control tool showing performance modes, GPU switching and battery settings" />
 
@@ -57,16 +54,22 @@ const siteUrl = 'https://g-helper-linux.elevatech.xyz';
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "http://schema.org",
+    <script type="application/ld+json" set:html={JSON.stringify([{
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "G-Helper for Linux",
+      "alternateName": "G-Helper Linux",
+      "url": `${siteUrl}/`
+    }, {
+      "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "G-Helper for Linux",
       "operatingSystem": "Linux",
       "applicationCategory": "UtilitiesApplication",
-      "description": "Lightweight, open-source Armoury Crate alternative for Asus laptops on Linux. Control performance modes, fan curves, GPU switching, keyboard RGB, battery limits and more.",
-      "url": siteUrl,
+      "description": description,
+      "url": `${siteUrl}/`,
       "downloadUrl": "https://github.com/utajum/g-helper-linux/releases",
-      "softwareVersion": "1.0",
+      "softwareVersion": version?.replace(/^v/, "") || undefined,
       "image": `${siteUrl}/og-image.png`,
       "screenshot": `${siteUrl}/screenshot.png`,
       "author": {
@@ -83,7 +86,7 @@ const siteUrl = 'https://g-helper-linux.elevatech.xyz';
       "sameAs": [
         "https://github.com/utajum/g-helper-linux"
       ]
-    })} />
+    }])} />
   </head>
   <body>
     <slot />

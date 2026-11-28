@@ -16,3 +16,10 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# The Netlify subdomain serves a copy of the site. Deploy previews have other hosts.
+[[redirects]]
+  from = "https://g-helper-linux.netlify.app/*"
+  to = "https://g-helper-linux.elevatech.xyz/:splat"
+  status = 301
+  force = true

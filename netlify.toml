@@ -1,8 +1,7 @@
 [build]
   # The Astro adapter writes the SSR function to <base>/.netlify/v1.
   base = "apps/site"
-  # Gallery images are committed; Netlify has no app source or .NET.
-  command = "pnpm install --frozen-lockfile && pnpm exec astro check && pnpm exec astro build"
+  command = "pnpm install --frozen-lockfile && pnpm build"
   publish = "dist"
 
 [build.environment]

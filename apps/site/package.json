@@ -6,10 +6,8 @@
   "description": "G-Helper for Linux marketing landing + Starlight documentation. Single Astro project, SSR landing at /, static docs at /docs/*.",
   "scripts": {
     "extract-ui-snapshots": "bash scripts/extract-ui-snapshots.sh",
-    "predev": "pnpm run extract-ui-snapshots",
     "dev": "astro dev",
     "start": "astro dev",
-    "prebuild": "pnpm run extract-ui-snapshots",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",

@@ -1,0 +1,50 @@
+---
+title: Vivobook and Zenbook
+description: G-Helper Linux on Vivobook, Zenbook and Expertbook. Modes, battery limit, keyboard light, NumberPad, Zenbook Duo and Raw WMI.
+sidebar:
+  order: 8
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import numberpadImg from "../../../../assets/ui/numberpad.png";
+
+Vivobook, Zenbook and Expertbook laptops show the panels that their
+firmware supports. Most have performance modes, the battery limit and
+the keyboard backlight. Fan curves and the MUX switch are rare on these
+models, so those panels often do not show.
+
+## NumberPad
+
+On laptops with a NumberPad, **Extra > Devices > NumberPad...** turns it
+on and picks the layout. G-Helper Linux has the layouts and gestures of
+the ASUS driver. Hold a finger in the top right corner of the touchpad
+for one second to turn it on or off.
+
+<Shot src={numberpadImg} alt="The NumberPad window" />
+
+## Zenbook Duo
+
+The detachable keyboard of the Zenbook Duo (UX8407) works for the
+keyboard light.
+
+## Laptops with a dGPU
+
+Vivobook and Zenbook models with an NVIDIA dGPU can use the eBPF or PCI
+backend for Eco. See [GPU mode switching](/docs/features/gpu-modes/).
+
+Some models have no dGPU, for example the UX5606. The app hides the GPU
+panel on them.
+
+## Older firmware without `dgpu_disable`
+
+<Aside type="note">
+Some older Vivobook and Zenbook firmware has no `dgpu_disable`. For these,
+**Extra > GPU > Raw WMI mode** talks to the ASUS firmware through
+debugfs. See [Raw WMI mode](/docs/troubleshooting/raw-wmi/).
+</Aside>
+
+## See also
+
+- [Compatibility overview](/docs/devices/overview/)
+- [Battery care](/docs/features/battery/)

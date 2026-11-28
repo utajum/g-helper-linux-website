@@ -1,0 +1,78 @@
+---
+title: Virtual microphone
+description: A G-Helper Microphone in PipeWire with noise suppression, equalizer, delay, reverb and vocoder effects.
+sidebar:
+  order: 11
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import micPanelImg from "../../../../assets/ui/mic-panel.png";
+import micChainImg from "../../../../assets/ui/mic-chain.png";
+import micNoiseImg from "../../../../assets/ui/mic-noise.png";
+
+G-Helper Linux adds a virtual microphone, **G-Helper Microphone**, to
+PipeWire. It reads your real microphone, applies the effects you turn on,
+and gives the result to apps.
+
+<Shot src={micPanelImg} alt="The Microphone panel in the main window" />
+
+## Turn it on
+
+<Steps>
+
+1. In the **Microphone** panel of the main window, turn on the switch
+
+2. In your call or recording app, pick **G-Helper Microphone (Noise
+   Suppressed)** as the input
+
+3. Click the equalizer button next to the switch to open the effect
+   chain
+
+</Steps>
+
+## The effect chain
+
+The effects run in this order: Denoise, Vocoder, EQ, Delay, Reverb.
+Tick the box of an effect to turn it on. Click its icon to open its
+settings.
+
+| Effect            | What it does                                                   |
+| ----------------- | -------------------------------------------------------------- |
+| Denoise           | A neural network removes background noise. Models: RNNoise and GTCRN. |
+| Vocoder           | Voice effects: robot, pitch shift, autotune, bit crush, stutter and presets |
+| EQ                | 9 band parametric EQ. Drag a handle; the mouse wheel changes the width. |
+| Delay             | An echo, with time, feedback and mix                           |
+| Reverb            | A virtual room, with size, damping, width and mix              |
+
+<Shot src={micChainImg} alt="The audio window with the effect chain, levels, waveforms and spectrum" />
+
+The chain window also has:
+
+- **Source**: your real microphone. Click refresh after you plug in a
+  headset.
+- **Master**: the output level
+- **Monitor**: plays the result to your speakers or headphones, so you
+  can hear yourself
+- Live waveforms, spectrums and level meters, before and after the
+  effects
+
+The Denoise settings show the model, the live voice activity and the
+noise reduction:
+
+<Shot src={micNoiseImg} alt="The Noise Suppression window" />
+
+## Keys
+
+You can bind the virtual microphone, each effect and the monitor to the
+ROG, Fn+F4 or Fn+F5 keys. See [Special keys](/docs/features/special-keys/).
+
+## Turn it off
+
+To stop the feature and its audio process, turn on
+**Extra > Devices > Disable virtual microphone**.
+
+<Aside type="tip">
+If the microphone does not start, open **Updates > Diagnostics**. The
+log shows the exit code and the last error of the audio helper.
+</Aside>

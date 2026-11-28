@@ -1,0 +1,126 @@
+---
+title: Quick start
+description: A short checklist for good defaults. Pick a mode, set a battery limit, choose a GPU mode, set the keyboard light, check autostart.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import modePanelImg from "../../../../assets/ui/mode-panel.png";
+import batteryPanelImg from "../../../../assets/ui/battery-panel.png";
+import keyboardPanelImg from "../../../../assets/ui/keyboard-panel.png";
+
+The app runs and the fans react to a mode change. Now set the five
+settings that matter most.
+
+## Step 1: Pick a performance mode
+
+- **Silent**: low power limits and quiet fans. Good for battery and light
+  work.
+- **Balanced**: the default for daily use.
+- **Turbo**: high power limits and fast fans for games and heavy work.
+
+<Shot src={modePanelImg} alt="The Mode panel" />
+
+The app remembers the mode and sets it again at the next start.
+
+<Aside type="tip">
+**App profiles** can switch the mode for you. Pick a game or program in
+**Extra > Power > App profiles** and choose a mode for it. G-Helper Linux
+uses that mode while the program runs.
+</Aside>
+
+## Step 2: Set a battery charge limit
+
+If the laptop is plugged in most of the time, do not charge to 100%
+every day.
+
+<Shot src={batteryPanelImg} alt="The Battery Charge Limit panel" />
+
+<Steps>
+
+1. Find **Battery Charge Limit** at the bottom of the main window
+
+2. Click **80%**, or **60%** if the laptop rarely leaves your desk
+
+3. Before a trip, click **100%**
+
+</Steps>
+
+## Step 3: Pick a GPU mode
+
+If your laptop has a discrete GPU (dGPU), the **GPU Mode** panel shows:
+
+| Mode      | When to use it                                                  |
+| --------- | --------------------------------------------------------------- |
+| Eco       | On battery. The dGPU is off or hidden. Longest battery life.     |
+| Standard  | The dGPU is on. Apps can use it when they ask for it.            |
+| Optimized | Eco on battery, Standard on AC power. eBPF backend only.         |
+| Ultimate  | The dGPU drives the screen through the MUX switch. Needs a reboot. ASUS firmware backend only. |
+
+You see Optimized or Ultimate, never both. The **Optimized** button is
+off by default. Turn on **Extra > GPU > Enable Optimized mode** to show
+it.
+
+New installs use the **eBPF** backend when the system can run it. Eco and
+Standard then switch at once, with no reboot. See
+[GPU mode switching](/docs/features/gpu-modes/).
+
+## Step 4: Set the keyboard light
+
+<Shot src={keyboardPanelImg} alt="The Laptop Keyboard panel" />
+
+<Steps>
+
+1. In **Laptop Keyboard**, click the backlight button to go through the
+   brightness levels
+
+2. Pick an effect and a speed, and click the color buttons to pick
+   colors
+
+3. Open **Extra > Lighting** for brightness, power zones (awake, boot,
+   sleep, shutdown, battery), the rear light and Slash
+
+</Steps>
+
+See [Keyboard and lighting](/docs/features/keyboard-rgb/).
+
+## Step 5: Check autostart
+
+The installer, or the app at its first start, adds an autostart entry.
+In the main window, **Run on Startup** must be on. You can also check the
+file:
+
+```bash
+ls ~/.config/autostart/ghelper.desktop
+```
+
+To start in the tray without the main window, turn on
+**Extra > General > Start minimized to tray**.
+
+## Optional: custom fan curves
+
+<Steps>
+
+1. Click **Fans + Power**
+
+2. Pick the mode to edit. This also switches the laptop to that mode.
+
+3. Drag the points of the CPU and GPU curves
+
+4. Click **Apply**. Keep **Auto-apply** on, so the curves are written at
+   every mode switch and at startup.
+
+</Steps>
+
+See [Fan curves](/docs/features/fan-curves/).
+
+## Done
+
+Continue with:
+
+- [Window gallery](/docs/preview/) for every window
+- [Performance modes](/docs/features/performance-modes/)
+- [Common issues](/docs/troubleshooting/common-issues/) when something
+  does not work

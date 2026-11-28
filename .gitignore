@@ -1,11 +1,19 @@
 # build output
 dist/
+apps/*/dist/
 
-# generated types
+# generated types and astro caches
 .astro/
+apps/*/.astro/
+
+# generated docs data
+apps/site/src/data/ui-elements.json
 
 # dependencies
 node_modules/
+apps/*/node_modules/
+packages/*/node_modules/
+packages/vendor/*/node_modules/
 
 # logs
 npm-debug.log*
@@ -25,3 +33,10 @@ pnpm-debug.log*
 
 # Local Netlify folder
 .netlify
+
+# cloned upstream source for headless render pipeline
+.cache/
+
+# generated screenshot output
+apps/site/public/ui-screenshots/
+apps/site/src/data/ui-screenshots-manifest.json

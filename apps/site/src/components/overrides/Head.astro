@@ -1,0 +1,64 @@
+---
+import { getCollection } from "astro:content";
+import Default from "@astrojs/starlight/components/Head.astro";
+
+const SITE_URL = "https://g-helper-linux.elevatech.xyz";
+const path = Astro.url.pathname;
+const fullUrl = `${SITE_URL}${path}`;
+
+// Starlight injects a typed `starlightRoute` into Astro.locals at runtime.
+// We cast through `any` because the augmentation does not always reach
+// .astro files cleanly, and we only need a couple of fields here.
+const route = Astro.locals.starlightRoute as any;
+const entry = route?.entry;
+// Docs pages use their own card from src/pages/og/; other pages the site card.
+const docIds = new Set((await getCollection("docs")).map((e) => e.id));
+const OG_IMAGE = docIds.has(entry?.id) ? `${SITE_URL}/og/${entry.id}.png` : `${SITE_URL}/og-image.png`;
+const title: string = entry?.data?.title ?? "G-Helper for Linux";
+const description: string =
+  entry?.data?.description ??
+  "Lightweight Armoury Crate alternative for ASUS gaming laptops on Linux. Fan curves, GPU switching, RGB, battery care.";
+---
+
+<Default><slot /></Default>
+
+<link rel="canonical" href={fullUrl} />
+
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content={fullUrl} />
+<meta property="og:site_name" content="G-Helper for Linux" />
+<meta property="og:image" content={OG_IMAGE} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={OG_IMAGE} />
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: title,
+    description,
+    url: fullUrl,
+    image: OG_IMAGE,
+    inLanguage: "en",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "G-Helper for Linux",
+      url: SITE_URL,
+    },
+    author: {
+      "@type": "Person",
+      name: "utajum",
+      url: "https://github.com/utajum",
+    },
+  })}
+/>

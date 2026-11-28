@@ -1,0 +1,67 @@
+---
+title: Raw WMI mode
+description: GPU Eco through ACPI debugfs, for 2020 and 2021 ASUS laptops whose kernel does not expose dgpu_disable.
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import gpuBackendImg from "../../../../assets/ui/gpu-backend.png";
+
+Some 2020 and 2021 ASUS laptops (for example GA401II, G512LI, G533, G713)
+have GPU Eco in the firmware, but the kernel does not create the
+`dgpu_disable` file. Raw WMI mode calls the firmware method directly,
+through the `asus-nb-wmi` debugfs interface.
+
+On laptops that have `dgpu_disable`, the setting has no effect. It works
+with the ASUS firmware backend. With the PCI backend it is ignored.
+
+## Check if your firmware supports it
+
+```bash
+echo 0x00090020 | sudo tee /sys/kernel/debug/asus-nb-wmi/dev_id
+sudo cat /sys/kernel/debug/asus-nb-wmi/dsts
+```
+
+If the output has `0x10000` or `0x10001`, the firmware supports GPU Eco.
+
+## Turn it on
+
+<Shot src={gpuBackendImg} alt="Extra > GPU > GPU Backend with the Raw WMI mode option" />
+
+<Steps>
+
+1. Open **Extra > GPU**
+
+2. Turn on **Raw WMI mode (experimental - GPU Eco via ACPI debugfs)**
+
+3. Enter your password when asked
+
+4. The app restarts
+
+</Steps>
+
+## Requirements
+
+- The `asus-nb-wmi` module (`lsmod | grep asus_nb_wmi`)
+- debugfs at `/sys/kernel/debug/` (the default on most distributions)
+- Root access for each GPU mode switch
+
+## How it works
+
+- Reads the GPU state with `DSTS(0x00090020)`, the same device ID as on
+  Windows
+- Writes it with `DEVS(0x00090020, value)`
+- Tries the Vivobook ID `0x00090120` when the first one is missing
+- The normal checks still apply: a driver in use and the MUX state
+- At boot, the GPU boot service applies a pending mode before the display
+  manager starts
+
+Raw WMI mode also enables the fan reaction speed sliders and the status
+LED switch.
+
+<Aside type="caution">
+Raw WMI mode calls firmware methods directly. Turn it off if the laptop
+behaves in an unexpected way.
+</Aside>

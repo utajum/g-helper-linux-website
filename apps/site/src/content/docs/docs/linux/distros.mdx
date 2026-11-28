@@ -1,0 +1,99 @@
+---
+title: Linux distributions
+description: G-Helper Linux on Ubuntu, Debian, Mint, Fedora, Bazzite, Arch, CachyOS, openSUSE, NixOS and SteamOS. What you need on each distro.
+sidebar:
+  order: 1
+---
+
+G-Helper Linux is one native binary for x86_64. It needs no .NET runtime.
+Download it and run it, on any distro with:
+
+- glibc 2.38 or newer
+- kernel 6.2 or newer is recommended, 6.9 or newer for all ASUS features
+- polkit, for the password prompt of the first start setup
+
+See [Install](/docs/getting-started/install/) for the downloads.
+
+## At a glance
+
+| Distribution                         | Minimum version | libbpf for the eBPF GPU backend  | Boot parameter for eBPF |
+| ------------------------------------ | --------------- | -------------------------------- | ----------------------- |
+| Ubuntu, Kubuntu, KDE neon, Mint      | Ubuntu 24.04, Mint 22 | `sudo apt install libbpf1` | GRUB                    |
+| Debian                               | 13              | `sudo apt install libbpf1`       | GRUB                    |
+| Fedora                               | 39              | `sudo dnf install libbpf`        | `grubby`                |
+| Fedora Atomic, Bazzite, Universal Blue | -             | `sudo rpm-ostree install libbpf` | `rpm-ostree kargs`      |
+| Arch, CachyOS                        | Rolling         | `sudo pacman -S libbpf`          | GRUB or systemd-boot    |
+| openSUSE                             | -               | `sudo zypper install libbpf1`    | GRUB or systemd-boot    |
+| NixOS                                | -               | In the NixOS package             | You add it              |
+| SteamOS                              | 3.x             | -                                | -                       |
+
+The eBPF GPU backend needs `libbpf` and the `bpf` kernel parameter. When
+one is missing, **Updates** shows it. The app adds the parameter for
+you with the tool in the table. Then reboot. See
+[GPU modes](/docs/features/gpu-modes/).
+
+## Ubuntu, Debian and Linux Mint
+
+- Ubuntu 24.04 or newer, Debian 13 or newer. Linux Mint 22 and KDE neon
+  are based on Ubuntu 24.04, so they work too.
+- The release binary is built on Ubuntu 24.04.
+- On GNOME with Wayland, the refresh rate needs `gdctl`, from the
+  `mutter-common-bin` package.
+- Ubuntu 22.04 and Debian 12 have a glibc older than 2.38. The release
+  binary needs 2.38.
+
+## Fedora
+
+- Fedora 39 or newer.
+- The app adds the eBPF boot parameter with `grubby`.
+
+## Fedora Atomic, Bazzite and Universal Blue
+
+These systems have a read-only `/usr`. The app finds this and puts the
+desktop entry and the icon in your user folders
+(`~/.local/share/applications` and `~/.local/share/icons`).
+
+- Install `libbpf` with `rpm-ostree`, then reboot.
+- The app adds the eBPF boot parameter with `rpm-ostree kargs`.
+
+## Arch, CachyOS and other Arch-based distros
+
+- The app adds the eBPF boot parameter to GRUB or to systemd-boot
+  (`/etc/kernel/cmdline`).
+- To build from source:
+  `sudo pacman -S dotnet-sdk clang libpipewire wayland pkg-config`. See
+  [Build from source](/docs/reference/build/).
+
+## openSUSE
+
+- `libbpf` is the `libbpf1` package.
+- The app adds the eBPF boot parameter to GRUB or to systemd-boot.
+
+## NixOS
+
+The one command install works on NixOS. It adds a module to
+`/etc/nixos`, imports it in `configuration.nix` and runs
+`nixos-rebuild switch`.
+
+- **Update & Rebuild** in the app also runs `nixos-rebuild switch`. The
+  binary is in the read-only Nix store.
+- The module options are `services.ghelper.enable`, `user`,
+  `gpuEcoAtBoot` and `gpuBootService`.
+- The NixOS package contains `libbpf` for the eBPF GPU backend.
+- NixOS is declarative, so the app does not change the boot parameters.
+  It shows the `lsm=` value to add to your configuration.
+
+See [Install on NixOS](/docs/getting-started/install/#nixos).
+
+## SteamOS
+
+- The root file system is read-only. The desktop entry and the icon go
+  to your user folders, and the root helper goes to `/etc/ghelper`.
+- In game mode, the app runs full screen with gamepad navigation. See
+  [Desktop environments](/docs/linux/desktops/#steamos).
+
+## Other distros
+
+Any x86_64 distro with glibc 2.38 or newer can run the binary. If the
+app does not know your package manager or your boot loader, it shows
+what to install or add, and you do it by hand.

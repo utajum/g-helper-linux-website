@@ -1,0 +1,10 @@
+{
+ "vendor": "asus",
+ "gpu_backend": "ebpf",
+ "gpu_bpf_optimized": 1,
+ "show_gpu_dev": 1,
+ "show_aura_dev": 1,
+ "show_miniled_dev": 1,
+ "performance_mode": 0,
+ "icon_set": "blobmoji"
+}

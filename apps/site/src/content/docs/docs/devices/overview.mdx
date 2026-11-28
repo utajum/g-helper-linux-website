@@ -1,0 +1,93 @@
+---
+title: Compatibility overview
+description: How G-Helper Linux finds the features of your laptop. ASUS series, Lenovo, and other laptops with a discrete GPU.
+sidebar:
+  order: 1
+---
+
+import { Aside, LinkCard, CardGrid } from "@astrojs/starlight/components";
+
+G-Helper Linux does not use a fixed list of supported laptops. At start
+it reads the model and probes the kernel interfaces. Each panel shows
+only when the kernel exposes its feature. So support depends mostly on
+your kernel version.
+
+## Check your model
+
+```bash
+cat /sys/class/dmi/id/product_name
+cat /sys/class/dmi/id/sys_vendor
+```
+
+For ASUS laptops, check that the ASUS kernel modules are loaded:
+
+```bash
+lsmod | grep asus
+# expected: asus_nb_wmi, asus_wmi
+```
+
+**Extra > General > More...** (System Info) lists the model, BIOS, kernel, drivers,
+and the features that the app found.
+
+## Vendors
+
+| Vendor | What works                                                                 |
+| ------ | -------------------------------------------------------------------------- |
+| ASUS   | The full feature set, as the kernel and the model allow                    |
+| Lenovo | Modes, battery conservation, fans, power limits, keyboard light, GPU switching (IdeaPad, Legion, LOQ, Yoga) |
+| Other  | Modes, battery charge limit, GPU switching, refresh rate, AMD power limits, microphone, mice. See below. |
+
+## Other laptops
+
+G-Helper Linux also runs on laptops from other brands, for example Dell,
+HP, MSI, Acer, Framework and others. It uses the standard Linux
+interfaces that many laptops have:
+
+| Feature                    | Works when                                                    |
+| -------------------------- | ------------------------------------------------------------- |
+| Silent, Balanced, Turbo    | The kernel has `/sys/firmware/acpi/platform_profile`          |
+| Battery charge limit       | The battery has `charge_control_end_threshold`               |
+| GPU switching (Eco, Standard, Optimized) | The laptop has an iGPU and a dGPU. Uses the [eBPF or PCI backend](/docs/features/gpu-modes/#which-backend-to-use) |
+| Refresh rate and gamma     | X11, or a Wayland desktop that the app supports              |
+| AMD power limits           | The CPU is an AMD Ryzen                                       |
+| Virtual microphone         | PipeWire is running                                           |
+| ASUS and Logitech mice     | The mouse is connected                                        |
+
+Check what your laptop has:
+
+```bash
+cat /sys/firmware/acpi/platform_profile_choices
+ls /sys/class/power_supply/BAT*/charge_control_end_threshold
+```
+
+The app hides the panels that your laptop cannot use. ASUS-only and
+Lenovo-only features, for example the fan curve editor, ASUS Aura
+lighting and the MUX switch, do not show.
+
+## ASUS series
+
+<CardGrid>
+  <LinkCard title="ROG Zephyrus" href="/docs/devices/zephyrus/" description="G14, G15, G16, M16." />
+  <LinkCard title="ROG Flow" href="/docs/devices/flow/" description="X13, X16, Z13, and the XG Mobile dock." />
+  <LinkCard title="ROG Strix and Scar" href="/docs/devices/strix/" description="Strix G and Scar. Per-key RGB, M-keys, light bar." />
+  <LinkCard title="ROG Ally" href="/docs/devices/ally/" description="The handheld. Controller modes, bindings, Steam." />
+  <LinkCard title="TUF Gaming" href="/docs/devices/tuf/" description="TUF A and F series. Manual fan control." />
+  <LinkCard title="ProArt" href="/docs/devices/proart/" description="ProArt Studiobook and P16." />
+  <LinkCard title="Vivobook and Zenbook" href="/docs/devices/vivobook-zenbook/" description="Modes, battery, NumberPad, Raw WMI." />
+</CardGrid>
+
+## Other vendors
+
+<CardGrid>
+  <LinkCard title="Lenovo" href="/docs/devices/lenovo/" description="IdeaPad, Legion, LOQ and Yoga through the mainline drivers." />
+  <LinkCard title="Other laptops" href="#other-laptops" description="Dell, HP, MSI, Acer, Framework and more, through the standard Linux interfaces." />
+  <LinkCard title="Kernel feature matrix" href="/docs/devices/kernel-matrix/" description="The minimum kernel for each feature." />
+</CardGrid>
+
+## My laptop is not listed or a feature is missing
+
+<Aside type="tip">
+Open **Updates > Report a Bug**. It sends a public GitHub issue with the
+system information; you do not need a GitHub account. Say which
+feature is missing.
+</Aside>

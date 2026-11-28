@@ -1,0 +1,240 @@
+/* G-Helper for Linux docs theme.
+   Mirrors the landing palette: deep coal background, electric blue accent,
+   AppImage green and crit yellow as functional colors, JetBrains Mono for code. */
+
+:root {
+  /* Brand */
+  --gh-blue: #4a9eff;
+  --gh-blue-hi: #7abfff;
+  --gh-blue-lo: #2a6cb8;
+  --gh-green: #28c840;
+  --gh-green-hi: #5dd66f;
+  --gh-yellow: #ffdd00;
+  --gh-amber: #b8860b;
+
+  /* Site graph node colors (used by starlight-site-graph) */
+  --slsg-node-color-1: #4a9eff;
+  --slsg-node-color-2: #7abfff;
+  --slsg-node-color-3: #28c840;
+  --slsg-node-color-4: #ffdd00;
+  --slsg-node-color-5: #ff7a4a;
+}
+
+/* Dark theme overrides */
+:root[data-theme="dark"] {
+  --sl-color-accent-low: #0d2236;
+  --sl-color-accent: #4a9eff;
+  --sl-color-accent-high: #a0c8ff;
+
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #e5e7eb;
+  --sl-color-gray-2: #c4c8cf;
+  --sl-color-gray-3: #9aa0a6;
+  --sl-color-gray-4: #6b7280;
+  --sl-color-gray-5: #2b2f37;
+  --sl-color-gray-6: #1c1c1c;
+  --sl-color-black: #111111;
+
+  --sl-color-bg: #111111;
+  --sl-color-bg-nav: #161616;
+  --sl-color-bg-sidebar: #141414;
+  --sl-color-bg-inline-code: rgba(74, 158, 255, 0.08);
+
+  --sl-color-text: #e0e0e0;
+  --sl-color-text-accent: #4a9eff;
+  --sl-color-hairline: rgba(74, 158, 255, 0.16);
+  --sl-color-hairline-light: rgba(74, 158, 255, 0.1);
+  --sl-color-hairline-shade: rgba(255, 255, 255, 0.06);
+
+  --sl-color-text-invert: #111111;
+
+  --sl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sl-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --sl-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Light theme overrides */
+:root[data-theme="light"] {
+  --sl-color-accent-low: #e8f1fb;
+  --sl-color-accent: #2a6cb8;
+  --sl-color-accent-high: #1a4d85;
+
+  --sl-color-white: #111111;
+  --sl-color-gray-1: #1a1a1a;
+  --sl-color-gray-2: #3d3d3d;
+  --sl-color-gray-3: #5c5c5c;
+  --sl-color-gray-4: #8a8a8a;
+  --sl-color-gray-5: #d4d4d4;
+  --sl-color-gray-6: #ececec;
+  --sl-color-gray-7: #f7f7f7;
+  --sl-color-black: #ffffff;
+
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #fbfbfb;
+  --sl-color-bg-sidebar: #f5f7fa;
+  --sl-color-bg-inline-code: rgba(42, 108, 184, 0.08);
+
+  --sl-color-text: #1a1a1a;
+  --sl-color-text-accent: #2a6cb8;
+  --sl-color-hairline: rgba(0, 0, 0, 0.1);
+
+  --sl-color-text-invert: #ffffff;
+}
+
+/* Headings get the gaming mono treatment */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+  font-family:
+    "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", Consolas, monospace;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .sl-markdown-content h1,
+:root[data-theme="dark"] .sl-markdown-content h2 {
+  text-shadow: 0 0 18px rgba(74, 158, 255, 0.18);
+}
+
+/* Inline code in brand blue */
+.sl-markdown-content :not(pre) > code {
+  border: 1px solid var(--sl-color-hairline-light);
+  padding: 0.05em 0.4em;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+
+/* Site title block in nav: brighter mono treatment */
+.site-title {
+  font-family:
+    "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", Consolas, monospace;
+  letter-spacing: 0.02em;
+}
+
+/* Subtle scanline effect on hero areas (only dark) */
+:root[data-theme="dark"] .hero {
+  position: relative;
+}
+
+:root[data-theme="dark"] .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(74, 158, 255, 0.025) 2px,
+    rgba(74, 158, 255, 0.025) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Sidebar support link: amber pill, mirrors landing donate button */
+a.sl-sidebar-support-link,
+.sidebar-pane a[href$="/support/"] {
+  color: var(--gh-yellow) !important;
+  font-weight: 600;
+}
+
+/* Tables: zebra rows for the device matrix */
+.sl-markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+.sl-markdown-content th {
+  background: var(--sl-color-bg-sidebar);
+  font-family:
+    "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="dark"] .sl-markdown-content tbody tr:nth-child(even) {
+  background: rgba(74, 158, 255, 0.03);
+}
+
+:root[data-theme="light"] .sl-markdown-content tbody tr:nth-child(even) {
+  background: rgba(42, 108, 184, 0.03);
+}
+
+/* Status badges used inside tables / inline */
+.badge {
+  display: inline-block;
+  padding: 0.15em 0.55em;
+  border-radius: 4px;
+  font-family:
+    "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.75em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.badge.ok {
+  background: rgba(40, 200, 64, 0.12);
+  border: 1px solid rgba(40, 200, 64, 0.45);
+  color: var(--gh-green-hi);
+}
+
+.badge.warn {
+  background: rgba(255, 221, 0, 0.12);
+  border: 1px solid rgba(255, 221, 0, 0.5);
+  color: var(--gh-yellow);
+}
+
+.badge.no {
+  background: rgba(255, 80, 80, 0.12);
+  border: 1px solid rgba(255, 80, 80, 0.45);
+  color: #ff8080;
+}
+
+.badge.beta {
+  background: rgba(74, 158, 255, 0.12);
+  border: 1px solid rgba(74, 158, 255, 0.45);
+  color: var(--gh-blue-hi);
+}
+
+/* UI element table (used by extracted window pages) */
+.ui-element-table {
+  font-size: 0.92em;
+}
+
+.ui-element-table .ui-name {
+  font-family:
+    "JetBrains Mono", "Fira Code", monospace;
+  color: var(--gh-blue-hi);
+  font-size: 0.88em;
+}
+
+.ui-element-table .ui-type {
+  font-family:
+    "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.8em;
+  color: var(--sl-color-gray-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Hero card on index */
+.hero-card {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 12px;
+  padding: 1.5em;
+  background: var(--sl-color-bg-sidebar);
+  margin: 1em 0;
+}
+
+:root[data-theme="dark"] .hero-card {
+  background: linear-gradient(
+    135deg,
+    rgba(74, 158, 255, 0.05) 0%,
+    rgba(17, 17, 17, 0.6) 100%
+  );
+}

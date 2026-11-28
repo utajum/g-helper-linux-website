@@ -1,0 +1,93 @@
+---
+title: Special keys
+description: Actions for the ROG, Fn+F4 and Fn+F5 keys, FN-Lock remap, M-keys, NumberPad and the on-screen keyboard.
+sidebar:
+  order: 8
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import keyBindingsImg from "../../../../assets/ui/key-bindings.png";
+import fnlockMappingImg from "../../../../assets/ui/fnlock-mapping.png";
+import { Kbd } from "starlight-kbd/components";
+
+G-Helper Linux reads the ASUS special keys and runs an action for each
+one. These bindings work only while the app runs.
+
+## Key actions
+
+Set the actions in **Extra > Input**:
+
+<Shot src={keyBindingsImg} alt="Extra > Input > Key Bindings" />
+
+| Key               | Default action          |
+| ----------------- | ----------------------- |
+| <Kbd linux="ROG" /> / M5 | Toggle G-Helper         |
+| <Kbd linux="Fn+F4" /> (Aura) | Cycle Aura Mode         |
+| <Kbd linux="Fn+F5" /> / M4 | Cycle Performance Mode  |
+
+Each key can run one of these actions:
+
+- None
+- Toggle G-Helper (show or hide the main window)
+- Cycle Performance Mode
+- Cycle Aura Mode
+- Keyboard Brightness Up, Keyboard Brightness Down
+- Toggle Microphone Mute, Toggle Speaker Mute
+- Cycle Screen Refresh Rate
+- Toggle Panel Overdrive
+- Toggle MiniLED
+- Toggle Camera
+- Toggle Touchpad
+- Audio: toggle the virtual microphone, denoise, vocoder, EQ, delay,
+  reverb or monitor playback
+
+On the ROG Ally, the Command Center button and the back paddles have
+their own bindings. On the ProArt key, the ROG key action runs.
+
+## FN-Lock
+
+The **FN-Lock** button in the main window switches the F1 to F12 keys:
+
+<Shot src={fnlockMappingImg} alt="The Function Key Remap window with the per-key mapping" />
+
+- **On**: the keys send the media actions printed on them
+- **Off**: the keys work as normal F-keys
+
+G-Helper Linux remaps the keys in software. Click **Details...** under
+**Function Key Remap** in **Extra > Input** to set the hotkey that turns FN-Lock on and
+off, pick the captured keyboards, and change what each F-key sends. The
+state is saved across restarts.
+
+On Lenovo laptops, **Extra > Input** has the firmware Fn lock instead.
+
+## M-keys :badge[Strix]{variant=note}
+
+On Strix models with M1, M2, M3 and M5 keys, **Extra > Input** sets the
+hardware function of each key. It is written to the keyboard controller,
+so it works on any desktop and when the app is closed. **Reset** sets the
+factory functions again.
+
+## NumberPad
+
+On laptops with a NumberPad, **Extra > Devices > NumberPad...** turns it
+on and picks the layout. Hold a finger in the top right corner of the
+touchpad for one second to turn it on or off.
+
+## On-screen keyboard
+
+The on-screen keyboard is for handhelds and tablet mode. Open it from the
+main window, the tray menu, or:
+
+```bash
+ghelper --osk
+```
+
+## If a key does nothing
+
+<Aside type="tip">
+Check that the app runs (tray icon). Then check that your user can read
+the input devices. The one command installer adds your user to the `input` group;
+log out and in again after the install. See
+[Common issues](/docs/troubleshooting/common-issues/).
+</Aside>

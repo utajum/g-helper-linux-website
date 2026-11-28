@@ -1,0 +1,74 @@
+---
+title: Battery care
+description: Battery charge limit, battery information, Lenovo conservation and rapid charge, and sleep settings.
+sidebar:
+  order: 7
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import batteryPanelImg from "../../../../assets/ui/battery-panel.png";
+import batteryHealthImg from "../../../../assets/ui/battery-health.png";
+
+The charge limit stops charging at a level you choose. A battery that is
+not kept at 100% all the time lasts longer.
+
+## Set the charge limit
+
+The **Battery Charge Limit** panel at the bottom of the main window has:
+
+<Shot src={batteryPanelImg} alt="The Battery Charge Limit panel" />
+
+- A slider from 40% to 100%
+- **60%**: for a laptop that is plugged in most of the time
+- **80%**: a good balance between battery life and run time
+- **100%**: before a trip, when you need the full run time
+
+On models that accept only 60, 80 and 100, the slider snaps to these
+values.
+
+The kernel battery driver keeps the limit:
+
+```bash
+cat /sys/class/power_supply/BAT*/charge_control_end_threshold
+```
+
+Some firmware resets the limit at a reboot. The app writes your limit
+again at every start, so it stays.
+
+<Aside type="note">
+TLP and power-profiles-daemon can write the same value. If they use a
+different limit, the last writer wins. Use one tool for the limit.
+</Aside>
+
+## Battery information
+
+In **Extra > Power**, click **Details...** next to the battery health. It
+shows the battery health, the design and
+full charge capacity, the charge cycles, the power draw, and the time to
+empty or to full.
+
+<Shot src={batteryHealthImg} alt="Battery details: health, cycle count and status" />
+
+## Lenovo
+
+| Control        | What it does                                                      |
+| -------------- | ----------------------------------------------------------------- |
+| Battery conservation mode | Stops charging at about 60%. On `lenovo-wmi-other` (kernel 7.2+) the cap is 80%. |
+| Rapid charge | Charges faster. The firmware turns off conservation when this is on. |
+| Always-on USB charging | Keeps USB ports powered while the laptop sleeps or is off         |
+
+## Sleep and lid
+
+In **Extra > Power**:
+
+- **Suspend mode**: `s2idle` wakes at once but drains more battery. `deep`
+  is full S3 suspend: slower wake, minimal drain. The setting applies now
+  and at every start.
+- **Clamshell mode**: the laptop does not sleep when you close the lid.
+  Use it with an external monitor.
+- **Stop nvidia-powerd on battery**: saves power on battery. It starts
+  again on AC power.
+- **MCU Power Saving**: the power saving mode of the built-in controller
+  chip. Saves power in sleep. Turn it off if a device does not wake up
+  after sleep.

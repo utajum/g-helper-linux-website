@@ -1,0 +1,75 @@
+---
+import { Zoom } from "starlight-image-zoom/components";
+
+// Renders all G-Helper window screenshots in two columns. Each PNG
+// shows the corresponding window populated with realistic dummy data via
+// the snapshot renderer.
+const Windows: { id: string; alt: string }[] = [
+  { id: "MainWindow",          alt: "G-Helper Main window" },
+  { id: "ExtraWindow-general", alt: "G-Helper Extra window, General tab" },
+  { id: "ExtraWindow-power",   alt: "G-Helper Extra window, Power tab" },
+  { id: "ExtraWindow-gpu",     alt: "G-Helper Extra window, GPU tab" },
+  { id: "FansWindow-cpu",      alt: "G-Helper Fans and Power window" },
+  { id: "MonitorWindow",       alt: "G-Helper Monitor window" },
+  { id: "BatteryInfoWindow",   alt: "G-Helper Battery Info window" },
+  { id: "FnLockWindow",        alt: "G-Helper Function Key Remap window" },
+  { id: "MouseWindow",         alt: "G-Helper mouse window" },
+  { id: "EqWindow",            alt: "G-Helper microphone equalizer window" },
+  { id: "HandheldWindow",      alt: "G-Helper Handheld window" },
+  { id: "ConfirmDialog",       alt: "G-Helper Confirm dialog" },
+];
+---
+
+<div class="snapshot-gallery">
+  {Windows.map((w) => (
+    <figure class="snapshot-figure">
+      <div class="snapshot-frame">
+        <Zoom label={w.alt}>
+          <img
+            src={`/ui-screenshots/${w.id}.png`}
+            alt={w.alt}
+            loading="lazy"
+            class="snapshot-image"
+          />
+        </Zoom>
+      </div>
+      <figcaption>{w.alt.replace(/^G-Helper /, "")}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  /* Two columns, masonry style: the windows have very different heights. */
+  .snapshot-gallery {
+    columns: 2 260px;
+    column-gap: 1.25rem;
+    margin: 1.5rem 0;
+  }
+
+  .snapshot-figure {
+    break-inside: avoid;
+    margin: 0 0 1.25rem;
+    padding: 0;
+  }
+
+  .snapshot-frame {
+    display: block;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #1c1c1c;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .snapshot-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .snapshot-figure figcaption {
+    margin-top: 0.4rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+</style>

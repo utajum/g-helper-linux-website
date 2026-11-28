@@ -1,0 +1,41 @@
+---
+title: ROG Flow
+description: G-Helper Linux on Flow X13, X16 and Z13. XG Mobile dock, Z13 lighting, tablet use and Strix Halo.
+sidebar:
+  order: 3
+---
+
+Flow laptops have the ASUS modes, fan curves, power limits, screen and
+battery controls. Each panel shows only when your model and kernel have
+the feature.
+
+## XG Mobile dock
+
+When an XG Mobile dock is connected:
+
+- The GPU panel shows the **XG Mobile** button. It turns the dock on or
+  off. Close the apps that run on the dock first.
+- **Extra > GPU** has the dock lights and their brightness.
+- **Fans + Power** shows the dock fan curve.
+
+If live switching hangs, the dock panel suggests the kernel parameter
+`pcie_port_pm=off`.
+
+## Z13
+
+- The Z13 has a lid logo light and backlight zones. Their power zones
+  are in **Extra > Lighting**.
+- For tablet use, **Extra > Devices** turns the touchpad and the
+  touchscreen on or off. The tray menu opens the on-screen keyboard.
+
+## Strix Halo (GZ302)
+
+The GZ302 has no dGPU, so the GPU panel does not show. The AMD SMU limits
+and the Curve Optimizer support Strix Halo. See
+[Power limits](/docs/features/power-limits/) and
+[Undervolting](/docs/features/amd-undervolting/).
+
+## See also
+
+- [GPU mode switching](/docs/features/gpu-modes/)
+- [Kernel feature matrix](/docs/devices/kernel-matrix/)

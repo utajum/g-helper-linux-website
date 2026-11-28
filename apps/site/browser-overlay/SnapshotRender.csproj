@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>ghelper</AssemblyName>
+    <RootNamespace>GHelper.Linux</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0436;CS8618;CS8625;CS8600;CS8602;CS8604;NU1903;NETSDK1206;CA1416;IL2104</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Headless" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <PackageReference Include="Avalonia.X11" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Skia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.HarfBuzz" Version="12.2.0" />
+    <PackageReference Include="HidSharpCore" Version="1.3.0" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" Version="2.2.0" />
+    <PackageReference Include="Svg.Controls.Skia.Avalonia" Version="12.0.0.17" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../src/**/*.cs" Exclude="../src/bin/**;../src/obj/**" />
+    <Compile Include="*.cs" />
+    <AvaloniaXaml Include="../src/**/*.axaml" Exclude="../src/bin/**;../src/obj/**">
+      <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </AvaloniaXaml>
+    <AvaloniaResource Include="../src/UI/Assets/**">
+      <Link>UI\Assets\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </AvaloniaResource>
+    <AvaloniaResource Include="../src/UI/Styles/**">
+      <Link>UI\Styles\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </AvaloniaResource>
+  </ItemGroup>
+
+  <UsingTask TaskName="GenerateIconSets" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <IconsDir ParameterType="System.String" Required="true" />
+      <OutputPath ParameterType="System.String" Required="true" />
+      <RootNamespace ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Text" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var slugs = Directory.EnumerateDirectories(IconsDir).Select(Path.GetFileName).OrderBy(s => s, StringComparer.Ordinal).ToList();
+        var sb = new StringBuilder();
+        sb.AppendLine("#nullable enable");
+        sb.AppendLine($"namespace {RootNamespace}.UI.Controls;");
+        sb.AppendLine("internal static class IconSetsGenerated { internal static readonly string[] Slugs = new[] {");
+        foreach (var s in slugs) sb.AppendLine($"\"{s}\",");
+        sb.AppendLine("}; }");
+        Directory.CreateDirectory(Path.GetDirectoryName(OutputPath));
+        File.WriteAllText(OutputPath, sb.ToString());
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="GenerateIconSetsTarget" BeforeTargets="CoreCompile">
+    <GenerateIconSets IconsDir="$(MSBuildProjectDirectory)/../src/UI/Assets/Icons" OutputPath="$(IntermediateOutputPath)IconSetsGenerated.g.cs" RootNamespace="$(RootNamespace)" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)IconSetsGenerated.g.cs" />
+    </ItemGroup>
+  </Target>
+
+</Project>

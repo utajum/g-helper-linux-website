@@ -1,0 +1,115 @@
+---
+title: Performance modes
+description: How Silent, Balanced and Turbo work. Thermal policy, platform profile, CPU energy preference, and your fans and power limits on top.
+sidebar:
+  order: 1
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import modePanelImg from "../../../../assets/ui/mode-panel.png";
+import appProfilesImg from "../../../../assets/ui/app-profiles.png";
+import powerManagementImg from "../../../../assets/ui/power-management.png";
+import { Kbd } from "starlight-kbd/components";
+
+Silent, Balanced and Turbo are the main controls of G-Helper Linux. Each
+mode is a firmware profile, plus your own fan curves and power limits for
+that mode.
+
+<Shot src={modePanelImg} alt="The Mode panel with Silent, Balanced, Turbo and Fans + Power" />
+
+## What a mode switch does
+
+When you click a mode, G-Helper Linux does these steps:
+
+1. Sets the ASUS thermal policy (`throttle_thermal_policy`)
+2. Writes the kernel platform profile to
+   `/sys/firmware/acpi/platform_profile`
+3. Sets the CPU energy preference (EPP) for the mode, if you chose one
+4. Writes your fan curves, if **Auto-apply** is on for this mode
+5. Writes your CPU and GPU power limits, if auto-apply is on for them
+6. Writes your undervolt and the CPU boost setting for the mode
+7. Runs your mode command, if you set one
+
+The firmware changes the fans and power limits to its own preset for the
+mode. Your saved values then go on top.
+
+| Mode     | Default platform profile |
+| -------- | ------------------------ |
+| Silent   | `low-power`              |
+| Balanced | `balanced`               |
+| Turbo    | `performance`            |
+
+Some laptops name their profiles in a different way, for example `quiet`.
+G-Helper Linux reads `/sys/firmware/acpi/platform_profile_choices` and
+maps the names.
+
+## Settings per mode
+
+**Extra > Power** has a platform profile and an energy preference for
+each mode:
+
+<Shot src={powerManagementImg} alt="Extra > Power > Power Management, with the platform profile and EPP for each mode" />
+
+- **Platform profile**: the kernel profile that the mode writes.
+- **CPU energy preference**: `power` saves battery, `performance` favors
+  speed. Applied to all CPU cores when the mode starts.
+
+**Fans + Power** keeps these settings for each mode:
+
+- Fan curves (CPU, GPU, mid fan, XG Mobile)
+- CPU power limits, CPU boost and the undervolt
+- GPU power, clocks and temperature target
+- A mode command (Advanced tab)
+
+The **Mode** list at the top of Fans + Power picks the mode to edit. It
+also switches the laptop to that mode.
+
+## Mode command
+
+**Fans + Power > Advanced** has a shell command for each mode. It runs
+with `/bin/sh -c` after every switch to that mode, by hand or automatic.
+Use it for example to start a script or change a setting that G-Helper
+Linux does not have.
+
+The same tab has the **reapply timer**. It writes the CPU and GPU power
+limits again every N seconds, for laptops whose BIOS resets them. `0`
+turns it off.
+
+## App profiles
+
+**Extra > Power > App profiles** switches the mode while a program runs.
+
+<Shot src={appProfilesImg} alt="Extra > Power > App profiles" />
+
+- Pick **Any game** (Steam, Heroic, Lutris), one Steam or non-Steam game,
+  a running program, or a program file from disk.
+- Choose a mode for it. When the program closes, the app goes back to
+  your mode for the current power source.
+- A rule for one game wins over **Any game**.
+- If you pick a mode by hand, it stays until the program closes.
+
+## Switch with a key
+
+By default <Kbd linux="Fn+F5" /> (or M4) cycles Silent, Balanced and Turbo. You can
+change the action in **Extra > Input**. See
+[Special keys](/docs/features/special-keys/).
+
+<Aside type="note">
+Fast key presses are combined over 300 ms. This keeps fast Fn+F5 presses
+from overloading the firmware.
+</Aside>
+
+## Lenovo
+
+On Lenovo IdeaPad, Legion and LOQ laptops, the modes use the kernel
+platform profile of the `ideapad-laptop` and `lenovo-wmi` drivers. <Kbd linux="Fn+Q" />
+changes the mode, and the app follows it. **Extra > Power** can make
+Turbo use the firmware **Extreme** mode. See
+[Lenovo](/docs/devices/lenovo/).
+
+## See also
+
+- [Fan curves](/docs/features/fan-curves/)
+- [Power limits](/docs/features/power-limits/)
+- [Special keys](/docs/features/special-keys/)

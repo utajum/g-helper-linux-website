@@ -1,7 +1,7 @@
 [build]
-  command = "npm run build"
-  publish = "dist"
+  base = "."
+  command = "pnpm install --frozen-lockfile=false && pnpm build"
+  publish = "apps/site/dist"
 
 [build.environment]
   NODE_VERSION = "24"
-

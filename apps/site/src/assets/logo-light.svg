@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" width="280" height="56">
+  <defs>
+    <linearGradient id="ghLogoBlueLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a4d85" />
+      <stop offset="100%" stop-color="#2a6cb8" />
+    </linearGradient>
+  </defs>
+  <text x="0" y="38" font-family="JetBrains Mono, Fira Code, Cascadia Code, monospace" font-size="28" font-weight="800" fill="url(#ghLogoBlueLight)" letter-spacing="0.02em">
+    G-Helper
+  </text>
+  <text x="138" y="38" font-family="JetBrains Mono, Fira Code, Cascadia Code, monospace" font-size="20" font-weight="500" fill="#2a6cb8" opacity="0.7" letter-spacing="0.06em">
+    /linux
+  </text>
+</svg>

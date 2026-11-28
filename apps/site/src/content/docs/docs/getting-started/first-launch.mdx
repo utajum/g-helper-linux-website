@@ -1,0 +1,147 @@
+---
+title: First launch
+description: What happens the first time you open G-Helper Linux. The startup prompts, the main window, the tray, and where settings live.
+sidebar:
+  order: 2
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import mainWindowImg from "../../../../assets/ui/main-window.png";
+import extraWindowImg from "../../../../assets/ui/extra-window.png";
+import { Kbd } from "starlight-kbd/components";
+
+## Start the app
+
+Open **G-Helper** from your application menu, or run it from a terminal:
+
+```bash
+ghelper            # after the one command install
+./ghelper          # the downloaded binary, from its folder
+```
+
+The application menu entry appears after the app installs its system
+files at the first start.
+
+If the app already runs, a second start shows the running window.
+
+At start, G-Helper Linux reads the laptop model from DMI, finds the
+vendor (ASUS, Lenovo or other), and probes the kernel interfaces it can
+use. A panel shows only when your hardware has the feature. The app does
+not show buttons that would do nothing.
+
+## Startup prompts
+
+You can see up to three prompts at the first start:
+
+- **System files need attention**: shown when the udev rules, the sudo
+  rule, the helpers or the GPU boot service are missing or old. Click
+  **Install / Update** to install or repair them. This asks for your
+  password once. No separate install step is needed.
+- **Update available**: shown when a newer release exists. Click
+  **Update Now** to download and install it. You can also see what is new.
+- **Add to Steam**: shown on handhelds and SteamOS. It adds G-Helper
+  Linux to your Steam library, so you can start it from game mode.
+
+You can turn off the first two prompts in **Extra > General**. The same
+actions stay in the **Updates** window.
+
+## The main window
+
+The panels stack from top to bottom. Each panel shows only when your
+laptop supports it:
+
+<Shot src={mainWindowImg} alt="The G-Helper Linux main window" />
+
+1. **Mode**: Silent, Balanced, Turbo, and **Fans + Power**. The header
+   shows CPU temperature and fan speed.
+2. **GPU Mode**: Eco and Standard. With the eBPF backend, also
+   Optimized when you turn it on. With the ASUS firmware backend on a MUX
+   laptop, also Ultimate. The XG Mobile button shows when a dock is
+   connected.
+3. **Laptop Screen**: Auto, 60 Hz, the maximum rate, and MiniLED.
+4. **Handheld**: controller mode, stick lights, handheld settings and the
+   on-screen keyboard (ROG Ally).
+5. **Laptop Keyboard**: backlight, FN-Lock, lighting effect, speed, two
+   colors, and **Extra**.
+6. **Microphone**: the virtual microphone switch, and a button that opens
+   the effect chain.
+7. **AniMe Matrix**: the lid display mode, brightness and picture
+   settings (models with AniMe Matrix).
+8. **Battery Charge Limit**: a slider and 60%, 80% and 100% buttons.
+9. **Peripherals**: one button per connected mouse or keyboard, and the
+   Logitech receivers.
+
+The footer has **Run on Startup**, the battery charge, the model and
+kernel details, the version, **Support**, **Updates** and **Quit**.
+
+<Aside type="tip">
+Turn on **Extra > General > Show help on hover**. Then every control
+shows a short explanation when you hold the mouse over it, in all 38
+languages.
+</Aside>
+
+## The Extra window
+
+Click **Extra** in the Laptop Keyboard panel to open all other settings.
+They are in seven tabs: General, Power, GPU, Display, Lighting, Input and
+Devices.
+
+<Shot src={extraWindowImg} alt="The Extra window with the search box, the seven tabs and the General tab" max={420} />
+
+Type in **Search settings** to find a setting in all tabs. The results
+show the tab name above each group. The search also finds words in the
+text under a setting. Press <Kbd linux="Ctrl+F" /> to go to the search box, and <Kbd linux="Esc" />
+to clear it. Click a tab to leave the search.
+
+## Check that it works
+
+### Performance mode
+
+Click **Silent**, then **Turbo**. You should hear the fans change within
+a few seconds. You can read the active kernel profile:
+
+```bash
+cat /sys/firmware/acpi/platform_profile
+```
+
+### Battery limit
+
+Click **80%**. Read the value back:
+
+```bash
+cat /sys/class/power_supply/BAT*/charge_control_end_threshold
+```
+
+It should print `80`. If not, see
+[Common issues](/docs/troubleshooting/common-issues/).
+
+## The tray icon
+
+G-Helper Linux puts an icon in the system tray. A left click shows or
+hides the main window. Closing the main window hides it; the app keeps
+running in the tray.
+
+The right click menu has:
+
+- Silent, Balanced and Turbo
+- The GPU modes that the selected backend supports, and the dGPU state
+- Settings (opens the main window)
+- Black and white icon, FN-Lock and the on-screen keyboard
+- Quit
+
+You can add tray icons for the CPU temperature, the GPU temperature and
+the dGPU state in **Extra > General**.
+
+## Where settings live
+
+```
+~/.config/ghelper/config.json
+```
+
+See [Config file](/docs/reference/config/) for the keys.
+
+## Next step
+
+Run through the [Quick start](/docs/getting-started/quick-start/) to set
+good defaults for noise, battery and the dGPU.

@@ -1,0 +1,176 @@
+---
+/**
+ * Renders the UI element manifest for a given window, grouped by panel.
+ *
+ * Usage:
+ *   <UiElementTable windowId="MainWindow" />
+ *
+ * The data comes from src/data/ui-elements.json which is regenerated
+ * before every build by scripts/extract-ui.ts. If you do not see the
+ * latest controls, run `pnpm extract-ui` again.
+ */
+import manifest from "../data/ui-elements.json";
+
+type ControlKind =
+  | "Button"
+  | "ToggleButton"
+  | "CheckBox"
+  | "RadioButton"
+  | "Slider"
+  | "ComboBox"
+  | "NumericUpDown"
+  | "TextBox"
+  | "ToggleSwitch";
+
+interface UiElement {
+  controlType: ControlKind;
+  name: string;
+  label: string | null;
+  tooltip: string | null;
+  clickHandler: string | null;
+  valueChangedHandler: string | null;
+  checkedHandler: string | null;
+  textChangedHandler: string | null;
+  selectionChangedHandler: string | null;
+  panel: string | null;
+  cls: string | null;
+  file: string;
+  line: number;
+}
+
+interface Panel {
+  name: string;
+  elements: UiElement[];
+}
+
+interface WindowManifest {
+  id: string;
+  title: string;
+  source: string;
+  lineCount: number;
+  elements: UiElement[];
+  panels: Panel[];
+}
+
+const { windowId } = Astro.props as { windowId: string };
+
+const win = (manifest.windows as WindowManifest[]).find((w) => w.id === windowId);
+
+if (!win) {
+  throw new Error(
+    `UiElementTable: no window with id "${windowId}" in manifest. ` +
+      `Available: ${(manifest.windows as WindowManifest[]).map((w) => w.id).join(", ")}.`
+  );
+}
+
+function describe(el: UiElement): string {
+  switch (el.controlType) {
+    case "Button":
+      return el.label ? `Click to ${el.label.toLowerCase()}.` : "Click action.";
+    case "CheckBox":
+      return el.label
+        ? `Toggle: ${el.label}.`
+        : "Toggle on or off.";
+    case "Slider":
+      return el.label ? `Slider for ${el.label}.` : "Drag to adjust value.";
+    case "ComboBox":
+      return el.label
+        ? `Dropdown: pick a ${el.label.toLowerCase()} option.`
+        : "Dropdown selector.";
+    case "NumericUpDown":
+      return el.label
+        ? `Number input for ${el.label}.`
+        : "Number entry, increment with arrows.";
+    case "TextBox":
+      return el.label ? `Text input: ${el.label}.` : "Free text entry.";
+    case "ToggleSwitch":
+      return el.label ? `Switch: ${el.label}.` : "On / off switch.";
+    default:
+      return el.label ?? el.name;
+  }
+}
+---
+
+<div class="ui-element-block">
+  <p class="ui-source-note">
+    Source: <code>{win.source}</code> ({win.lineCount} lines, {win.elements.length} interactive controls).
+    Auto extracted on every build, never out of date with the live UI.
+  </p>
+
+  {win.panels.map((panel) => (
+    <section class="ui-panel">
+      <h3 class="ui-panel-title">{panel.name}</h3>
+      <table class="ui-element-table">
+        <thead>
+          <tr>
+            <th class="ui-th-type">Type</th>
+            <th class="ui-th-label">Label</th>
+            <th class="ui-th-name">Internal name</th>
+            <th class="ui-th-desc">What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          {panel.elements.map((el) => (
+            <tr>
+              <td><span class="ui-type">{el.controlType}</span></td>
+              <td>{el.label ?? <span class="ui-no-label">(no visible label)</span>}</td>
+              <td><span class="ui-name">{el.name}</span></td>
+              <td>{describe(el)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+</div>
+
+<style>
+  .ui-element-block {
+    margin: 1.5em 0;
+  }
+
+  .ui-source-note {
+    font-size: 0.85em;
+    color: var(--sl-color-gray-3);
+    margin-bottom: 1.5em;
+    font-style: italic;
+  }
+
+  .ui-panel {
+    margin: 1.5em 0;
+  }
+
+  .ui-panel-title {
+    margin: 0.8em 0 0.4em;
+    font-family:
+      "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-size: 1.05em;
+    color: var(--sl-color-text-accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .ui-element-table {
+    width: 100%;
+    font-size: 0.9em;
+  }
+
+  .ui-th-type {
+    width: 12%;
+  }
+  .ui-th-label {
+    width: 22%;
+  }
+  .ui-th-name {
+    width: 26%;
+  }
+  .ui-th-desc {
+    width: 40%;
+  }
+
+  .ui-no-label {
+    color: var(--sl-color-gray-3);
+    font-style: italic;
+    font-size: 0.9em;
+  }
+</style>

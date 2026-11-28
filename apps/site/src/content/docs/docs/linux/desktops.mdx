@@ -1,0 +1,147 @@
+---
+title: Desktop environments
+description: G-Helper Linux on KDE Plasma, GNOME, COSMIC, Hyprland, Sway and other desktops, on X11 or Wayland. What works on each desktop and what you need.
+sidebar:
+  order: 2
+---
+
+G-Helper Linux runs on X11 and on Wayland, on any desktop. Most features
+talk to the kernel and the firmware, not to the desktop. They work the
+same everywhere:
+
+- performance modes, fan curves and power limits
+- GPU modes
+- battery charge limit
+- keyboard lighting
+- special keys, FN-Lock remap and NumberPad
+- the virtual microphone (PipeWire)
+
+A few features use the desktop: the tray icon, the refresh rate, the
+touchpad and touchscreen switches, the window position and the
+on-screen keyboard. This page shows what changes on each desktop.
+
+## At a glance
+
+| Desktop                                 | Session                 | Refresh rate          | Touchpad switch | Tray icon                  |
+| --------------------------------------- | ----------------------- | --------------------- | --------------- | -------------------------- |
+| KDE Plasma 5 and 6                      | X11, Wayland            | Yes                   | Yes             | Yes, temperatures on hover |
+| GNOME                                   | X11, Wayland            | Yes, Wayland needs 48+ | Yes            | With an extension          |
+| COSMIC                                  | Wayland                 | Yes                   | Yes             | Yes                        |
+| Hyprland, Sway, niri, river, Labwc, Wayfire | Wayland             | Yes                   | No              | With a tray in your panel  |
+| Xfce, Cinnamon, MATE, LXQt, i3          | X11                     | Yes, and gamma        | Yes             | With a tray in your panel  |
+
+## X11 or Wayland
+
+Both work. These are the differences:
+
+| Feature                       | X11                              | Wayland                                       |
+| ----------------------------- | -------------------------------- | --------------------------------------------- |
+| App window                    | X11                              | Through XWayland                              |
+| Rendering backend (Auto)      | GLX                              | EGL                                           |
+| Refresh rate                  | `xrandr`                         | Bundled `wlr-randr`, `gdctl` or `kscreen-doctor` |
+| Gamma                         | Yes                              | No, the controls are hidden                   |
+| Ambient lighting              | Yes                              | Through the screen sharing portal and PipeWire |
+| Touchpad switch               | `xinput`                         | KDE, GNOME and COSMIC                         |
+| Touchscreen switch            | `xinput`                         | KDE                                           |
+| GPU **Switch Now** (ASUS firmware and PCI backends) | No, Xorg holds the NVIDIA driver | Yes                    |
+
+On Wayland, the app window runs through XWayland, so your desktop needs
+XWayland. With the eBPF backend, **Switch Now** works on X11 too.
+
+On Wayland, the app tries the bundled `wlr-randr` first. If your
+compositor does not support it, the app uses the tool of your desktop.
+See [Screen](/docs/features/screen/).
+
+If windows freeze or look wrong, change **Extra > General > Rendering
+backend**.
+
+## KDE Plasma
+
+- **Refresh rate**: `kscreen-doctor` on Wayland, on Plasma 5 and 6.
+  `xrandr` on X11.
+- **Tray**: the icons stay together in a fixed order. Hover the icon to
+  see the CPU and GPU temperatures.
+- **Touchpad and touchscreen switch**: through KWin on Wayland.
+- **On-screen keyboard**: a KWin window rule stops the keyboard from
+  taking the focus. Other windows move up, above the keyboard. This works
+  on X11 and on Wayland.
+- **Window position**: the main window opens at the bottom right.
+- **Plasma 6.8**: KWin keeps every GPU open. With the eBPF backend, KWin
+  lets go of the dGPU in Eco, and Standard gives it back.
+
+## GNOME
+
+- **Tray**: GNOME has no tray by default. Install the AppIndicator and
+  KStatusNotifierItem extension to see the icon. Hover the icon to see
+  the temperatures.
+- **Refresh rate**: on Wayland, the app uses `gdctl`, which comes with
+  GNOME 48 and newer. On Debian and Ubuntu, it is in the
+  `mutter-common-bin` package. `xrandr` on X11.
+- **Touchpad switch**: through GNOME settings (`gsettings`) on Wayland.
+- **Touchscreen switch**: X11 only.
+- **Window position**: GNOME on Wayland can ignore the position. Then
+  the window opens in the center of the screen.
+- **On-screen keyboard**: on Wayland, the keyboard window can take the
+  focus when you tap a key.
+- **Password prompt**: GNOME Shell has a polkit agent built in.
+
+## COSMIC
+
+- **Refresh rate**: the bundled `wlr-randr`.
+- **Touchpad switch**: the app changes the COSMIC touchpad setting.
+- **Autostart**: works when COSMIC starts the app before the session is
+  ready. The app reads the session values from systemd.
+- **Password prompt**: COSMIC has a polkit agent built in.
+
+## Hyprland, Sway, niri and other compositors
+
+This covers Hyprland, Sway, niri, river, Labwc and Wayfire.
+
+- **Refresh rate**: the bundled `wlr-randr`, through the wlroots output
+  management protocol.
+- **Password prompt**: you need a running polkit agent, for example
+  `hyprpolkitagent` on Hyprland or `polkit-gnome` on Sway. Without one,
+  the first start setup cannot ask for your password. The app then shows
+  a `sudo` command that you can run in a terminal instead.
+- **Tray**: your panel needs a tray for StatusNotifierItem icons, for
+  example the Waybar `tray` module.
+- **Touchpad and touchscreen switch**: not available. Use the input
+  settings of your compositor.
+- **Window position**: Sway can ignore it. Then the window opens in the
+  center of the screen. The window class is `ghelper`, for your window
+  rules.
+- **Autostart**: Hyprland and Sway read `~/.config/autostart` only with
+  a helper, for example `uwsm` or `dex`. Or start `ghelper` from your
+  compositor config.
+
+## Xfce, Cinnamon, MATE, LXQt and other X11 desktops
+
+- **Refresh rate and gamma**: `xrandr`.
+- **Touchpad and touchscreen switch**: the `xinput` tool. Install it if
+  your distro does not have it.
+- **Tray**: your panel needs a tray for StatusNotifierItem
+  (AppIndicator) icons.
+- **Password prompt**: the first start needs a running polkit agent.
+  Full desktops start one. A window manager like i3 needs an agent that
+  you start yourself.
+
+## SteamOS
+
+- **Game mode**: the app runs full screen in gamescope. Gamepad
+  navigation is on by default, and Back closes the window on top. Add
+  the app to Steam on the first start, or later in **Updates**.
+- **Desktop mode**: this is KDE Plasma. Everything in
+  [KDE Plasma](#kde-plasma) applies.
+
+See [ROG Ally](/docs/devices/ally/) for the handheld features.
+
+## All desktops
+
+- **Special keys** are read from the kernel input devices, so they work
+  on every desktop.
+- **The on-screen keyboard** types through `/dev/uinput`, on X11 and on
+  every Wayland compositor.
+- **Autostart** uses `~/.config/autostart/ghelper.desktop`, the XDG
+  autostart folder.
+- **Logout and reboot**: the app quits cleanly, so logout and reboot do
+  not hang.

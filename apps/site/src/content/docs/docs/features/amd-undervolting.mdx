@@ -1,0 +1,96 @@
+---
+title: Undervolting
+description: AMD Curve Optimizer through ryzen_smu, and experimental Intel MSR undervolting. Requirements, limits and safety.
+sidebar:
+  order: 10
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+An undervolt lowers the CPU voltage at each clock speed. The CPU then
+runs cooler and quieter at the same speed. Too much undervolt can crash
+or freeze the system, so start small.
+
+The undervolt controls are in **Fans + Power > CPU**. They show only when
+your CPU and kernel support them.
+
+## AMD Curve Optimizer :badge[AMD]
+
+### Requirements
+
+- An AMD Ryzen CPU from the list below
+- The [ryzen_smu](https://github.com/amkillam/ryzen_smu) kernel module,
+  installed and loaded
+- The G-Helper Linux udev rules, for write access to
+  `/sys/kernel/ryzen_smu_drv/`
+
+| Codename      | Generation                                 |
+| ------------- | ------------------------------------------ |
+| Vermeer       | Zen 3, Ryzen 5000 desktop                  |
+| Cezanne       | Zen 3 APU, Ryzen 5000G                     |
+| Rembrandt     | Zen 3+ APU, Ryzen 6000 mobile              |
+| Raphael / Dragon Range | Zen 4, Ryzen 7000 desktop, 7045HX mobile |
+| Phoenix       | Zen 4 APU, Ryzen 7040                      |
+| Hawk Point    | Zen 4 refresh, Ryzen 8000 mobile           |
+| Granite Ridge | Zen 5, Ryzen 9000 desktop                  |
+| Strix Point   | Zen 5 mobile, Ryzen AI 300                 |
+| Strix Halo    | Zen 5, Ryzen AI 300 HX                     |
+
+Check that the module is loaded:
+
+```bash
+lsmod | grep ryzen_smu
+ls /sys/kernel/ryzen_smu_drv/
+```
+
+### Set an undervolt
+
+<Steps>
+
+1. Open **Fans + Power > CPU**
+
+2. Move **CPU undervolt** to a small negative value, for example -10
+
+3. Click **Apply**
+
+4. Run a stress test or a long game. If the system is stable, go lower
+   in small steps.
+
+5. Turn on **Auto-apply** to write the value at each mode switch
+
+</Steps>
+
+**Reset** sets the undervolt back to 0. The iGPU undervolt and the CPU
+temperature target work the same way.
+
+### Safety
+
+- The range is -40 to 0. To change it, set
+  `min_uv` and `max_uv` in the [config file](/docs/reference/config/).
+- Values reset at every reboot. After a crash, a reboot gives stock
+  settings again.
+- On Vermeer, Raphael and Granite Ridge, a read-only test runs at start.
+  If the CPU rejects it, the feature turns off before any write. Each
+  write is read back.
+- APUs use the MP1 mailbox, like `ryzenadj`. It has no read command, so
+  there is no test and no read back.
+
+## Intel undervolt :badge[Experimental]{variant=caution}
+
+On Intel CPUs, the slider is in millivolts. G-Helper Linux writes the
+offset to the core and cache voltage planes (MSR `0x150`) through the
+root helper, which loads the `msr` module when needed. The value resets
+at reboot.
+
+Some BIOS versions lock this setting. The app reads the value back after
+each write, so it shows when the write had no effect.
+
+<Aside type="caution">
+Undervolting is at your own risk. Test each step for stability before
+you go lower.
+</Aside>
+
+## See also
+
+- [Power limits](/docs/features/power-limits/)
+- [Kernel modules](/docs/troubleshooting/kernel-modules/)

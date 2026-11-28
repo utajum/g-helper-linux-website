@@ -1,0 +1,53 @@
+---
+title: Kernel feature matrix
+description: The minimum kernel version for each G-Helper Linux feature, and how to check what your kernel exposes.
+sidebar:
+  order: 10
+---
+
+G-Helper Linux uses the interfaces of your kernel. A newer kernel gives
+more features. Check your version with `uname -r`.
+
+## Minimum kernel per feature
+
+| Feature                                       | Min kernel |
+| --------------------------------------------- | ---------- |
+| Performance modes, fan speed, battery limit   | 5.17       |
+| Custom fan curves (8 point)                   | 5.17       |
+| GPU MUX switch                                | 6.1        |
+| PPT power limits (PL1, PL2, fPPT)             | 6.2        |
+| NVIDIA Dynamic Boost and temperature target   | 6.2        |
+| MiniLED mode                                  | 6.9        |
+| Lenovo power limits (`lenovo-wmi-other`)      | 6.17       |
+| Lenovo CPU temperature and 80% conservation cap | 7.2      |
+| Lenovo keyboard Auto light level              | 7.5        |
+
+The eBPF dGPU block needs a kernel built with `CONFIG_BPF_LSM=y` and
+booted with `bpf` in its LSM list. See
+[GPU mode switching](/docs/features/gpu-modes/#requirements).
+
+## Check what your kernel exposes
+
+```bash
+# performance modes
+cat /sys/firmware/acpi/platform_profile_choices
+
+# GPU MUX and dGPU disable (legacy path)
+ls /sys/devices/platform/asus-nb-wmi/ | grep -E 'gpu_mux_mode|dgpu_disable'
+
+# firmware attributes (asus-armoury)
+ls /sys/class/firmware-attributes/asus-armoury/attributes/ 2>/dev/null
+
+# fan curve hwmon
+grep -l asus_custom_fan_curve /sys/class/hwmon/hwmon*/name
+
+# battery limit
+ls /sys/class/power_supply/BAT*/charge_control_end_threshold
+```
+
+**Extra > General > More...** (System Info) shows the same in the app.
+
+## See also
+
+- [Kernel modules](/docs/troubleshooting/kernel-modules/)
+- [Compatibility overview](/docs/devices/overview/)

@@ -1,0 +1,71 @@
+---
+title: Screen and MiniLED
+description: Refresh rate switching, auto rate on battery, panel overdrive, MiniLED, brightness, optimal brightness and gamma.
+sidebar:
+  order: 6
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import screenPanelImg from "../../../../assets/ui/screen-panel.png";
+import displayExtraImg from "../../../../assets/ui/display-extra.png";
+
+## Refresh rate
+
+<Shot src={screenPanelImg} alt="The Laptop Screen panel" />
+
+The **Laptop Screen** panel has three buttons:
+
+| Button  | What it does                                                        |
+| ------- | ------------------------------------------------------------------- |
+| Auto    | The maximum rate on AC power, 60 Hz on battery                      |
+| 60 Hz   | Sets 60 Hz. Turns off Auto.                                         |
+| Maximum | Sets the highest rate of the panel. Turns off Auto.                 |
+
+If the panel has no 60 Hz mode, Auto uses the lowest rate on battery.
+The app sets the saved rate at startup, and skips the switch when the
+panel already runs at the target rate.
+
+G-Helper Linux finds the display tool for your session:
+
+- **X11**: `xrandr`
+- **Wayland**: it tries `wlr-randr` (bundled) first, then `gdctl`
+  (GNOME 48+), then `kscreen-doctor` (KDE), then `xrandr`
+
+On X11 with an NVIDIA dGPU, the refresh rate and gamma go to the built-in
+panel, not to an external monitor.
+
+## MiniLED :badge[Kernel 6.9+]{variant=tip}
+
+On laptops with a MiniLED panel, the **MiniLED** button cycles the
+backlight dimming mode. Multi-zone dimming gives deeper blacks and more
+HDR contrast. The number of modes comes from the firmware. The mode is
+set again after a cold boot and after resume.
+
+## Extra > Display
+
+| Control            | What it does                                                    |
+| ------------------ | --------------------------------------------------------------- |
+| Backlight device   | Which device controls the brightness. Change it if the slider does not change the screen. |
+| Brightness         | Screen brightness through the selected device                   |
+| Enable display backlight | Loads the kernel module that creates the backlight device for your GPU |
+| Panel Overdrive    | Faster pixel response, less motion blur. Can show light ghosting. |
+| Auto-switch refresh rate | The same as the Auto button                               |
+| Optimal brightness | Firmware dimming on dark content: off, always on, or on battery only |
+| Gamma              | Software gamma. Higher makes dark areas brighter. 1.00 is normal. |
+
+<Shot src={displayExtraImg} alt="Extra > Display" />
+
+Each control shows only when your laptop and kernel have the feature.
+The overdrive setting is saved and set again after resume.
+
+## Keys
+
+You can bind **Cycle Screen Refresh Rate**, **Toggle Panel Overdrive** and
+**Toggle MiniLED** to the ROG, Fn+F4 or Fn+F5 keys. See
+[Special keys](/docs/features/special-keys/).
+
+<Aside type="tip">
+If the refresh rate does not change, see
+[Common issues](/docs/troubleshooting/common-issues/).
+</Aside>

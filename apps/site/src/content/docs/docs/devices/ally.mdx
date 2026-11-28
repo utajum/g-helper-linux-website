@@ -1,0 +1,62 @@
+---
+title: ROG Ally
+description: G-Helper Linux on the ROG Ally and Ally X. Controller modes, button bindings, deadzones, stick calibration, TDP, Steam and gamepad navigation.
+sidebar:
+  order: 5
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import handheldBindingsImg from "../../../../assets/ui/handheld-bindings.png";
+
+G-Helper Linux supports the ROG Ally family (RC71, RC72, RC73, RC74). The
+main window shows a **Handheld** panel with the controller mode, the
+stick lights, the handheld settings and the on-screen keyboard.
+
+## Controller mode
+
+The controller mode button switches between modes, for example gamepad
+or mouse and keyboard. The mode is written to the controller firmware.
+The tray menu has the same toggle. By default the Command Center button
+cycles the mode.
+
+## Handheld settings
+
+| Section       | What it sets                                                         |
+| ------------- | -------------------------------------------------------------------- |
+| Bindings      | Main and second action for each button, plus turbo repeat. Written to the controller firmware. |
+| Deadzones     | Inner and outer deadzones for each stick, start and end for each trigger |
+| Vibration     | Vibration strength                                                   |
+| Calibration   | Stick and trigger values. **Capture** reads them for 3 seconds.      |
+| Controller    | Turns off the built-in gamepad, for example for an external controller |
+
+<Shot src={handheldBindingsImg} alt="Handheld settings: button bindings" />
+
+**Reset** sets all bindings, deadzones and vibration back to the
+defaults.
+
+## Power
+
+**Fans + Power** has TDP presets of 10, 15, 25 and 30 W, next to the
+normal power limits. See [Power limits](/docs/features/power-limits/).
+
+## Steam and game mode
+
+- On the first start, the app offers to add itself to your Steam library
+  as a non-Steam app, with its icon and artwork. You can also do this
+  later in **Updates**.
+- In gamescope, the app runs full screen.
+- Gamepad navigation: the D-pad moves the focus, A confirms, B goes back,
+  X and Y open the on-screen keyboard, and the right stick scrolls. It is
+  on by default on handhelds. On a desktop, set `"gamepad_nav": 1` in the
+  config to turn it on.
+
+## On SteamOS and Bazzite
+
+On immutable systems the app installs its desktop entry and icon in your
+user folders. On sealed SteamOS, the root helper goes to `/etc/ghelper`.
+
+<Aside type="note">
+The Lenovo Legion Go family also gets the handheld features that apply
+to it, for example TDP presets of 8, 15, 22 and 30 W.
+</Aside>

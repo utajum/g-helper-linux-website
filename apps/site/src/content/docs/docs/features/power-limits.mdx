@@ -1,0 +1,117 @@
+---
+title: Power limits (PPT)
+description: CPU power limits, AMD SMU limits, NVIDIA GPU power, clocks and temperature target, per performance mode.
+sidebar:
+  order: 4
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import powerLimitsImg from "../../../../assets/ui/power-limits.png";
+import fansAdvancedImg from "../../../../assets/ui/fans-advanced.png";
+
+Power limits set how much power the CPU and GPU can use. G-Helper Linux
+saves them for each performance mode and writes them to the firmware.
+Open **Fans + Power**. The **CPU** and **GPU** tabs hold the sliders.
+
+## CPU tab
+
+| Control  | What it limits                                                   |
+| -------- | ---------------------------------------------------------------- |
+| PL1 / SPL | Sustained CPU power. The CPU can use this much for a long time. |
+| PL2 / SPPT | Short boost power, for a few seconds to minutes. Never lower than PL1. |
+| fPPT     | Fast power for very short bursts. Never lower than PL2.          |
+| CPU Boost | Off keeps the CPU at its base clock: cooler and quieter, but slower. |
+
+<Shot src={powerLimitsImg} alt="Fans + Power > CPU > Power Limits" />
+
+The slider ranges come from the firmware (`min_value` and `max_value`),
+so you cannot pick a value that the kernel rejects. Values are written a
+moment after you stop moving a slider.
+
+- **Auto-apply**: writes these limits each time you switch to this mode,
+  and at startup.
+- **Reset**: removes your limits for this mode. The firmware defaults
+  apply again.
+
+### AMD SMU limits :badge[AMD]
+
+On AMD CPUs, an extra panel sets limits through the bundled `ryzenadj`:
+STAPM, fast and slow limits, APU slow limit, STAPM and slow time, the
+Tctl temperature limit, APU and dGPU skin temperature limits, voltage
+regulator current limits, and the minimum and maximum iGPU clock.
+
+Click **Apply** to write all shown values. The panel hides values that
+your CPU does not support.
+
+### Undervolt
+
+The same tab has the CPU undervolt, the iGPU undervolt and a **CPU Temp
+Target**. See [Undervolting](/docs/features/amd-undervolting/).
+
+## GPU tab
+
+For NVIDIA GPUs:
+
+| Control          | What it does                                                     |
+| ---------------- | ---------------------------------------------------------------- |
+| Sustained TGP    | Sustained GPU power, written to the ASUS firmware                |
+| Max TGP          | Maximum GPU power, written to the ASUS firmware                  |
+| Dynamic Boost    | Extra watts the firmware can move from the CPU to the GPU        |
+| Temp Target      | The GPU slows down to stay below it                              |
+| nvidia-smi Power | The power cap of the NVIDIA driver                               |
+| Core Offset and Memory Offset | Clock offsets through NVML (driver 555+). Go up in small steps. |
+| Clock Lock and VRAM Lock | Locks the core or memory clock at a fixed value          |
+
+A slider shows only when your GPU, driver and kernel support it.
+
+**Apply** writes the GPU settings now. **Reset** sets them back to the
+defaults. **Auto-apply** writes them at every mode switch and at startup.
+
+<Aside type="caution">
+Positive clock offsets can crash games or show artifacts. Raise them in
+small steps and test each step.
+</Aside>
+
+## Reapply timer
+
+Some BIOS versions reset the limits after a while. **Fans + Power >
+Advanced > Reapply power** writes the CPU and GPU limits again every N
+seconds. `0` turns it off.
+
+<Shot src={fansAdvancedImg} alt="Fans + Power > Advanced, with Run on switch and Reapply power" />
+
+## What gets written
+
+On kernels with the `asus-armoury` driver:
+
+```
+/sys/class/firmware-attributes/asus-armoury/attributes/ppt_pl1_spl/current_value
+/sys/class/firmware-attributes/asus-armoury/attributes/ppt_pl2_sppt/current_value
+/sys/class/firmware-attributes/asus-armoury/attributes/ppt_pl3_fppt/current_value
+/sys/class/firmware-attributes/asus-armoury/attributes/nv_dynamic_boost/current_value
+/sys/class/firmware-attributes/asus-armoury/attributes/nv_temp_target/current_value
+```
+
+On older kernels the same values are under
+`/sys/devices/platform/asus-nb-wmi/`. G-Helper Linux finds the path that
+exists.
+
+## Lenovo :badge[Kernel 6.17+]{variant=tip}
+
+On Lenovo laptops, the power limits use the `lenovo-wmi-other` driver
+(kernel 6.17+). Kernel 7.2+ also has a CPU temperature slider. See
+[Lenovo](/docs/devices/lenovo/).
+
+## If something goes wrong
+
+| Symptom                      | Check                                                        |
+| ---------------------------- | ------------------------------------------------------------ |
+| Sliders are missing          | Your kernel does not expose the PPT attributes. See the [Kernel feature matrix](/docs/devices/kernel-matrix/). |
+| Values reset after a while   | Set **Reapply power** in the Advanced tab.               |
+| Values reset after a reboot  | Turn on **Auto-apply** in the CPU and GPU tabs.              |
+
+## See also
+
+- [Fan curves](/docs/features/fan-curves/)
+- [Performance modes](/docs/features/performance-modes/)

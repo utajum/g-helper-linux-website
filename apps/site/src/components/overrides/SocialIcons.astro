@@ -1,0 +1,142 @@
+---
+/**
+ * SocialIcons override.
+ *
+ * Layout (matches the neuro-ts pattern):
+ *  1. Donate pill: amber outline, "Support G-Helper Linux" label, links to Buy Me a Coffee
+ *  2. Configured social links (GitHub)
+ *
+ * Mobile: donate collapses to a 32x32 icon square next to ThemeSelect.
+ */
+import config from "virtual:starlight/user-config";
+import { Icon } from "@astrojs/starlight/components";
+import { DONATE_URL, DONATE_LABEL } from "../../data/links";
+
+const links = config.social || [];
+---
+
+<a
+  class="gh-donate-link sl-flex"
+  href={DONATE_URL}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Support G-Helper Linux development"
+  title="Buy the maintainer a coffee"
+>
+  <span class="sr-only">{DONATE_LABEL}</span>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    width="18"
+    height="18"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M3 8h14a3 3 0 0 1 0 6h-2"
+      fill="currentColor"
+      fill-opacity="0.14"></path>
+    <path d="M3 8v8a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V8z"></path>
+    <path d="M6 4c-.5 1 .5 2 0 3"></path>
+    <path d="M10 4c-.5 1 .5 2 0 3"></path>
+    <path d="M14 4c-.5 1 .5 2 0 3"></path>
+  </svg>
+  <span class="label">{DONATE_LABEL}</span>
+</a>
+
+{
+  links.length > 0 && (
+    <>
+      {links.map(({ label, href, icon }) => (
+        <a href={href} rel="me" class="gh-social-link sl-flex" aria-label={label} title={label}>
+          {icon.startsWith("<svg") ? (
+            <Fragment set:html={icon} />
+          ) : (
+            <Icon name={icon as any} />
+          )}
+        </a>
+      ))}
+    </>
+  )
+}
+
+<style>
+  .gh-donate-link,
+  .gh-social-link {
+    align-items: center;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--sl-color-hairline);
+    background: transparent;
+    color: var(--sl-color-text);
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease,
+      color 0.2s ease,
+      transform 0.15s ease;
+  }
+
+  .gh-social-link {
+    width: 32px;
+    justify-content: center;
+  }
+
+  .gh-donate-link {
+    --donate-amber: #ffdd00;
+    --donate-amber-bg: rgba(255, 221, 0, 0.1);
+    --donate-amber-bg-h: rgba(255, 221, 0, 0.18);
+    --donate-amber-border: rgba(255, 221, 0, 0.45);
+
+    gap: 0.4rem;
+    padding: 0 0.7rem;
+    border-color: var(--donate-amber-border);
+    background: var(--donate-amber-bg);
+    color: var(--donate-amber);
+    font-family:
+      "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .gh-donate-link:hover {
+    border-color: var(--donate-amber);
+    background: var(--donate-amber-bg-h);
+    transform: translateY(-1px);
+  }
+
+  .gh-donate-link:hover svg {
+    filter: drop-shadow(0 0 6px rgba(255, 221, 0, 0.55));
+  }
+
+  .gh-social-link:hover {
+    border-color: var(--sl-color-text-accent);
+    color: var(--sl-color-text-accent);
+  }
+
+  /* Mobile: collapse donate to icon-only square */
+  @media (max-width: 56em) {
+    .gh-donate-link {
+      width: 32px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .gh-donate-link .label {
+      display: none;
+    }
+  }
+
+  :root[data-theme="light"] .gh-donate-link {
+    --donate-amber: #b8860b;
+    --donate-amber-bg: rgba(255, 200, 0, 0.16);
+    --donate-amber-bg-h: rgba(255, 200, 0, 0.26);
+    --donate-amber-border: rgba(184, 134, 11, 0.55);
+  }
+</style>

@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/vendor/*"
+# Only install package versions that are at least 7 days old (minutes).
+minimumReleaseAge: 10080
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: true
+  sharp: true

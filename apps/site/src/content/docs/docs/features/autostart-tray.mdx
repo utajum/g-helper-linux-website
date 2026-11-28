@@ -1,0 +1,85 @@
+---
+title: Auto start and tray
+description: Start G-Helper Linux at login, start in the tray, tray icons and menu, and what the app does in the background.
+sidebar:
+  order: 9
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import startupImg from "../../../../assets/ui/startup.png";
+import trayIconsImg from "../../../../assets/ui/tray-icons.png";
+import trayTooltipImg from "../../../../assets/ui/tray-tooltip.png";
+
+## Start at login
+
+Turn on **Run on Startup** in the main window footer. The app writes a
+desktop entry to:
+
+```
+~/.config/autostart/ghelper.desktop
+```
+
+The installer, or the app at its first start, adds this entry. To start
+in the tray without the main window, turn on **Extra > General > Start
+minimized to tray**.
+
+<Shot src={startupImg} alt="Extra > General > Startup" />
+
+## The tray icon
+
+- **Left click**: shows or hides the main window
+- **Right click**: Silent, Balanced, Turbo, the GPU modes that your
+  backend supports, the dGPU state, Settings, the black and white icon,
+  FN-Lock, the on-screen keyboard, and Quit
+
+<Shot src={trayIconsImg} alt="Extra > General > System Tray Icons" />
+
+On KDE Plasma, hover the icon to see the CPU and GPU temperatures:
+
+<Shot src={trayTooltipImg} alt="The tray tooltip with the CPU and GPU temperatures" scale={1} />
+
+In **Extra > General** you can add more tray icons:
+
+| Option               | What it shows                       |
+| -------------------- | ----------------------------------- |
+| Show CPU temperature | CPU temperature, with your colors   |
+| Show GPU temperature | GPU temperature, with your colors   |
+| Show dGPU status     | Active, suspended or off            |
+
+**B&W Tray Icon** fits monochrome panels.
+
+<Aside type="note">
+GNOME has no tray by default. Install the AppIndicator and
+KStatusNotifierItem extension to see the icon.
+</Aside>
+
+## Close or quit
+
+Closing the main window hides it. The app keeps running in the tray.
+**Quit** in the main window or the tray menu stops the app completely.
+
+Settings written to the firmware stay after Quit, for example the
+charge limit, fan curves and lighting effects. App features stop: auto
+modes, app profiles, key actions, FN-Lock remap and the virtual
+microphone.
+
+Starting the app again while it runs shows the running window.
+
+## What runs in the background
+
+While the app runs, it:
+
+- reads the temperatures and fan speeds for the window and the tray
+- reads the special keys and runs their actions
+- follows the power source for Auto refresh rate and Optimized GPU mode
+- watches programs for app profiles
+- sets your settings again after resume
+- runs the virtual microphone, if it is on
+- looks for connected mice and keyboards
+
+## Rendering backend
+
+If windows freeze or look wrong, change **Extra > General > Rendering
+backend**. Auto uses EGL on Wayland and GLX on Xorg. The change applies
+at the next start.

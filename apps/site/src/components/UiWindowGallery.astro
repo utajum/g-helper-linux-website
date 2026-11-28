@@ -1,0 +1,205 @@
+---
+/**
+ * Renders a screenshot of a window plus a user-friendly list of its controls.
+ *
+ * Usage:
+ *   <UiWindowGallery windowId="MainWindow" />
+ *
+ * Image comes from public/ui-screenshots/<id>.png produced by the dotnet
+ * HeadlessRender tool. Control list comes from extract-ui.ts JSON. To
+ * refresh: `pnpm extract-ui-screenshots` (or `pnpm build`).
+ */
+import screenshotsManifest from "../data/ui-screenshots-manifest.json";
+import uiManifest from "../data/ui-elements.json";
+
+interface ScreenshotEntry {
+  id: string;
+  status: "rendered" | "skipped";
+  width: number | null;
+  height: number | null;
+  imagePath: string;
+  error: string | null;
+  elements: { name: string; x: number; y: number }[];
+}
+
+interface ScreenshotsManifest {
+  generatedAt: string;
+  sourceDir: string;
+  windows: ScreenshotEntry[];
+}
+
+type ControlKind =
+  | "Button"
+  | "ToggleButton"
+  | "CheckBox"
+  | "RadioButton"
+  | "Slider"
+  | "ComboBox"
+  | "NumericUpDown"
+  | "TextBox"
+  | "ToggleSwitch";
+
+interface UiElement {
+  controlType: ControlKind;
+  name: string;
+  label: string | null;
+  tooltip: string | null;
+  panel: string | null;
+}
+
+interface UiWindow {
+  id: string;
+  title: string;
+  source: string;
+  lineCount: number;
+  elements: UiElement[];
+  panels: { name: string; elements: UiElement[] }[];
+}
+
+const FRIENDLY_KIND: Record<ControlKind, string> = {
+  Button: "Button",
+  ToggleButton: "Toggle",
+  CheckBox: "Checkbox",
+  RadioButton: "Radio",
+  Slider: "Slider",
+  ComboBox: "Dropdown",
+  NumericUpDown: "Number",
+  TextBox: "Text",
+  ToggleSwitch: "Switch",
+};
+
+const { windowId } = Astro.props as { windowId: string };
+
+const shots = screenshotsManifest as ScreenshotsManifest;
+const entry = shots.windows.find((w) => w.id === windowId);
+
+if (!entry) {
+  throw new Error(
+    `UiWindowGallery: no screenshot entry for "${windowId}". ` +
+      `Available: ${shots.windows.map((w) => w.id).join(", ")}. ` +
+      `Run \`pnpm extract-ui-screenshots\` to regenerate.`
+  );
+}
+
+const win = (uiManifest.windows as UiWindow[]).find((w) => w.id === windowId);
+const panels = win?.panels ?? [];
+
+// Filter out controls with no visible label or tooltip; users cannot
+// identify them in the screenshot.
+const labelledPanels = panels
+  .map((p) => ({
+    name: p.name,
+    elements: p.elements.filter((el) => el.label || el.tooltip),
+  }))
+  .filter((p) => p.elements.length > 0);
+
+const naturalWidth = entry.width ?? 800;
+---
+
+<figure class="ui-window-gallery">
+  <div class="ui-image-wrap" style={`max-width:${naturalWidth}px`}>
+    <img
+      src={entry.imagePath}
+      alt={`Screenshot of the ${win?.title ?? windowId} window`}
+      loading="lazy"
+      class="ui-image"
+    />
+  </div>
+
+  {labelledPanels.length > 0 && (
+    <div class="ui-controls-block">
+      {labelledPanels.map((panel) => (
+        <section class="ui-panel">
+          <h4 class="ui-panel-title">{panel.name}</h4>
+          <ul class="ui-control-list">
+            {panel.elements.map((el) => (
+              <li class="ui-control">
+                <span class="ui-control-label">{el.label ?? el.tooltip}</span>
+                <span class="ui-control-kind">{FRIENDLY_KIND[el.controlType]}</span>
+                {el.tooltip && el.tooltip !== el.label && (
+                  <span class="ui-control-hint">{el.tooltip}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )}
+</figure>
+
+<style>
+  .ui-window-gallery {
+    margin: 1.5em 0;
+    padding: 0;
+  }
+
+  .ui-image-wrap {
+    margin: 0 auto;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #1c1c1c;
+  }
+
+  .ui-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .ui-controls-block {
+    margin-top: 1.4em;
+  }
+
+  .ui-panel {
+    margin: 1.2em 0;
+  }
+
+  .ui-panel-title {
+    margin: 0.6em 0 0.4em;
+    font-family:
+      "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-size: 0.95em;
+    color: var(--sl-color-text-accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .ui-control-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ui-control {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    gap: 0.4em 0.8em;
+    align-items: baseline;
+    padding: 0.35em 0;
+    border-bottom: 1px dashed var(--sl-color-gray-5);
+    font-size: 0.9em;
+  }
+
+  .ui-control-label {
+    color: var(--sl-color-white);
+  }
+
+  .ui-control-kind {
+    font-family:
+      "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-size: 0.78em;
+    color: var(--sl-color-text-accent);
+    text-transform: lowercase;
+    letter-spacing: 0.02em;
+  }
+
+  .ui-control-hint {
+    grid-column: 1 / -1;
+    margin-top: 0.1em;
+    color: var(--sl-color-gray-3);
+    font-size: 0.85em;
+    font-style: italic;
+  }
+</style>

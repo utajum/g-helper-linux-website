@@ -19,6 +19,6 @@ pnpm dev
 pnpm build
 ```
 
-`pnpm build` refreshes the window gallery from the app source in `../g-helper-linux`, so it needs that checkout and .NET. Commit the changed images in `apps/site/public/ui-screenshots/`. Netlify skips this step and uses the committed images (see `netlify.toml`).
+The window gallery images in `apps/site/public/ui-screenshots/` are committed. To draw them again, run `FORCE_SNAPSHOTS=1 pnpm --filter site extract-ui-snapshots`. It needs .NET. It uses the app source from `G_HELPER_LOCAL_SOURCE` or `../g-helper-linux`, else it clones it from GitHub.
 
 The build fails on broken internal links (`starlight-links-validator`, `astro-seo-enforcer`) and on SEO errors in the built HTML.

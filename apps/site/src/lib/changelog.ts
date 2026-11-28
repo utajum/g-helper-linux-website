@@ -5,7 +5,7 @@ import { sanitize } from "hast-util-sanitize";
 import { toHtml } from "hast-util-to-html";
 import { fromMarkdown } from "mdast-util-from-markdown";
 
-const CHANGELOG_URL = "https://raw.githubusercontent.com/utajum/g-helper-linux/master/CHANGELOG.md";
+export const CHANGELOG_URL = "https://raw.githubusercontent.com/utajum/g-helper-linux/master/CHANGELOG.md";
 
 type MdNode = {
   type: string;

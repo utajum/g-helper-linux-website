@@ -21,7 +21,6 @@
     "dev": "pnpm --filter site dev",
     "dev:netlify": "pnpm dlx netlify-cli@21 dev --filter site",
     "start": "pnpm --filter site start",
-    "extract-ui": "pnpm --filter site extract-ui",
     "build": "pnpm --filter site build",
     "serve": "pnpm dlx serve@14.2.4 apps/site/dist -l 3000",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,astro,md,mdx,json,css,html}\"",

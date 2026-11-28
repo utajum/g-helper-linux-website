@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Default from "@astrojs/starlight/components/Head.astro";
+import config from "virtual:starlight/user-config";
 
 const SITE_URL = "https://g-helper-linux.elevatech.xyz";
 const path = Astro.url.pathname;
@@ -15,24 +16,17 @@ const entry = route?.entry;
 const docIds = new Set((await getCollection("docs")).map((e) => e.id));
 const OG_IMAGE = docIds.has(entry?.id) ? `${SITE_URL}/og/${entry.id}.png` : `${SITE_URL}/og-image.png`;
 const title: string = entry?.data?.title ?? "G-Helper for Linux";
-const description: string =
-  entry?.data?.description ??
-  "Lightweight Armoury Crate alternative for ASUS gaming laptops on Linux. Fan curves, GPU switching, RGB, battery care.";
+// Same fallback as the og:description from Starlight.
+const description: string = entry?.data?.description ?? config.description ?? "";
 ---
 
 <Default><slot /></Default>
 
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:type" content="article" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:url" content={fullUrl} />
-<meta property="og:site_name" content="G-Helper for Linux" />
+<!-- Starlight sets the canonical link and the other og: tags. -->
 <meta property="og:image" content={OG_IMAGE} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 
-<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={OG_IMAGE} />

@@ -2,13 +2,13 @@ import { defineCollection } from "astro:content";
 import { docsLoader } from "@astrojs/starlight/loaders";
 import { docsSchema } from "@astrojs/starlight/schema";
 import { changelogsLoader } from "starlight-changelogs/loader";
-import { sanitizeMarkdown } from "./lib/changelog";
+import { CHANGELOG_URL, sanitizeMarkdown } from "./lib/changelog";
 
 const changelogs = changelogsLoader([
   {
     provider: "conventional-changelog",
     base: "docs/changelog",
-    changelog: "https://raw.githubusercontent.com/utajum/g-helper-linux/master/CHANGELOG.md",
+    changelog: CHANGELOG_URL,
   },
 ]);
 

@@ -172,10 +172,6 @@ export default defineConfig({
                 { shape: "square", shapeSize: 7, shapeColor: "nodeColor3", shapeCornerRadius: "20%" },
               ],
               [
-                ["/docs/windows/**"],
-                { shape: "polygon", shapePoints: 5, shapeSize: 8, shapeColor: "nodeColor4" },
-              ],
-              [
                 ["/docs/features/**"],
                 { shape: "circle", shapeSize: 7, shapeColor: "nodeColor1" },
               ],
@@ -200,7 +196,7 @@ export default defineConfig({
 
         starlightLinksValidator({
           errorOnRelativeLinks: false,
-          errorOnInvalidHashes: false,
+          errorOnInvalidHashes: true,
           errorOnLocalLinks: false,
         }),
       ],

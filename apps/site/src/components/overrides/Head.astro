@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Default from "@astrojs/starlight/components/Head.astro";
 import config from "virtual:starlight/user-config";
 
-const SITE_URL = "https://g-helper-linux.elevatech.xyz";
+const SITE_URL = Astro.site?.origin ?? "";
 const path = Astro.url.pathname;
 const fullUrl = `${SITE_URL}${path}`;
 

@@ -14,7 +14,11 @@ import starlightScrollToTop from "starlight-scroll-to-top";
 import starlightChangelogs, { makeChangelogsSidebarLinks } from "starlight-changelogs";
 import seoEnforcer from "astro-seo-enforcer";
 
-const SITE = "https://g-helper-linux.elevatech.xyz";
+// Netlify previews use their own URL, so their og images and links resolve.
+const SITE =
+  process.env.CONTEXT !== "production" && process.env.DEPLOY_PRIME_URL
+    ? process.env.DEPLOY_PRIME_URL
+    : "https://g-helper-linux.elevatech.xyz";
 
 // Single Astro project rooted at apps/site/.
 //   /            -> SSR landing (Astro page, fetches GitHub stats at request time)

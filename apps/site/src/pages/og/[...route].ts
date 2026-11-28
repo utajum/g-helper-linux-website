@@ -17,6 +17,8 @@ export const { getStaticPaths, GET } = await OGImageRoute({
       [17, 17, 17],
       [28, 30, 36],
     ],
+    // og-penguin.svg on a transparent 1200x630 canvas, top right.
+    bgImage: { path: "./src/assets/og-penguin.png" },
     border: { color: [74, 158, 255], width: 12, side: "inline-start" },
     padding: 80,
     font: {

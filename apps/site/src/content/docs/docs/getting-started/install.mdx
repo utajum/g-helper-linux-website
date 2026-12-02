@@ -9,6 +9,7 @@ import { Tabs, TabItem, Aside } from "@astrojs/starlight/components";
 import Shot from "../../../../components/Shot.astro";
 import sysfilesPromptImg from "../../../../assets/ui/sysfiles-prompt.png";
 import sysfilesListImg from "../../../../assets/ui/sysfiles-list.png";
+import startupImg from "../../../../assets/ui/startup.png";
 
 ## No install needed
 
@@ -104,6 +105,25 @@ store.
 The flake and the module are in the
 [`nixos/`](https://github.com/utajum/g-helper-linux/tree/master/nixos)
 folder of the repository.
+
+## Beta channel
+
+A beta build comes after every change to the app, before the release.
+Beta builds are not tested like a release. Things may break.
+
+To get beta builds, turn on **Extra > General > Beta channel**. The app
+then offers each new beta build as an update. To go back, turn it off.
+The app then offers the latest release.
+
+<Shot src={startupImg} alt="Extra > General > Startup with the Beta channel checkbox" />
+
+Without this checkbox, the app offers only releases. The one command
+install also installs only releases. NixOS has no beta channel.
+
+The beta files `ghelper-beta` and `GHelper-beta-x86_64.AppImage` are on
+the [releases page](https://github.com/utajum/g-helper-linux/releases).
+If you download one, also turn on **Beta channel**. If not, the app
+offers the latest release.
 
 ## Build from source
 

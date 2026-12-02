@@ -48,6 +48,22 @@ test("no downloads gives no peak and no groups", () => {
   assert.deepEqual(s.groupedData, []);
 });
 
+test("skips pre-releases, like the beta builds", () => {
+  const beta = {
+    tag_name: "beta-640",
+    created_at: "2026-11-03T00:00:00Z",
+    prerelease: true,
+    assets: [{ name: "ghelper", download_count: 5 }],
+  };
+  const s = summarizeReleases([beta, ...releases], 0);
+  assert.equal(s.latestVersion, "v1.0.2");
+  assert.equal(s.totalDownloads, 100);
+  assert.deepEqual(
+    s.versionRows.map((r) => r.version),
+    ["v1.0.2", "v1.0.1"]
+  );
+});
+
 test("returns null when GitHub fails", async () => {
   const failing = (async () => new Response("", { status: 403 })) as typeof fetch;
   assert.equal(await fetchReleaseStats(undefined, failing), null);

@@ -32,6 +32,8 @@ export interface ReleaseStats {
 interface Release {
   tag_name: string;
   created_at: string;
+  prerelease?: boolean;
+  draft?: boolean;
   assets?: { name: string; download_count: number }[];
 }
 
@@ -42,7 +44,9 @@ const APPIMAGE_NAME = "GHelper-x86_64.AppImage";
 
 const round1 = (n: number) => Math.round(n * 1000) / 10;
 
-export function summarizeReleases(releases: Release[], stars: number): ReleaseStats {
+export function summarizeReleases(allReleases: Release[], stars: number): ReleaseStats {
+  // Beta builds are pre-releases with their own asset names: not the latest version
+  const releases = allReleases.filter((r) => !r.prerelease && !r.draft);
   let totalDownloads = 0;
   let binaryTotal = 0;
   let appimageTotal = 0;

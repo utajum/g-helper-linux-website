@@ -12,3 +12,10 @@ snapshot of the current app.
 
 Release history lives in the app CHANGELOG.md, which the landing page
 changelog modal renders.
+
+## Clean up at the end
+
+When the work is done, remove what you made for it: temporary files,
+temporary git worktrees (for example an app checkout for
+`G_HELPER_LOCAL_SOURCE`), and the snapshot cache in `.cache/`. Keep what
+an open PR still uses.

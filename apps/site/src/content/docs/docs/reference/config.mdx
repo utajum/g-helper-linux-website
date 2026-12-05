@@ -47,7 +47,14 @@ Examples:
 | `gpu_backend`              | `ebpf`, `pci`, `asus-wmi` | The GPU backend                               |
 | `gpu_bpf_optimized`        | 0, 1                      | Optimized button with eBPF                    |
 | `gpu_optimized_enabled`    | 0, 1                      | Manual override: Optimized with ASUS firmware |
+| `performance_0`, `performance_1`, `performance_2` | 0, 1, 2 | Saved mode on battery, on the AC adapter and on a USB-C charger |
 | `charge_limit`             | 40 to 100                 | Battery charge limit                          |
+| `reapply_time`             | seconds                   | Reapply timer. 0 turns it off.                |
+| `monitor_show_temperature`, `monitor_show_fan_speed`, `monitor_show_power`, `monitor_show_memory` | 0, 1 | Charts shown in the Hardware Monitor |
+| `monitor_heights`          | four numbers              | Chart heights in the Hardware Monitor         |
+| `screenpad`                | 0 to 100                  | ScreenPad brightness                          |
+| `screenpad_sync`           | 0, 1                      | ScreenPad brightness follows the main screen  |
+| `tablet_mode_switch`       | 0, 1                      | Z13: tablet mode while the keyboard is detached |
 | `screen_auto`              | 0, 1                      | Auto refresh rate                             |
 | `language`                 | empty or a code           | App language. Empty follows the system.       |
 | `hover_help`               | 0, 1                      | Help on hover                                 |

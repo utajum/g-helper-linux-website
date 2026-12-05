@@ -76,8 +76,19 @@ small steps and test each step.
 ## Reapply timer
 
 Some BIOS versions reset the limits after a while. **Fans + Power >
-Advanced > Reapply power** writes the CPU and GPU limits again every N
-seconds. `0` turns it off.
+Advanced > Reapply power** writes these again every N seconds:
+
+- the fan curves
+- the CPU power limits
+- the saved Ryzen Tctl temperature limit (AMD SMU limits)
+
+The GPU settings stay as the last mode switch set them. `0` turns the
+timer off.
+
+The timer is on at 30 seconds by default on the GA402 and GV601, and on
+AMD Renoir, Lucienne, Cezanne, Van Gogh, Rembrandt, Mendocino, Phoenix
+and Hawk Point CPUs when a Tctl limit is saved. Their firmware resets the
+temperature limit under load.
 
 <Shot src={fansAdvancedImg} alt="Fans + Power > Advanced, with Run on switch and Reapply power" />
 

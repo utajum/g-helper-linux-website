@@ -82,8 +82,14 @@ offset to the core and cache voltage planes (MSR `0x150`) through the
 root helper, which loads the `msr` module when needed. The value resets
 at reboot.
 
-Some BIOS versions lock this setting. The app reads the value back after
-each write, so it shows when the write had no effect.
+Most ASUS Intel BIOS versions lock this setting with **Overclocking
+Lock** or **UnderVolt Protection**. The app reads both lock bits through
+the root helper. When one is set, the panel shows "Undervolting is locked
+by the BIOS on this laptop.", the undervolt controls are off, and the app
+writes nothing. **Updates > Diagnostics** lists the lock bits.
+
+On an unlocked CPU, the app reads the value back after each write, so it
+shows when the write had no effect.
 
 <Aside type="caution">
 Undervolting is at your own risk. Test each step for stability before

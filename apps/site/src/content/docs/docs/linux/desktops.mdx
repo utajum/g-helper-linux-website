@@ -102,7 +102,9 @@ This covers Hyprland, Sway, niri, river, Labwc and Wayfire.
 - **Password prompt**: you need a running polkit agent, for example
   `hyprpolkitagent` on Hyprland or `polkit-gnome` on Sway. Without one,
   the first start setup cannot ask for your password. The app then shows
-  a `sudo` command that you can run in a terminal instead.
+  a `sudo` command that you can run in a terminal instead. It does the
+  same when no agent serves the session of the app, for example when you
+  start the app from an SSH shell.
 - **Tray**: your panel needs a tray for StatusNotifierItem icons, for
   example the Waybar `tray` module.
 - **Touchpad and touchscreen switch**: not available. Use the input

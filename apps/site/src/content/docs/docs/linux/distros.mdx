@@ -40,7 +40,9 @@ you with the tool in the table. Then reboot. See
 - On GNOME with Wayland, the refresh rate needs `gdctl`, from the
   `mutter-common-bin` package.
 - Ubuntu 22.04 and Debian 12 have a glibc older than 2.38. The release
-  binary needs 2.38.
+  binary needs 2.38, so the install script stops there with a message.
+- Ubuntu Desktop has no `curl`. Use the `wget` install command. See
+  [Install](/docs/getting-started/install/#install-with-one-command).
 
 ## Fedora
 
@@ -55,6 +57,12 @@ desktop entry and the icon in your user folders
 
 - Install `libbpf` with `rpm-ostree`, then reboot.
 - The app adds the eBPF boot parameter with `rpm-ostree kargs`.
+- The install script adds your user to the `input` group here too.
+
+KDE Linux and openSUSE MicroOS also have a read-only `/usr`, and the app
+works the same way there. When `/usr/local` is read-only too, the root
+helpers go to `/etc/ghelper`, and the install script skips the
+`/usr/local/bin/ghelper` link.
 
 ## Arch, CachyOS and other Arch-based distros
 
@@ -68,6 +76,8 @@ desktop entry and the icon in your user folders
 
 - `libbpf` is the `libbpf1` package.
 - The app adds the eBPF boot parameter to GRUB or to systemd-boot.
+- `pkexec` is an optional package on Tumbleweed. Without it, the app
+  uses systemd's `run0` for the password prompt.
 
 ## NixOS
 
@@ -80,6 +90,8 @@ The one command install works on NixOS. It adds a module to
 - The module options are `services.ghelper.enable`, `user`,
   `gpuEcoAtBoot` and `gpuBootService`.
 - The NixOS package contains `libbpf` for the eBPF GPU backend.
+- The module adds the installing user to the `input` group, for the
+  keyboard hotkeys.
 - NixOS is declarative, so the app does not change the boot parameters.
   It shows the `lsm=` value to add to your configuration.
 
@@ -89,6 +101,8 @@ See [Install on NixOS](/docs/getting-started/install/#nixos).
 
 - The root file system is read-only. The desktop entry and the icon go
   to your user folders, and the root helper goes to `/etc/ghelper`.
+- SteamOS 3.6 and newer keeps the G-Helper files in `/etc` across OS
+  updates. The app lists them in `/etc/atomic-update.conf.d/ghelper.conf`.
 - In game mode, the app runs full screen with gamepad navigation. See
   [Desktop environments](/docs/linux/desktops/#steamos).
 

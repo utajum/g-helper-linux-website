@@ -33,6 +33,7 @@ The script stops the app, then removes:
 - the Eco block files `/etc/modprobe.d/ghelper-gpu-block.conf` and
   `/etc/udev/rules.d/50-ghelper-remove-dgpu.rules`
 - `/etc/ghelper`
+- the SteamOS update keep list `/etc/atomic-update.conf.d/ghelper.conf`
 - the desktop entry, the autostart entry and the icons
 
 It also detaches the eBPF filter, and gives back the NVIDIA Vulkan file

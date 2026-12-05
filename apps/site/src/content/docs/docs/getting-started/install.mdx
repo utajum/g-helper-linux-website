@@ -53,6 +53,7 @@ or repairs the files:
 - GPU helper, ryzenadj, the GPU scripts and the GPU boot service
 - Passwordless helper rule (sudoers)
 - Application menu entry, icon and autostart entry
+- On SteamOS, the list that keeps these files across OS updates
 
 The app does the same check after each update. You can see the state of
 each file, and repair one file, in **Updates**.
@@ -73,17 +74,29 @@ Use this if you want the app at a fixed path and on your `PATH`:
 curl -sL https://raw.githubusercontent.com/utajum/g-helper-linux/master/install/install.sh | sudo bash
 ```
 
+Without `curl` (Ubuntu Desktop does not install it):
+
+```bash
+wget -qO- https://raw.githubusercontent.com/utajum/g-helper-linux/master/install/install.sh | sudo bash
+```
+
 The installer is safe to run again. It skips files that did not change.
 It does these steps:
 
-1. Downloads the latest release binary and the install files
-2. Puts the binary at `/opt/ghelper/ghelper` and links it to
+1. Checks for glibc 2.38 or newer, and stops with a message on an older
+   system
+2. Downloads the latest release binary and the install files
+3. Puts the binary at `/opt/ghelper/ghelper` and links it to
    `/usr/local/bin/ghelper`
-3. Installs the udev rules at `/etc/udev/rules.d/90-ghelper.rules`
-4. Installs the GPU helpers, the GPU boot service and a sudoers rule
-5. Sets the sysfs permissions for the current session
-6. Adds a desktop entry and an icon
-7. Adds an autostart entry at `~/.config/autostart/ghelper.desktop`
+4. Runs the app as root to write the system files, the same files as in
+   **Updates**: the udev rules at `/etc/udev/rules.d/90-ghelper.rules`,
+   the kernel module list, the GPU helper, `ryzenadj` on AMD Ryzen, the
+   GPU scripts and boot service on laptops with a dGPU, the sudoers rule,
+   the desktop entry and the icon
+5. Reloads udev and applies the rules
+6. Adds your user to the `input` group, for the keyboard hotkeys
+7. Sets the sysfs permissions for the current session
+8. Adds an autostart entry at `~/.config/autostart/ghelper.desktop`
 
 Then start **G-Helper** from your application menu, or type `ghelper` in
 a terminal.

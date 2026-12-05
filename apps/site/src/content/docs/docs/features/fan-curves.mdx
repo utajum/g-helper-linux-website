@@ -49,12 +49,28 @@ a curve that goes down, so the app does not write one.
 | Reset           | Loads the factory curves of this mode into the charts             |
 | Disable         | Turns off the custom curves. The firmware controls the fans again |
 | Auto-apply      | Writes your curves at every mode switch and at startup            |
-| Monitor         | Opens live charts of temperatures, fan speeds and power           |
+| Monitor         | Opens the Hardware Monitor with live charts                       |
 
 <Aside type="caution">
 Keep **Auto-apply** on. Without it, the firmware uses the BIOS curves
 after each reboot.
 </Aside>
+
+## Hardware monitor
+
+**Monitor** opens the **Hardware Monitor**. Its charts show the last five
+minutes:
+
+| Chart        | Lines                                                   |
+| ------------ | ------------------------------------------------------- |
+| Temperature  | CPU and GPU                                             |
+| Fan Speed    | CPU fan, GPU fan and mid fan                            |
+| Power & Load | GPU load, GPU power and battery power                   |
+| Memory Usage | RAM and VRAM, in percent. VRAM shows while the dGPU is on. |
+
+The line at the top shows the current values. The checkboxes under it
+show or hide each chart. Drag the gap between two charts to change their
+heights. The app saves the heights and the shown charts.
 
 ## Fan reaction speed
 
@@ -69,8 +85,9 @@ support in the firmware. For these, turn on
 **Extra > Power > Manual fan control (experimental)**.
 
 G-Helper Linux then sets the fan speed every second along your curves,
-through the embedded controller. It finds the controller like MyASUS
-does. A watchdog and an overheat guard give control back to the firmware
+through the embedded controller. It checks the controller table version
+and fan count, so it also runs on older TUF controllers, for example on
+the FX506LHB. A watchdog and an overheat guard give control back to the firmware
 if the app stops or the laptop gets too hot.
 
 ## Lenovo and other laptops

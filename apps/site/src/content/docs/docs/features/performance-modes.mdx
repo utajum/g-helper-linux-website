@@ -65,6 +65,13 @@ each mode:
 The **Mode** list at the top of Fans + Power picks the mode to edit. It
 also switches the laptop to that mode.
 
+## Mode per power source
+
+The app remembers your mode for each power source: battery, AC adapter
+and USB-C charger. When the power source changes, it switches to the mode
+of the new source. On a USB-C charger, it uses the AC adapter mode until
+you pick a mode while on USB-C.
+
 ## Mode command
 
 **Fans + Power > Advanced** has a shell command for each mode. It runs
@@ -72,9 +79,10 @@ with `/bin/sh -c` after every switch to that mode, by hand or automatic.
 Use it for example to start a script or change a setting that G-Helper
 Linux does not have.
 
-The same tab has the **reapply timer**. It writes the CPU and GPU power
-limits again every N seconds, for laptops whose BIOS resets them. `0`
-turns it off.
+The same tab has the **reapply timer**. It writes the fan curves, the CPU
+power limits and the saved Ryzen temperature limit again every N seconds,
+for laptops whose BIOS resets them. `0` turns it off. See
+[Power limits](/docs/features/power-limits/#reapply-timer).
 
 ## App profiles
 

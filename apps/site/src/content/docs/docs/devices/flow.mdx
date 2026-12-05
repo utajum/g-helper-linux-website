@@ -14,12 +14,30 @@ the feature.
 When an XG Mobile dock is connected:
 
 - The GPU panel shows the **XG Mobile** button. It turns the dock on or
-  off. Close the apps that run on the dock first.
+  off. Switch out of Eco mode first. Before you turn the dock off, close
+  the apps that run on it.
 - **Extra > GPU** has the dock lights and their brightness.
 - **Fans + Power** shows the dock fan curve.
 
+When you turn the dock on while the laptop dGPU driver is in use, the app
+asks first, because apps that use the dGPU are closed. A switch then:
+
+1. Keeps the dGPU PCIe port awake and unloads the dGPU driver
+2. Writes `egpu_enable` once, through `asus-armoury` when the kernel has it
+3. When it turns the dock on, sends the dock its handshake
+4. After about 15 seconds, finds the GPU on the bus and loads its driver
+
+The app says "active in ~15 seconds" after a full switch. When the
+firmware reports a partial switch, it says to reboot. The app sends the
+dock handshake again after resume and when the screen turns back on.
+
 If live switching hangs, the dock panel suggests the kernel parameter
 `pcie_port_pm=off`.
+
+On the 2021 Flow X13 (GV301Q), resume from sleep freezes while the dock
+is on. While the dock is on, the app unbinds `amd_pmc` and binds it again
+when the dock is off. The laptop then does not reach the deepest sleep
+state while docked.
 
 ## Z13
 
@@ -27,6 +45,12 @@ If live switching hangs, the dock panel suggests the kernel parameter
   are in **Extra > Lighting**.
 - For tablet use, **Extra > Devices** turns the touchpad and the
   touchscreen on or off. The tray menu opens the on-screen keyboard.
+- **Extra > Input > Tablet mode when the keyboard is detached** reports
+  tablet mode to the desktop while the keyboard is off. The desktop can
+  then rotate the screen and show its on-screen keyboard.
+- The app reads the hotkeys of the keyboard each time you attach it. It
+  sends the keyboard and lightbar lighting again after you attach the
+  keyboard, open the lid or resume.
 
 ## Strix Halo (GZ302)
 

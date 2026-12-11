@@ -17,8 +17,9 @@ same everywhere:
 - the virtual microphone (PipeWire)
 
 A few features use the desktop: the tray icon, the refresh rate, the
-touchpad and touchscreen switches, the window position and the
-on-screen keyboard. This page shows what changes on each desktop.
+touchpad and touchscreen switches, the window position, the on-screen
+keyboard and the speech to text shortcut. This page shows what changes
+on each desktop.
 
 ## At a glance
 
@@ -68,6 +69,8 @@ backend**.
 - **Window position**: the main window opens at the bottom right.
 - **Plasma 6.8**: KWin keeps every GPU open. With the eBPF backend, KWin
   lets go of the dGPU in Eco, and Standard gives it back.
+- **Speech to text**: the shortcut comes from the desktop portal. On
+  Wayland, KWin types the text, so the keyboard layout does not matter.
 
 ## GNOME
 
@@ -84,6 +87,8 @@ backend**.
 - **On-screen keyboard**: on Wayland, the keyboard window can take the
   focus when you tap a key.
 - **Password prompt**: GNOME Shell has a polkit agent built in.
+- **Speech to text shortcut**: through the desktop portal, on GNOME 48
+  and newer.
 
 ## COSMIC
 
@@ -115,6 +120,8 @@ This covers Hyprland, Sway, niri, river, Labwc and Wayfire.
 - **Autostart**: Hyprland and Sway read `~/.config/autostart` only with
   a helper, for example `uwsm` or `dex`. Or start `ghelper` from your
   compositor config.
+- **Speech to text shortcut**: through the desktop portal on Hyprland.
+  On the other compositors, use an app key.
 
 ## Xfce, Cinnamon, MATE, LXQt and other X11 desktops
 
@@ -143,6 +150,9 @@ See [ROG Ally](/docs/devices/ally/) for the handheld features.
   on every desktop.
 - **The on-screen keyboard** types through `/dev/uinput`, on X11 and on
   every Wayland compositor.
+- **Speech to text** types through `/dev/uinput` with your active
+  keyboard layout, except in KDE Plasma on Wayland. An app key starts it
+  on every desktop.
 - **Autostart** uses `~/.config/autostart/ghelper.desktop`, the XDG
   autostart folder.
 - **Logout and reboot**: the app quits cleanly, so logout and reboot do

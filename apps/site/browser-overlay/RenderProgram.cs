@@ -21,6 +21,12 @@ internal static class RenderProgram
         var only = args.Skip(1).ToHashSet();
         Directory.CreateDirectory(outDir);
 
+        // Model panels: SNAP_MODEL replaces the DMI product name, SNAP_VENDOR the vendor class.
+        if (Environment.GetEnvironmentVariable("SNAP_MODEL") is { Length: > 0 } model)
+            typeof(GHelper.Linux.Helpers.AppConfig).GetField("_model", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)?.SetValue(null, model);
+        if (Environment.GetEnvironmentVariable("SNAP_VENDOR") is { Length: > 0 } vendor)
+            GHelper.Linux.Helpers.AppConfig.Set("vendor", vendor);
+
         AppBuilder.Configure<App>()
             .UseSkia()
             .UseHarfBuzz()
@@ -134,6 +140,7 @@ internal static class RenderProgram
             w.Height = baseHeight;
             act?.Invoke();
             Pump(4);
+            if (suffix == "-display" && Environment.GetEnvironmentVariable("SNAP_SCREENPAD") == "1") PrepareScreenpad(w);
             if (t.Name == "FansWindow")
             {
                 foreach (var nm in new[] { "chartCPU", "chartGPU", "chartMid" })
@@ -172,6 +179,18 @@ internal static class RenderProgram
         if (w.FindControl<TextBlock>("textTitle") is { } t) t.Text = "Disable XG Mobile dock?";
         if (w.FindControl<TextBlock>("textMessage") is { } m) m.Text = "Close all applications using the XG Mobile GPU before disconnecting. Continue?";
         w.Title = "Confirm";
+        Pump(2);
+    }
+
+    // SNAP_SCREENPAD=1: the ScreenPad panel needs the asus_screenpad backlight, so show it with demo values.
+    private static void PrepareScreenpad(Window w)
+    {
+        SetField(w, "_suppressEvents", true);
+        if (w.FindControl<Control>("panelScreenpad") is { } p) p.IsVisible = true;
+        if (w.FindControl<CheckBox>("checkScreenpad") is { } c) c.IsChecked = true;
+        if (w.FindControl<Slider>("sliderScreenpad") is { } s) s.Value = 70;
+        if (w.FindControl<TextBlock>("labelScreenpad") is { } l) l.Text = "70%";
+        SetField(w, "_suppressEvents", false);
         Pump(2);
     }
 

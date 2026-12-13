@@ -17,6 +17,7 @@ audio.
 | `gpu-helper`      | C        | Root operations: GPU switching, eBPF filter, PCI, WMI, EC fan, MSR, Lenovo WMI |
 | `ryzenadj`        | C        | AMD SMU power limits (bundled RyzenAdj)                 |
 | `ghelper-audio`   | C        | The PipeWire virtual microphone and its effects         |
+| `ghelper --asr-worker` | C#  | Speech to text: the speech model in a process of its own |
 | `wlr-randr`       | C        | Refresh rate on wlroots Wayland compositors             |
 | Boot service      | Shell    | Applies a pending GPU mode before the display manager  |
 
@@ -55,6 +56,7 @@ lets the app run them.
 | `src/Input/`           | Special keys, FN-Lock remap, NumberPad, gamepad        |
 | `src/Peripherals/`     | ASUS mice and Logitech HID++                           |
 | `src/Platform/Linux/`  | sysfs access, ASUS and Lenovo drivers, undervolting    |
+| `src/Speech/`          | Speech to text: model download, worker, shortcut, typing |
 | `src/I18n/`            | 38 languages and the hover help texts                  |
 | `src/UI/`              | Windows, dialogs and controls                          |
 | `vendor/gpu-helper/`   | The root helper and the eBPF filter source             |

@@ -1,0 +1,128 @@
+---
+title: Speech to text
+description: Hold a key and speak English. G-Helper types each phrase into the app you use, with a speech model that runs on your computer.
+sidebar:
+  order: 12
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import asrWindowImg from "../../../../assets/ui/asr-window.png";
+
+Hold a key and speak English. When you pause, G-Helper types the phrase
+into the app that has the focus. The speech model runs on your computer,
+so your voice does not go to the internet.
+
+<Shot src={asrWindowImg} alt="The Speech to text window" />
+
+## Turn it on
+
+<Steps>
+
+1. In the **Microphone** panel of the main window, click the speech
+   button. It is left of the equalizer button.
+
+2. Click **Download**. The app downloads the speech engine and the
+   model, about 118 MB. When the download ends, speech to text is on.
+
+3. Set a key: an **App key**, a **Desktop shortcut**, or both. See
+   [Keys](#keys).
+
+4. Hold **Hold to test** and speak. The text shows in the box above the
+   button.
+
+</Steps>
+
+The speech button in the main window is green while speech to text is
+on.
+
+## Dictate
+
+1. Click in the app where the text goes.
+2. Hold the key and speak.
+3. Pause after each phrase. A pause of 0.4 seconds ends the phrase, and
+   the app types it.
+4. Release the key to stop.
+
+You can hold the key as long as you want. A phrase longer than 12
+seconds is cut, and the next phrase starts.
+
+While a G-Helper window has the focus, the text goes only to the test
+box.
+
+## Keys
+
+### App key
+
+**App key** lists the special keys of your laptop:
+
+- ROG / M5, Fn+F4 and Fn+F5 on ASUS laptops
+- the Novo button and the refresh rate key on Lenovo laptops
+- the ROG button, the back paddles and the Command Center button on the
+  ROG Ally
+
+The key you pick gets the **Dictate (hold)** action. You can also set
+this action in **Extra > Input**. See
+[Special keys](/docs/features/special-keys/).
+
+Some keys send their release at the same time as the press, so you
+cannot hold them. Such a key starts dictation on the first press and
+stops it on the second press.
+
+### Desktop shortcut
+
+The app adds a **Dictate (hold)** shortcut to your desktop through the
+desktop portal. KDE Plasma, GNOME 48 and newer, and Hyprland have this
+portal. The first time, the desktop can ask you for the key. On KDE
+Plasma and GNOME, **Set...** opens the shortcut settings of the desktop.
+
+- A key without Ctrl, Alt, Shift or Meta, for example F7, types each
+  phrase while you talk.
+- A key with Ctrl, Alt, Shift or Meta types the text after you release
+  it. If the app typed while you held the modifier, the letters would
+  run shortcuts.
+
+## Typing
+
+The app types the text phrase by phrase. It does not use the clipboard.
+
+- On KDE Plasma on Wayland, KWin gets the characters, so your keyboard
+  layout does not matter. If your active layout has no Latin letters,
+  the first Latin layout of your list is active while the app types.
+- On other desktops, a virtual keyboard types the keys of your active
+  keyboard layout.
+- The text is plain ASCII. Typographic quotes become plain quotes, and
+  letters lose their accents.
+
+## Model and files
+
+| Part           | What it is                                          |
+| -------------- | --------------------------------------------------- |
+| Engine         | sherpa-onnx 2.0.3                                   |
+| Model          | NVIDIA Parakeet TDT 110M, English, int8 (CC-BY-4.0) |
+| Voice detector | Silero VAD                                          |
+| Folder         | `~/.local/share/ghelper/asr`                        |
+
+The app downloads the files from the sherpa-onnx releases on GitHub and
+checks each file against its SHA-256. While speech to text is on, the
+model runs in a process of its own and uses about 320 MB of memory.
+**Delete** removes the files and turns speech to text off.
+
+Speech to text needs an x86-64 computer, and `pw-record` (PipeWire) or
+`parecord` (PulseAudio) to record the microphone.
+
+## Turn it off
+
+- Click the **On** switch in the Speech to text window. The model
+  process stops.
+- To hide the speech button and stop the feature, turn on
+  **Extra > Devices > Disable speech to text**.
+
+The **Devices** tab of the Extra window shows the same speech to text
+settings as the window.
+
+<Aside type="tip">
+If no text comes, read the **Status** line in the Speech to text window.
+**Updates > Diagnostics** shows the log, with the lines of the speech
+process.
+</Aside>

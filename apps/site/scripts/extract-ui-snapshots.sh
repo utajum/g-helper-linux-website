@@ -109,7 +109,7 @@ echo "[extract-ui-snapshots] dotnet run $RENDER_PROJ"
 HOME="$SNAP_HOME" XDG_CONFIG_HOME="$SNAP_HOME/.config" \
     dotnet run -c Release --project "$RENDER_PROJ" -- "$OUTPUT_DIR" \
     MainWindow ExtraWindow FansWindow MonitorWindow BatteryInfoWindow \
-    FnLockWindow HandheldWindow MouseWindow EqWindow MatrixWindow ConfirmDialog
+    FnLockWindow HandheldWindow MouseWindow EqWindow MatrixWindow AsrWindow ConfirmDialog
 
 # Sentinel with a fresh mtime so the next run can detect "no source
 # changes" and skip the full rebuild.

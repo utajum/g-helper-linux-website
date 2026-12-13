@@ -8,6 +8,7 @@ sidebar:
 import { Aside, Steps } from "@astrojs/starlight/components";
 import Shot from "../../../../components/Shot.astro";
 import fanCurvesImg from "../../../../assets/ui/fan-curves.png";
+import hardwareMonitorImg from "../../../../assets/ui/hardware-monitor.png";
 
 A fan curve sets the fan speed for each temperature. G-Helper Linux keeps
 one curve for each fan and each performance mode, and writes it to the
@@ -71,6 +72,8 @@ minutes:
 The line at the top shows the current values. The checkboxes under it
 show or hide each chart. Drag the gap between two charts to change their
 heights. The app saves the heights and the shown charts.
+
+<Shot src={hardwareMonitorImg} alt="The Hardware Monitor with its four charts" scale={1} />
 
 ## Fan reaction speed
 

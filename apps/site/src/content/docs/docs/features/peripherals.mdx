@@ -10,6 +10,7 @@ import Shot from "../../../../components/Shot.astro";
 import mouseDpiImg from "../../../../assets/ui/mouse-dpi.png";
 import logitechReceiversImg from "../../../../assets/ui/logitech-receivers.png";
 import peripheralsExtraImg from "../../../../assets/ui/peripherals-extra.png";
+import headsetWindowImg from "../../../../assets/ui/headset-window.png";
 
 When a supported mouse, keyboard or headset is connected, the main window
 shows a button for it in the **Peripherals** panel. The button shows the
@@ -34,9 +35,12 @@ series. The settings depend on the mouse:
 ## ASUS headsets
 
 G-Helper Linux supports the ROG Delta II, Delta S, Pelta, Clavis, Cetra
-RGB, Cetra SpeedNova and Strix Go 2.4. The headset window shows only the
-settings that the headset has:
+RGB, Cetra SpeedNova and Strix Go 2.4. The headset window opens left of
+the main window and shows only the settings that the headset has:
 
+<Shot src={headsetWindowImg} alt="The headset window of a ROG Delta II with the battery, lighting, equalizer and energy settings" scale={1} max={360} />
+
+- Battery level and charging state of wireless headsets
 - Lighting mode, brightness and color
 - **Sync with laptop**: the headset takes the lighting mode and color of
   the laptop keyboard

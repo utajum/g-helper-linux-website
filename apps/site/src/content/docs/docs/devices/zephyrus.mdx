@@ -1,6 +1,6 @@
 ---
 title: ROG Zephyrus
-description: G-Helper Linux on Zephyrus G14, G15, G16 and M16. AniMe Matrix, Slash, MiniLED, GPU switching and model notes.
+description: G-Helper Linux on Zephyrus G14, G15, G16 and M16. AniMe Matrix, Slash, MiniLED, GPU switching, speaker volume and model notes.
 sidebar:
   order: 2
 ---
@@ -20,6 +20,18 @@ The AniMe Matrix shows animations, your picture or GIF, a clock, two
 lines of text, or an audio visualizer. Slash has its own animations in the **Slash Lighting**
 panel of the main window and in **Extra > Lighting**.
 See [Keyboard and lighting](/docs/features/keyboard-rgb/).
+
+## Speakers
+
+On models with Cirrus CS35L56 amplifiers, for example the G14 GA403 and
+the G16 GU605 and GA605, the woofers do not follow the volume. At low
+volume the sound is muffled, not quieter. Turn on
+**Extra > Devices > Audio > Volume controls all speakers**. PipeWire then
+sets the volume of all speakers. Sound stops for a second when you change
+this setting. The checkbox shows only on these laptops.
+
+Below the checkbox, the app tells you when you need a newer kernel, the
+amplifier firmware from `linux-firmware`, or `amixer` from `alsa-utils`.
 
 ## Model notes
 

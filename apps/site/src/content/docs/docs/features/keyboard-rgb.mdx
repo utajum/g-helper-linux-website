@@ -12,6 +12,7 @@ import keyboardBacklightImg from "../../../../assets/ui/keyboard-backlight.png";
 import animeMatrixImg from "../../../../assets/ui/anime-matrix.png";
 import slashPanelImg from "../../../../assets/ui/slash-panel.png";
 import keyboardKeysImg from "../../../../assets/ui/keyboard-keys.png";
+import matrixTextImg from "../../../../assets/ui/matrix-text.png";
 import { Kbd } from "starlight-kbd/components";
 
 G-Helper Linux controls the keyboard backlight and the other lights of
@@ -108,11 +109,19 @@ power on battery.
 
 On laptops with an AniMe Matrix lid display, the main window has an
 **AniMe Matrix** panel with a mode list and a brightness list. The modes are off, built-in animations,
-your picture or GIF, a clock, and an audio visualizer. The settings
+your picture or GIF, a clock, text, and an audio visualizer. The settings
 button opens zoom, contrast, gamma, scaling and rotation for your
 picture.
 
 <Shot src={animeMatrixImg} alt="The AniMe Matrix window with a picture loaded" scale={1} />
+
+In the **Text** mode, the settings window has two lines of text, each
+with its own font size from 8 to 30. **Scrolling Text** moves the text
+across the matrix. **Rotate 180&deg;** turns the text and the clock upside
+down. The preview shows the LEDs as the matrix draws them. Drag a line
+or the clock in the preview to move it.
+
+<Shot src={matrixTextImg} alt="The AniMe Matrix window in the Text mode, with Hello! in the preview" scale={1} />
 
 ## Slash :badge[ASUS]{variant=note}
 

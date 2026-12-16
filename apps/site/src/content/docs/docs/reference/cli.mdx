@@ -1,0 +1,106 @@
+---
+title: Command line
+description: Set the mode, GPU mode, charge limit, refresh rate and lighting from a terminal or a script. The ghelper options and exit codes.
+sidebar:
+  order: 4
+---
+
+The `ghelper` command sends commands to the running G-Helper. The app
+makes the same change as its button. When the app does not run, it
+starts in the tray first.
+
+```bash
+ghelper --mode turbo
+ghelper --gpu eco
+ghelper --charge 80 --refresh low
+```
+
+`ghelper` is on your `PATH` after the
+[install with one command](/docs/getting-started/install/#install-with-one-command).
+Otherwise, use the path of the file, for example `./ghelper --status`.
+
+Commands run in order. A command that fails stops the commands after
+it. The value `list` prints the choices on your laptop, with `*` at the
+current one:
+
+```bash
+$ ghelper --mode list
+  silent    Silent
+* balanced  Balanced
+  turbo     Turbo
+  3         Custom 1
+```
+
+To change the mode with a key, bind a desktop shortcut to
+`ghelper --mode next`.
+
+## Commands
+
+| Option          | Value                                                | What it does |
+| --------------- | ---------------------------------------------------- | ------------ |
+| `--mode`        | `silent`, `balanced`, `turbo`, `next`, `prev`, or the name or number of a custom mode | Sets the performance mode |
+| `--gpu`         | `eco`, `standard`, `optimized`, `ultimate`           | Sets the GPU mode. See [GPU mode](#gpu-mode). |
+| `--charge`      | `40` to `100`                                        | Sets the battery charge limit. `list` prints the limit. |
+| `--charge-full` | `on`, `off`                                          | Charges to 100% once. The limit comes back when the battery is full or on unplug. |
+| `--refresh`     | `auto`, `low`, `high`, `toggle`, or a rate in Hz     | Sets the refresh rate of the laptop screen. `low` is 60 Hz, or the lowest rate. `auto` is high on AC power and low on battery. |
+| `--overdrive`   | `on`, `off`, `toggle`                                | Turns the panel overdrive on or off |
+| `--miniled`     | `next`                                               | Goes to the next MiniLED mode |
+| `--kbd`         | `up`, `down`, or a level                             | Sets the keyboard backlight brightness |
+| `--aura`        | `next`, `prev`, or an effect                         | Sets the keyboard lighting effect, for example `static` or `color-cycle` |
+| `--action`      | an action                                            | Runs a key action, the same as a bound key, for example `mute` or `camera` |
+| `--open`        | a window                                             | Opens a window: `main`, `fans`, `extra`, `updates`, `matrix`, `speech`, `audio` or `handheld`, as your laptop has them |
+| `--status`      |                                                      | Prints the current settings |
+| `--show`        |                                                      | Shows the main window |
+| `--hide`        |                                                      | Hides all windows to the tray |
+| `--quit`        |                                                      | Quits G-Helper |
+
+`--mode`, `--gpu`, `--refresh`, `--kbd`, `--aura`, `--action` and
+`--open` also take `list`.
+
+```bash
+$ ghelper --status
+Mode: Balanced (balanced)
+GPU mode: Standard
+Charge limit: 100%
+Refresh rate: 60 Hz
+Keyboard brightness: 1/2
+```
+
+In a terminal, a yellow warning follows the output when system files
+need a fix. The **Updates** window lists them. Set `NO_COLOR=1` to print
+the warning without color.
+
+## GPU mode
+
+When apps use the dGPU, `--gpu eco` stops and lists them. Close the
+apps, or add `--force`:
+
+```bash
+ghelper --gpu eco --force
+```
+
+`--force` closes the apps that use the dGPU (SIGTERM, then SIGKILL),
+then switches. It never closes the desktop session. If G-Helper cannot
+close the apps in your session, the command says so. When the new mode
+needs a reboot, the command says so too.
+
+## Start options
+
+| Option                   | What it does |
+| ------------------------ | ------------ |
+| `--tray`                 | Starts G-Helper hidden in the tray |
+| `--osk`                  | Shows or hides the on-screen keyboard. Starts G-Helper with it when it does not run. |
+| `--dgpu COMMAND`         | Runs a program that the eBPF GPU block lets use the dGPU. With `--dgpu --only COMMAND`, the program sees only the dGPU. See [Apps that can still use the dGPU](/docs/features/gpu-modes/#apps-that-can-still-use-the-dgpu). |
+| `--version`              | Prints the version |
+| `--help`, `-h`           | Prints all options |
+
+## Exit codes
+
+| Code | Meaning |
+| ---- | ------- |
+| 0    | Done |
+| 1    | The change failed |
+| 2    | Blocked: apps use the dGPU (see `--force`), or a reboot is needed first |
+| 3    | This laptop does not have the feature |
+| 64   | Wrong option or value |
+| 69   | G-Helper does not answer |

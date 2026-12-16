@@ -1,6 +1,6 @@
 ---
 title: Keyboard and lighting
-description: Keyboard backlight and RGB effects, ambient lighting, power zones, lid logo, light bar, rear light, Slash and AniMe Matrix.
+description: Keyboard backlight, RGB effects and per-key colors, ambient lighting, power zones, lid logo, light bar, rear light, Slash and AniMe Matrix.
 sidebar:
   order: 5
 ---
@@ -11,6 +11,8 @@ import keyboardPanelImg from "../../../../assets/ui/keyboard-panel.png";
 import keyboardBacklightImg from "../../../../assets/ui/keyboard-backlight.png";
 import animeMatrixImg from "../../../../assets/ui/anime-matrix.png";
 import slashPanelImg from "../../../../assets/ui/slash-panel.png";
+import keyboardKeysImg from "../../../../assets/ui/keyboard-keys.png";
+import matrixTextImg from "../../../../assets/ui/matrix-text.png";
 import { Kbd } from "starlight-kbd/components";
 
 G-Helper Linux controls the keyboard backlight and the other lights of
@@ -56,6 +58,28 @@ Wayland through the screen sharing portal and PipeWire. On Wayland, your
 desktop asks once for permission to share the screen. Strix 4-zone
 keyboards and the light bar get one color for each zone.
 
+### Custom
+
+Per-key and 4-zone keyboards, for example on ROG Strix and Scar, have
+the **Custom** effect. Choose it in the **Effect** list, then click
+**Color 1** to open the **Laptop Keyboard** window:
+
+<Shot src={keyboardKeysImg} alt="The Laptop Keyboard window of a Strix 16 with a color on each key" scale={1} />
+
+- Pick a color, then click a key to paint it. **Fill All** paints every
+  key.
+- On a 4-zone keyboard, a key paints its whole zone.
+- The light bar shows as four zones below the keys, on laptops that have
+  one.
+- The key labels follow the keyboard layout of your desktop.
+- The window closes when you choose another effect.
+
+The app knows the key layout of the Strix 15, 16, 17 and 18, the Scar 15,
+the 2019 Strix and the Zephyrus. If the keys do not match your keyboard,
+set `"aura_layout"` in the [config file](/docs/reference/config/), for
+example `"aura_layout": "Strix16"`. The window then has a **Layout** list
+for the other layouts, and **Auto** for the layout of your model.
+
 ### 2024 and newer Strix and Scar
 
 The 2024+ Strix and Scar (G614, G615, G634, G635, G814, G815, G834, G835)
@@ -85,11 +109,19 @@ power on battery.
 
 On laptops with an AniMe Matrix lid display, the main window has an
 **AniMe Matrix** panel with a mode list and a brightness list. The modes are off, built-in animations,
-your picture or GIF, a clock, and an audio visualizer. The settings
+your picture or GIF, a clock, text, and an audio visualizer. The settings
 button opens zoom, contrast, gamma, scaling and rotation for your
 picture.
 
 <Shot src={animeMatrixImg} alt="The AniMe Matrix window with a picture loaded" scale={1} />
+
+In the **Text** mode, the settings window has two lines of text, each
+with its own font size from 8 to 30. **Scrolling Text** moves the text
+across the matrix. **Rotate 180&deg;** turns the text and the clock upside
+down. The preview shows the LEDs as the matrix draws them. Drag a line
+or the clock in the preview to move it.
+
+<Shot src={matrixTextImg} alt="The AniMe Matrix window in the Text mode, with Hello! in the preview" scale={1} />
 
 ## Slash :badge[ASUS]{variant=note}
 

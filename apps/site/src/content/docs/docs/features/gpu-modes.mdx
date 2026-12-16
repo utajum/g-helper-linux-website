@@ -35,6 +35,17 @@ Optimized mode**. **Ultimate** needs the ASUS firmware backend, because
 only it changes the MUX switch. The PCI backend has Eco and Standard
 only.
 
+## Laptops with one GPU
+
+A laptop with one GPU has no GPU modes. The GPU Mode panel and the dGPU
+status icon in the tray do not show. The one GPU can be an integrated
+GPU, or a dGPU next to a CPU without an integrated GPU, for example on
+the TUF A15 FA506NCR and the TUF A16 FA617NSR.
+
+Some ASUS firmware has `dgpu_disable` or `gpu_mux_mode` on such a
+laptop, so the panel shows. Eco is then refused, because it would turn
+off the only GPU and the screen.
+
 ## Backends
 
 | Backend                  | Eco does                                                  | Back to Standard     | Laptops |

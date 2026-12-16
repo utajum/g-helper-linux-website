@@ -130,7 +130,7 @@ export default defineConfig({
             },
             {
               label: "Reference",
-              description: "Config file, build from source, architecture.",
+              description: "Config file, build from source, architecture, command line.",
               paths: ["docs/reference/**"],
             },
           ],
@@ -277,6 +277,7 @@ export default defineConfig({
             { label: "Config file", slug: "docs/reference/config" },
             { label: "Build from source", slug: "docs/reference/build" },
             { label: "Architecture", slug: "docs/reference/architecture" },
+            { label: "Command line", slug: "docs/reference/cli" },
           ],
         },
         {

@@ -1,6 +1,6 @@
 ---
 title: Mice and peripherals
-description: Settings for ASUS mice and Logitech mice, keyboards and receivers. DPI, polling rate, lighting, buttons, pairing.
+description: Settings for ASUS mice, keyboards and headsets, and Logitech mice, keyboards and receivers. DPI, polling rate, lighting, equalizer, buttons, pairing.
 sidebar:
   order: 13
 ---
@@ -10,10 +10,12 @@ import Shot from "../../../../components/Shot.astro";
 import mouseDpiImg from "../../../../assets/ui/mouse-dpi.png";
 import logitechReceiversImg from "../../../../assets/ui/logitech-receivers.png";
 import peripheralsExtraImg from "../../../../assets/ui/peripherals-extra.png";
+import headsetWindowImg from "../../../../assets/ui/headset-window.png";
+import keyboardWindowImg from "../../../../assets/ui/keyboard-window.png";
 
-When a supported mouse or keyboard is connected, the main window shows a
-button for it in the **Peripherals** panel. Click it to open its
-settings.
+When a supported mouse, keyboard or headset is connected, the main window
+shows a button for it in the **Peripherals** panel. The button shows the
+battery level of a wireless device. Click it to open its settings.
 
 ## ASUS mice
 
@@ -30,6 +32,54 @@ series. The settings depend on the mouse:
 - Button bindings, also with SpeedShift
 - Power-off time and low battery warning for wireless mice
 - Profiles stored in the mouse, and import or export as `.gmp1` files
+
+## ASUS headsets
+
+G-Helper Linux supports the ROG Delta II, Delta S, Pelta, Clavis, Cetra
+RGB, Cetra SpeedNova and Strix Go 2.4. The headset window opens left of
+the main window and shows only the settings that the headset has:
+
+<Shot src={headsetWindowImg} alt="The headset window of a ROG Delta II with the battery, lighting, equalizer and energy settings" scale={1} max={360} />
+
+- Battery level and charging state of wireless headsets
+- Lighting mode, brightness and color
+- **Sync with laptop**: the headset takes the lighting mode and color of
+  the laptop keyboard
+- Music lighting: the light follows the sound that plays (Delta S, Clavis,
+  Cetra RGB)
+- **Equalizer** with presets, and three custom presets that keep your
+  band changes
+- **Sidetone**: you hear your own voice in the headset
+- Microphone **Noise reduction** and its level, and the microphone type
+- **Voice prompt**: English, Chinese or sound only
+- **Noise cancelling**: off, on or ambient sound, its strength, and
+  adaptive noise cancelling (Cetra SpeedNova)
+- Dirac audio tuning (Cetra SpeedNova)
+- **Auto Power Off** and **Low Battery Warning** for wireless headsets
+- **Reset**: back to the factory settings
+
+## ASUS keyboards
+
+G-Helper Linux supports more than 35 ROG and TUF keyboards: the Azoth,
+Falchion, Claymore II, Strix Flare, Strix Scope II, Strix Scope RX and
+TUF Gaming K1 and K3 series, with their wireless and Omni receiver
+models. The keyboard window shows only the settings that the keyboard
+has:
+
+<Shot src={keyboardWindowImg} alt="The keyboard window of a ROG Strix Scope II in the Custom mode, with painted keys" scale={1} />
+
+- Profiles stored in the keyboard
+- Lighting mode, up to three colors, speed and brightness
+- **Sync with laptop**: the keyboard takes the lighting mode and color of
+  the laptop keyboard
+- **Custom** mode on per-key keyboards: pick a color, then click a key to
+  paint it. **Fill All** paints every key.
+- **Key Bindings** on per-key keyboards: click a key, then pick another
+  key, a media key, a mouse button or a shortcut for it. **Reset** sets
+  all keys back.
+- Azoth: the animation and brightness of the OLED screen
+- Battery level, **Auto Power Off** and **Low Battery Warning** for
+  wireless keyboards
 
 ## Logitech
 
@@ -67,8 +117,10 @@ In **Extra > Devices**:
 
 - **Disable Logitech mouse/keyboard support**: stops the search for
   Logitech devices and hides their panels
-- **Disable ASUS mouse/keyboard support**: the same for ASUS devices.
-  Needs an app restart.
+- **Disable ASUS mouse/keyboard support**: the same for ASUS mice and
+  keyboards. Needs an app restart.
+- **Disable ASUS headset support**: stops the search for ASUS headsets
+  and hides their panels
 
 <Aside type="tip">
 If a device does not show, check that the udev rules are installed in

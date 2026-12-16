@@ -1,6 +1,6 @@
 ---
 title: Mice and peripherals
-description: Settings for ASUS mice and headsets, and Logitech mice, keyboards and receivers. DPI, polling rate, lighting, equalizer, buttons, pairing.
+description: Settings for ASUS mice, keyboards and headsets, and Logitech mice, keyboards and receivers. DPI, polling rate, lighting, equalizer, buttons, pairing.
 sidebar:
   order: 13
 ---
@@ -11,6 +11,7 @@ import mouseDpiImg from "../../../../assets/ui/mouse-dpi.png";
 import logitechReceiversImg from "../../../../assets/ui/logitech-receivers.png";
 import peripheralsExtraImg from "../../../../assets/ui/peripherals-extra.png";
 import headsetWindowImg from "../../../../assets/ui/headset-window.png";
+import keyboardWindowImg from "../../../../assets/ui/keyboard-window.png";
 
 When a supported mouse, keyboard or headset is connected, the main window
 shows a button for it in the **Peripherals** panel. The button shows the
@@ -56,6 +57,29 @@ the main window and shows only the settings that the headset has:
 - Dirac audio tuning (Cetra SpeedNova)
 - **Auto Power Off** and **Low Battery Warning** for wireless headsets
 - **Reset**: back to the factory settings
+
+## ASUS keyboards
+
+G-Helper Linux supports more than 35 ROG and TUF keyboards: the Azoth,
+Falchion, Claymore II, Strix Flare, Strix Scope II, Strix Scope RX and
+TUF Gaming K1 and K3 series, with their wireless and Omni receiver
+models. The keyboard window shows only the settings that the keyboard
+has:
+
+<Shot src={keyboardWindowImg} alt="The keyboard window of a ROG Strix Scope II in the Custom mode, with painted keys" scale={1} />
+
+- Profiles stored in the keyboard
+- Lighting mode, up to three colors, speed and brightness
+- **Sync with laptop**: the keyboard takes the lighting mode and color of
+  the laptop keyboard
+- **Custom** mode on per-key keyboards: pick a color, then click a key to
+  paint it. **Fill All** paints every key.
+- **Key Bindings** on per-key keyboards: click a key, then pick another
+  key, a media key, a mouse button or a shortcut for it. **Reset** sets
+  all keys back.
+- Azoth: the animation and brightness of the OLED screen
+- Battery level, **Auto Power Off** and **Low Battery Warning** for
+  wireless keyboards
 
 ## Logitech
 

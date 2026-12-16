@@ -20,6 +20,7 @@ public class Stub : DispatchProxy
         ["get_KbdAutoLevel"] = -1,
         ["get_FanCount"] = 2,
         ["IsFeatureSupported"] = true,
+        ["IsPptLimitSupported"] = true,
         ["IsFanCurveEnabled"] = true,
         ["IsGpuEcoAvailable"] = true,
         ["GetPptLimit"] = 45,

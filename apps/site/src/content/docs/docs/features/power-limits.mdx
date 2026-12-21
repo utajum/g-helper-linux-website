@@ -44,8 +44,15 @@ STAPM, fast and slow limits, APU slow limit, STAPM and slow time, the
 Tctl temperature limit, APU and dGPU skin temperature limits, voltage
 regulator current limits, and the minimum and maximum iGPU clock.
 
-Click **Apply** to write all shown values. The panel hides values that
-your CPU does not support.
+Each limit has a checkbox. A limit that is off has a grey slider and shows
+the value the CPU has now. G-Helper Linux does not write it.
+
+Click **Apply** to write and save the limits that are on. G-Helper Linux
+writes them again 4 seconds after it starts. To stop writing a limit,
+turn it off and click **Apply**.
+
+The panel hides limits that your CPU does not support, and current limits
+that `ryzenadj` cannot read. Power limits go up to 250 W.
 
 ### Undervolt
 

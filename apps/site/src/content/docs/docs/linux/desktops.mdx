@@ -26,7 +26,7 @@ on each desktop.
 | Desktop                                 | Session                 | Refresh rate          | Touchpad switch | Tray icon                  |
 | --------------------------------------- | ----------------------- | --------------------- | --------------- | -------------------------- |
 | KDE Plasma 5 and 6                      | X11, Wayland            | Yes                   | Yes             | Yes, temperatures on hover |
-| GNOME                                   | X11, Wayland            | Yes, Wayland needs 48+ | Yes            | With an extension          |
+| GNOME                                   | X11, Wayland            | Yes                   | Yes             | With an extension          |
 | COSMIC                                  | Wayland                 | Yes                   | Yes             | Yes                        |
 | Hyprland, Sway, niri, river, Labwc, Wayfire | Wayland             | Yes                   | No              | With a tray in your panel  |
 | Xfce, Cinnamon, MATE, LXQt, i3          | X11                     | Yes, and gamma        | Yes             | With a tray in your panel  |
@@ -39,7 +39,7 @@ Both work. These are the differences:
 | ----------------------------- | -------------------------------- | --------------------------------------------- |
 | App window                    | X11                              | Through XWayland                              |
 | Rendering backend (Auto)      | GLX                              | EGL                                           |
-| Refresh rate                  | `xrandr`                         | Bundled `wlr-randr`, `gdctl` or `kscreen-doctor` |
+| Refresh rate                  | `xrandr`                         | Bundled `wlr-randr`, Mutter or `kscreen-doctor` |
 | Gamma                         | Yes                              | No, the controls are hidden                   |
 | Ambient lighting              | Yes                              | Through the screen sharing portal and PipeWire |
 | Touchpad switch               | `xinput`                         | KDE, GNOME and COSMIC                         |
@@ -77,9 +77,9 @@ backend**.
 - **Tray**: GNOME has no tray by default. Install the AppIndicator and
   KStatusNotifierItem extension to see the icon. Hover the icon to see
   the temperatures.
-- **Refresh rate**: on Wayland, the app uses `gdctl`, which comes with
-  GNOME 48 and newer. On Debian and Ubuntu, it is in the
-  `mutter-common-bin` package. `xrandr` on X11.
+- **Refresh rate**: on Wayland, the app asks Mutter, the GNOME
+  compositor, over D-Bus. Other monitors stay on, with the same position
+  and scale. `xrandr` on X11.
 - **Touchpad switch**: through GNOME settings (`gsettings`) on Wayland.
 - **Touchscreen switch**: X11 only.
 - **Window position**: GNOME on Wayland can ignore the position. Then

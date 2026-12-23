@@ -22,7 +22,9 @@ that mode.
 
 When you click a mode, G-Helper Linux does these steps:
 
-1. Sets the ASUS thermal policy (`throttle_thermal_policy`)
+1. Sets the ASUS thermal policy (`throttle_thermal_policy`), or the fan
+   boost mode (`fan_boost_mode`) on 2018 ROG laptops such as the GM501
+   and GX501
 2. Writes the kernel platform profile to
    `/sys/firmware/acpi/platform_profile`
 3. Sets the CPU energy preference (EPP) for the mode, if you chose one

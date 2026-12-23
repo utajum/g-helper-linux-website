@@ -30,8 +30,8 @@ panel already runs at the target rate.
 G-Helper Linux finds the display tool for your session:
 
 - **X11**: `xrandr`
-- **Wayland**: it tries `wlr-randr` (bundled) first, then `gdctl`
-  (GNOME 48+), then `kscreen-doctor` (KDE), then `xrandr`
+- **Wayland**: it tries `wlr-randr` (bundled) first, then Mutter (GNOME),
+  then `kscreen-doctor` (KDE), then `xrandr`
 
 On X11 with an NVIDIA dGPU, the refresh rate and gamma go to the built-in
 panel, not to an external monitor.

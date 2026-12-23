@@ -32,6 +32,10 @@ The slider ranges come from the firmware (`min_value` and `max_value`),
 so you cannot pick a value that the kernel rejects. Values are written a
 moment after you stop moving a slider.
 
+On battery, the firmware can allow only lower limits. A slider then shows
+your saved limit at the highest value that battery power allows. The saved
+limit stays the same for AC power, until you move the slider.
+
 - **Auto-apply**: writes these limits each time you switch to this mode,
   and at startup.
 - **Reset**: removes your limits for this mode. The firmware defaults
@@ -77,6 +81,10 @@ A slider shows only when your GPU, driver and kernel support it.
 
 **Apply** writes the GPU settings now. **Reset** sets them back to the
 defaults. **Auto-apply** writes them at every mode switch and at startup.
+It also writes them when you switch from Eco to Standard.
+
+The first click on the **GPU** tab can wake a sleeping dGPU once, to read
+its limits. A dGPU in Eco stays off.
 
 <Aside type="caution">
 Positive clock offsets can crash games or show artifacts. Raise them in

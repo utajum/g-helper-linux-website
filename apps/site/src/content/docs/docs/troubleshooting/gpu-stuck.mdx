@@ -51,6 +51,63 @@ cat /sys/devices/platform/asus-nb-wmi/dgpu_disable   # 1 = off, 0 = on
 lspci -nnk | grep -A3 -E 'VGA|3D'
 ```
 
+## Eco waits for a reboot on KDE Plasma
+
+Since Plasma 6.7, KWin opens every GPU at login, and the NVIDIA driver
+stays in use until you log out. With the PCI or ASUS firmware backend,
+**Switch Now** then cannot unload the driver, and Eco waits for the next
+reboot. See [KDE bug 521814](https://bugs.kde.org/show_bug.cgi?id=521814).
+
+On an RTX 20 or newer card, use the
+[eBPF backend](/docs/features/gpu-modes/#ebpf-block). It does not unload
+the driver. On other cards, see which program holds the card:
+
+```bash
+journalctl -t gpu-helper -b | grep "uses the GPU"
+# pci-unbind nvidia 0000:01:00.0: refused, kwin_wayland (pid 3917) uses the GPU
+```
+
+### `kwin_wayland` uses the GPU
+
+Stop KWin from loading the NVIDIA graphics library. Only KWin gets this
+setting, so apps can still use the dGPU.
+
+```bash
+mkdir -p ~/.config/systemd/user/plasma-kwin_wayland.service.d
+cat > ~/.config/systemd/user/plasma-kwin_wayland.service.d/no-nvidia.conf <<'EOF'
+[Service]
+Environment=__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+EOF
+systemctl --user daemon-reload
+```
+
+Choose **Standard**, log out and log in again. Eco now works without a
+reboot.
+
+<Aside type="caution">
+Monitors on a dGPU port can be less smooth with this setting. To undo it,
+delete `no-nvidia.conf`, run `systemctl --user daemon-reload`, then log
+out and log in again.
+</Aside>
+
+### `Xorg` uses the GPU
+
+On a Wayland desktop, this is the SDDM login screen. It keeps running
+after you log in. To run it on Wayland, create
+`/etc/sddm.conf.d/wayland.conf`, then reboot:
+
+```ini
+[General]
+DisplayServer=wayland
+GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+
+[Wayland]
+CompositorCommand=kwin_wayland --drm --no-lockscreen --no-global-shortcuts --locale1
+```
+
+If the login screen stays black, switch to a text console with
+<Kbd linux="Ctrl+Alt+F3" />, log in, delete the file and reboot.
+
 ## The dGPU does not come back in Standard
 
 The app rescans the PCI bus for up to 10 seconds. If the dGPU still does

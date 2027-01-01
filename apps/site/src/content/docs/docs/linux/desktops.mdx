@@ -67,8 +67,11 @@ backend**.
   taking the focus. Other windows move up, above the keyboard. This works
   on X11 and on Wayland.
 - **Window position**: the main window opens at the bottom right.
-- **Plasma 6.8**: KWin keeps every GPU open. With the eBPF backend, KWin
-  lets go of the dGPU in Eco, and Standard gives it back.
+- **Plasma 6.7 and newer**: KWin keeps every GPU open. With the eBPF
+  backend, KWin lets go of the dGPU in Eco, and Standard gives it back.
+  With the PCI backend and an NVIDIA card, Eco needs
+  [a KWin setting](/docs/troubleshooting/gpu-stuck/#eco-waits-for-a-reboot-on-kde-plasma)
+  to work without a reboot.
 - **Speech to text**: the shortcut comes from the desktop portal. On
   Wayland, KWin types the text, so the keyboard layout does not matter.
 
